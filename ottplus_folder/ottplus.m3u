@@ -1,9 +1,14 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="" group-title="Sports",Euro Sport HD
-#EXTINF:-1 tvg-logo="" group-title="Sports",Sony Sports Ten 1 HD
-#EXTINF:-1 tvg-logo="" group-title="Sports",Sony Sports Ten 2 HD
-#EXTINF:-1 tvg-logo="" group-title="Sports",Sony Sports Ten 5 HD
-#EXTINF:-1 tvg-logo="" group-title="Sports",Ten Cricket HD
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/10/27/images_d3f68cd820db872785431b81c682d782_goplay_poster_copy.jpg" group-title="Sports",Euro Sport HD
+https://drk6xq0vhn.gpcdn.net/hls/euro_sports_hd.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/08/31/posters_be6fd8413b4d3ca573430db4f13a2da5_goplay_poster.jpg" group-title="Sports",Sony Sports Ten 1 HD
+https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/09/images_035b2e58f10974d28228b614d1e8185f_goplay_poster.jpg" group-title="Sports",Sony Sports Ten 2 HD
+https://drk6xq0vhn.gpcdn.net/hls/sony_ten_2_r6bv1yn8pk4wm9q.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/09/29/posters_0cdaa1934f5019a91dc07058617898a9_goplay_poster.jpg" group-title="Sports",Sony Sports Ten 5 HD
+https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/08/31/posters_33d51892fd96ec876f905c5293a93af1_goplay_poster.jpg" group-title="Sports",Ten Cricket HD
+https://drk6xq0vhn.gpcdn.net/hls/ten_cricket_hd.m3u8
 #EXTINF:-1 tvg-logo="" group-title="Bangla",Zee Bangla
 #EXTINF:-1 tvg-logo="" group-title="Hindi",Sony Entertainment SD
 #EXTINF:-1 tvg-logo="" group-title="Hindi",Sony Entertainment HD
@@ -23,3 +28,13 @@
 #EXTINF:-1 tvg-logo="" group-title="Entertainment",Lotus Macau
 #EXTINF:-1 tvg-logo="" group-title="Movies",Sony Max 2
 #EXTINF:-1 tvg-logo="" group-title="Movies",Sony Max HD
+#EXTINF:-1 tvg-logo="" group-title="General",Default Ad Campaign
+https://api.ottplus.bd/v1/ads/campaigns/1.xml
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_d4653f1cf02659a899b5bcf7f21d917a_goplay_poster_image.jpg" group-title="General",Jamuna TV
+https://drk6xq0vhn.gpcdn.net/hls/jamuna_tv.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/10/31/images_69049cbee7b15ce5f72d85ef1f639c3b_goplay_poster.jpg" group-title="General",Hum Sitarey
+https://drk6xq0vhn.gpcdn.net/hls/hum_sitaray.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_7c28a9448e198122cd3c524e08e94a75_goplay_poster_copy.jpg" group-title="General",Sony Entertainmaint HD
+https://drk6xq0vhn.gpcdn.net/hls/sony_ent_hd_k7nm9px2qw4vz8a.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_81d71d95cd9fefc4491583081b074121_goplay_poster_copy.jpg" group-title="General",Cartoon Network HD
+https://drk6xq0vhn.gpcdn.net/hls/cn_hd.m3u8
