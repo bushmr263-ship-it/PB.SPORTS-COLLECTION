@@ -1,13 +1,11 @@
 import json
 import os
 import re
-from datetime import datetime, timezone
 from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
 OUTPUT_DIR = "ottplus_folder"
-JSON_FILE = os.path.join(OUTPUT_DIR, "ottplus.json")
 M3U_FILE = os.path.join(OUTPUT_DIR, "ottplus.m3u")
 
 LIVE_SITE_URLS = [
@@ -21,92 +19,92 @@ SOURCE_FEEDS = []
 
 OTTPLUS_CHANNELS = [
     # Sports
-    {"name": "Euro Sport HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Sports Ten 1 HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Sports Ten 2 HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Sports Ten 5 HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
-    {"name": "Ten Cricket HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
+    {"name": "Euro Sport HD", "group": "Sports", "logo": "", "url": ""},
+    {"name": "Sony Sports Ten 1 HD", "group": "Sports", "logo": "", "url": ""},
+    {"name": "Sony Sports Ten 2 HD", "group": "Sports", "logo": "", "url": ""},
+    {"name": "Sony Sports Ten 5 HD", "group": "Sports", "logo": "", "url": ""},
+    {"name": "Ten Cricket HD", "group": "Sports", "logo": "", "url": ""},
 
     # Bangla
-    {"name": "Zee Bangla", "group": "Bangla", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Aath", "group": "Bangla", "logo": "", "url": "", "status": "active"},
-    {"name": "Channel 1 HD", "group": "Bangla", "logo": "", "url": "", "status": "active"},
-    {"name": "Channel S HD", "group": "Bangla", "logo": "", "url": "", "status": "active"},
-    {"name": "Rajdhani TV", "group": "Bangla", "logo": "", "url": "", "status": "active"},
-    {"name": "Nexus TV", "group": "Bangla", "logo": "", "url": "", "status": "active"},
-    {"name": "Mohona TV", "group": "Bangla", "logo": "", "url": "", "status": "active"},
-    {"name": "Global TV HD", "group": "Bangla", "logo": "", "url": "", "status": "active"},
-    {"name": "Channel 9", "group": "Bangla", "logo": "", "url": "", "status": "active"},
-    {"name": "Bijoy TV", "group": "Bangla", "logo": "", "url": "", "status": "active"},
-    {"name": "Bangla TV HD", "group": "Bangla", "logo": "", "url": "", "status": "active"},
-    {"name": "Asian TV", "group": "Bangla", "logo": "", "url": "", "status": "active"},
-    {"name": "Ananda TV", "group": "Bangla", "logo": "", "url": "", "status": "active"},
-    {"name": "Movie Bangla", "group": "Bangla Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Zee Bangla Cinema", "group": "Bangla Movies", "logo": "", "url": "", "status": "active"},
+    {"name": "Zee Bangla", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Sony Aath", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Channel 1 HD", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Channel S HD", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Rajdhani TV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Nexus TV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Mohona TV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Global TV HD", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Channel 9", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Bijoy TV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Bangla TV HD", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Asian TV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Ananda TV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Movie Bangla", "group": "Bangla Movies", "logo": "", "url": ""},
+    {"name": "Zee Bangla Cinema", "group": "Bangla Movies", "logo": "", "url": ""},
 
     # Hindi & Entertainment
-    {"name": "Sony Entertainment SD", "group": "Hindi", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Entertainment HD", "group": "Hindi", "logo": "", "url": "", "status": "active"},
-    {"name": "Zee TV", "group": "Hindi", "logo": "", "url": "", "status": "active"},
-    {"name": "And TV", "group": "Hindi", "logo": "", "url": "", "status": "active"},
-    {"name": "Zee Anmol", "group": "Hindi", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony SAB HD", "group": "Hindi", "logo": "", "url": "", "status": "active"},
-    {"name": "Zee Cafe HD", "group": "English", "logo": "", "url": "", "status": "active"},
-    {"name": "Hum Sitarey", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
-    {"name": "Hum TV", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
-    {"name": "Hum Masala", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
-    {"name": "KBS World", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
-    {"name": "NHK World", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
-    {"name": "TV5 Monde", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
-    {"name": "Arirang", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
-    {"name": "Lotus Macau", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
+    {"name": "Sony Entertainment SD", "group": "Hindi", "logo": "", "url": ""},
+    {"name": "Sony Entertainment HD", "group": "Hindi", "logo": "", "url": ""},
+    {"name": "Zee TV", "group": "Hindi", "logo": "", "url": ""},
+    {"name": "And TV", "group": "Hindi", "logo": "", "url": ""},
+    {"name": "Zee Anmol", "group": "Hindi", "logo": "", "url": ""},
+    {"name": "Sony SAB HD", "group": "Hindi", "logo": "", "url": ""},
+    {"name": "Zee Cafe HD", "group": "English", "logo": "", "url": ""},
+    {"name": "Hum Sitarey", "group": "Entertainment", "logo": "", "url": ""},
+    {"name": "Hum TV", "group": "Entertainment", "logo": "", "url": ""},
+    {"name": "Hum Masala", "group": "Entertainment", "logo": "", "url": ""},
+    {"name": "KBS World", "group": "Entertainment", "logo": "", "url": ""},
+    {"name": "NHK World", "group": "Entertainment", "logo": "", "url": ""},
+    {"name": "TV5 Monde", "group": "Entertainment", "logo": "", "url": ""},
+    {"name": "Arirang", "group": "Entertainment", "logo": "", "url": ""},
+    {"name": "Lotus Macau", "group": "Entertainment", "logo": "", "url": ""},
 
     # Music & Movies
-    {"name": "Zing SD", "group": "Music", "logo": "", "url": "", "status": "active"},
-    {"name": "B4U Music", "group": "Music", "logo": "", "url": "", "status": "active"},
-    {"name": "Zee Action", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Max", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Max 2", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Max HD", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Pix HD", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "B4U Movies", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Zee Cinema HD", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "And Pictures", "group": "Movies", "logo": "", "url": "", "status": "active"},
+    {"name": "Zing SD", "group": "Music", "logo": "", "url": ""},
+    {"name": "B4U Music", "group": "Music", "logo": "", "url": ""},
+    {"name": "Zee Action", "group": "Movies", "logo": "", "url": ""},
+    {"name": "Sony Max", "group": "Movies", "logo": "", "url": ""},
+    {"name": "Sony Max 2", "group": "Movies", "logo": "", "url": ""},
+    {"name": "Sony Max HD", "group": "Movies", "logo": "", "url": ""},
+    {"name": "Sony Pix HD", "group": "Movies", "logo": "", "url": ""},
+    {"name": "B4U Movies", "group": "Movies", "logo": "", "url": ""},
+    {"name": "Zee Cinema HD", "group": "Movies", "logo": "", "url": ""},
+    {"name": "And Pictures", "group": "Movies", "logo": "", "url": ""},
 
     # Infotainment & Documentary
-    {"name": "Discovery HD", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
-    {"name": "Discovery SD", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
-    {"name": "Discovery Science", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
-    {"name": "Animal Planet HD", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
-    {"name": "Animal Planet", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
-    {"name": "TLC HD", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
-    {"name": "TLC", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
-    {"name": "ID HD", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
-    {"name": "Turbo India", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
+    {"name": "Discovery HD", "group": "Infotainment", "logo": "", "url": ""},
+    {"name": "Discovery SD", "group": "Infotainment", "logo": "", "url": ""},
+    {"name": "Discovery Science", "group": "Infotainment", "logo": "", "url": ""},
+    {"name": "Animal Planet HD", "group": "Infotainment", "logo": "", "url": ""},
+    {"name": "Animal Planet", "group": "Infotainment", "logo": "", "url": ""},
+    {"name": "TLC HD", "group": "Infotainment", "logo": "", "url": ""},
+    {"name": "TLC", "group": "Infotainment", "logo": "", "url": ""},
+    {"name": "ID HD", "group": "Infotainment", "logo": "", "url": ""},
+    {"name": "Turbo India", "group": "Infotainment", "logo": "", "url": ""},
 
     # Kids
-    {"name": "Cartoon Network", "group": "Kids", "logo": "", "url": "", "status": "active"},
-    {"name": "Cartoon Network HD", "group": "Kids", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony YaY", "group": "Kids", "logo": "", "url": "", "status": "active"},
-    {"name": "Pogo", "group": "Kids", "logo": "", "url": "", "status": "active"},
-    {"name": "Discovery Kids", "group": "Kids", "logo": "", "url": "", "status": "active"},
+    {"name": "Cartoon Network", "group": "Kids", "logo": "", "url": ""},
+    {"name": "Cartoon Network HD", "group": "Kids", "logo": "", "url": ""},
+    {"name": "Sony YaY", "group": "Kids", "logo": "", "url": ""},
+    {"name": "Pogo", "group": "Kids", "logo": "", "url": ""},
+    {"name": "Discovery Kids", "group": "Kids", "logo": "", "url": ""},
 
     # News & Islamic
-    {"name": "Jamuna TV", "group": "News", "logo": "", "url": "", "status": "active"},
-    {"name": "Channel 24", "group": "News", "logo": "", "url": "", "status": "active"},
-    {"name": "Independent TV", "group": "News", "logo": "", "url": "", "status": "active"},
-    {"name": "Star News HD", "group": "News", "logo": "", "url": "", "status": "active"},
-    {"name": "Al Jazeera", "group": "News", "logo": "", "url": "", "status": "active"},
-    {"name": "CNA", "group": "News", "logo": "", "url": "", "status": "active"},
-    {"name": "CNN", "group": "News", "logo": "", "url": "", "status": "active"},
-    {"name": "France 24", "group": "News", "logo": "", "url": "", "status": "active"},
-    {"name": "Euro News", "group": "News", "logo": "", "url": "", "status": "active"},
-    {"name": "CGTN", "group": "News", "logo": "", "url": "", "status": "active"},
-    {"name": "TRT World", "group": "News", "logo": "", "url": "", "status": "active"},
-    {"name": "Russia Today", "group": "News", "logo": "", "url": "", "status": "active"},
-    {"name": "DW TV Asia", "group": "News", "logo": "", "url": "", "status": "active"},
-    {"name": "RTR Planeta", "group": "News", "logo": "", "url": "", "status": "active"},
-    {"name": "Islamic TV", "group": "Islamic", "logo": "", "url": "", "status": "active"},
+    {"name": "Jamuna TV", "group": "News", "logo": "", "url": ""},
+    {"name": "Channel 24", "group": "News", "logo": "", "url": ""},
+    {"name": "Independent TV", "group": "News", "logo": "", "url": ""},
+    {"name": "Star News HD", "group": "News", "logo": "", "url": ""},
+    {"name": "Al Jazeera", "group": "News", "logo": "", "url": ""},
+    {"name": "CNA", "group": "News", "logo": "", "url": ""},
+    {"name": "CNN", "group": "News", "logo": "", "url": ""},
+    {"name": "France 24", "group": "News", "logo": "", "url": ""},
+    {"name": "Euro News", "group": "News", "logo": "", "url": ""},
+    {"name": "CGTN", "group": "News", "logo": "", "url": ""},
+    {"name": "TRT World", "group": "News", "logo": "", "url": ""},
+    {"name": "Russia Today", "group": "News", "logo": "", "url": ""},
+    {"name": "DW TV Asia", "group": "News", "logo": "", "url": ""},
+    {"name": "RTR Planeta", "group": "News", "logo": "", "url": ""},
+    {"name": "Islamic TV", "group": "Islamic", "logo": "", "url": ""},
 ]
 
 HEADERS = {
@@ -197,16 +195,10 @@ ALIAS_MAP = {
     "bangla tv hd": "Bangla TV HD",
     "asian tv": "Asian TV",
     "ananda tv": "Ananda TV",
-}
-
-ALIAS_MAP.update({
-    # Sony Aath / Sony Ert aliases
     "sony ert": "Sony Aath",
     "sonyert": "Sony Aath",
     "sonyert hbe": "Sony Aath",
     "sony aath": "Sony Aath",
-
-    # Music & Movies
     "zing sd": "Zing SD",
     "zee action": "Zee Action",
     "zee bangla cinema": "Zee Bangla Cinema",
@@ -221,30 +213,11 @@ ALIAS_MAP.update({
     "lotus macau": "Lotus Macau",
     "sony max 2": "Sony Max 2",
     "sony max hd": "Sony Max HD",
+}
 
-    # Bangla & News
-    "channel s hd": "Channel S HD",
-    "bangla tv hd": "Bangla TV HD",
-    "bijoy tv": "Bijoy TV",
-    "mohona tv": "Mohona TV",
-    "rajdhani tv": "Rajdhani TV",
-    "nexus tv": "Nexus TV",
-    "global tv hd": "Global TV HD",
-    "channel 9": "Channel 9",
-    "asian tv": "Asian TV",
-    "ananda tv": "Ananda TV",
-    "channel 1 hd": "Channel 1 HD",
-    "jamuna tv": "Jamuna TV",
-    "islamic tv": "Islamic TV",
-    "star news hd": "Star News HD",
-    "channel 24": "Channel 24",
-})
-
+# যে লিংকগুলো ভুল চ্যানেলে যেত সেগুলো নির্দিষ্ট চ্যানেলে আটকে রাখা হয়েছে
 EXACT_URL_OWNER = {
-    "sony_ten_1_j5wk9mr2xp7tq3v.m3u8": "Sony Sports Ten 1 HD",
     "sony_c1kn7tv9qm3lx5w.m3u8": "Sony Aath",
-    "sony_k7nm9px2qw4vz8a.m3u8": "Sony Entertainment HD",
-    "sony_ent_hd_k7nm9px2qw4vz8a.m3u8": "Sony Entertainment HD",
 }
 
 
@@ -289,9 +262,6 @@ def canonical_channel_name(raw_name: str) -> str:
 
 def guess_name_from_m3u8(url: str) -> str:
     clean_path = url.split("?")[0].split("/")[-1]
-    fname_lower = clean_path.lower()
-    if fname_lower in EXACT_URL_OWNER:
-        return EXACT_URL_OWNER[fname_lower]
     base = re.sub(r"\.m3u8$", "", clean_path, flags=re.IGNORECASE)
     base = re.sub(r"_[a-z0-9]{6,}$", "", base, flags=re.IGNORECASE)
     base = base.replace("_", " ").replace("-", " ").strip()
@@ -306,20 +276,14 @@ def get_preferred_group(ch_name: str, current_group: str = "General") -> str:
     return current_group or "General"
 
 
-def filter_owner_links(ch_name: str, urls: list) -> list:
-    cleaned = []
-    for u in urls:
-        u = (u or "").strip()
-        if not is_valid_stream_url(u):
-            continue
-        fname = u.split("?")[0].split("/")[-1].lower()
-        owner = EXACT_URL_OWNER.get(fname)
-        # নির্দিষ্ট মালিক জানা থাকলে ভুল চ্যানেলে রাখবে না; নতুন লিংক এলে অটো অ্যাড হবে
-        if owner and normalize_key(owner) != normalize_key(ch_name):
-            continue
-        if u not in cleaned:
-            cleaned.append(u)
-    return cleaned
+def is_link_allowed_for_channel(ch_name: str, url: str) -> bool:
+    if not is_valid_stream_url(url):
+        return False
+    fname = url.split("?")[0].split("/")[-1].lower()
+    owner = EXACT_URL_OWNER.get(fname)
+    if owner and normalize_key(owner) != normalize_key(ch_name):
+        return False
+    return True
 
 
 def parse_m3u_text(m3u_text: str):
@@ -339,14 +303,12 @@ def parse_m3u_text(m3u_text: str):
                 "group": group_m.group(1).strip() if group_m else "General",
                 "logo": logo_m.group(1).strip() if logo_m else "",
                 "url": "",
-                "status": "active",
             }
         elif line.startswith("#"):
             continue
         else:
             if meta is not None and is_valid_stream_url(line):
-                fname = line.split("?")[0].split("/")[-1].lower()
-                ch_name = EXACT_URL_OWNER.get(fname) or meta["name"] or guess_name_from_m3u8(line)
+                ch_name = meta["name"] or guess_name_from_m3u8(line)
                 if ch_name and not is_junk_channel(ch_name, line):
                     meta["name"] = ch_name
                     meta["group"] = get_preferred_group(ch_name, meta["group"])
@@ -391,19 +353,13 @@ def extract_from_json(obj, found):
         ).strip()
 
         if is_valid_stream_url(stream_url):
-            fname = stream_url.split("?")[0].split("/")[-1].lower()
-            ch_name = (
-                EXACT_URL_OWNER.get(fname)
-                or canonical_channel_name(raw_name)
-                or guess_name_from_m3u8(stream_url)
-            )
+            ch_name = canonical_channel_name(raw_name) or guess_name_from_m3u8(stream_url)
             if ch_name and not is_junk_channel(ch_name, stream_url):
                 found.append({
                     "name": ch_name,
                     "group": get_preferred_group(ch_name, group),
                     "logo": logo,
                     "url": stream_url,
-                    "status": "active",
                 })
 
         for v in obj.values():
@@ -440,7 +396,6 @@ def scrape_live_sites():
                             "group": get_preferred_group(ch_name),
                             "logo": "",
                             "url": clean_s,
-                            "status": "active",
                         })
 
             soup = BeautifulSoup(html, "html.parser")
@@ -463,7 +418,6 @@ def scrape_live_sites():
                         "group": get_preferred_group(c_name),
                         "logo": full_logo,
                         "url": "",
-                        "status": "active",
                     })
 
             api_urls = re.findall(
@@ -512,144 +466,88 @@ def fetch_external_feeds():
     return collected
 
 
-def load_existing():
-    if not os.path.exists(JSON_FILE):
-        return []
-    try:
-        with open(JSON_FILE, "r", encoding="utf-8") as f:
-            data = json.load(f)
-            return data if isinstance(data, list) else []
-    except Exception:
-        return []
-
-
-def merge_channels(existing_list, incoming_list):
-    merged_map = {}
+def build_channel_list(incoming_list):
+    channel_map = {}
     order_keys = []
-    now_iso = datetime.now(timezone.utc).isoformat()
 
-    for ch in existing_list:
-        raw_name = ch.get("name", "")
-        c_name = canonical_channel_name(raw_name)
+    # প্রথমে OTTPLUS_CHANNELS-এর সব চ্যানেল সিরিয়াল ও গ্রুপ ঠিক রেখে যুক্ত করা হচ্ছে
+    for base_ch in OTTPLUS_CHANNELS:
+        c_name = canonical_channel_name(base_ch["name"])
         if not c_name or is_junk_channel(c_name, ""):
             continue
         key = normalize_key(c_name)
-        raw_links = (ch.get("links") or []) + ([ch["url"].strip()] if ch.get("url") else [])
-        valid_links = filter_owner_links(c_name, raw_links)
-
-        if key in merged_map:
-            prev = merged_map[key]
-            for l in valid_links:
-                if l not in prev["links"]:
-                    prev["links"].append(l)
-            prev["url"] = prev["links"][-1] if prev["links"] else ""
-            if ch.get("logo") and not prev.get("logo"):
-                prev["logo"] = ch["logo"]
-            prev["group"] = get_preferred_group(c_name, prev.get("group"))
-        else:
-            ch["name"] = c_name
-            ch["group"] = get_preferred_group(c_name, ch.get("group"))
-            ch["links"] = valid_links
-            ch["url"] = valid_links[-1] if valid_links else ""
-            merged_map[key] = ch
+        if key not in channel_map:
+            channel_map[key] = {
+                "name": c_name,
+                "group": get_preferred_group(c_name, base_ch.get("group")),
+                "logo": base_ch.get("logo") or "",
+                "links": [],
+            }
             order_keys.append(key)
 
-    added_ch = 0
-    added_links = 0
-
+    # এরপর স্ক্র্যাপ করা বা ফিড থেকে আসা সব চ্যানেল ও লিংক যুক্ত করা হচ্ছে
     for item in incoming_list:
         raw_name = (item.get("name") or "").strip()
         c_name = canonical_channel_name(raw_name)
         if not c_name or is_junk_channel(c_name, ""):
             continue
         key = normalize_key(c_name)
+        stream_url = (item.get("url") or "").strip()
+        logo = (item.get("logo") or "").strip()
 
-        new_url = (item.get("url") or "").strip()
-        new_links = filter_owner_links(c_name, [new_url]) if new_url else []
-
-        if key in merged_map:
-            existing_ch = merged_map[key]
-            existing_links = filter_owner_links(
-                c_name,
-                (existing_ch.get("links") or []) + ([existing_ch["url"].strip()] if existing_ch.get("url") else [])
-            )
-
-            changed = False
-            for link in new_links:
-                if link not in existing_links:
-                    # নতুন লিংক এলে লিস্টে যোগ হবে এবং লেটেস্ট লিংক হিসেবে সেট হবে
-                    existing_links.append(link)
-                    added_links += 1
-                    changed = True
-
-            latest_url = existing_links[-1] if existing_links else ""
-            if latest_url and existing_ch.get("url") != latest_url:
-                existing_ch["url"] = latest_url
-                changed = True
-
-            existing_ch["links"] = existing_links
-            if item.get("logo") and not existing_ch.get("logo"):
-                existing_ch["logo"] = item["logo"]
-                changed = True
-            pref_g = get_preferred_group(c_name, existing_ch.get("group"))
-            if pref_g != existing_ch.get("group"):
-                existing_ch["group"] = pref_g
-                changed = True
-            existing_ch["status"] = "active"
-            if changed:
-                existing_ch["updated_at"] = now_iso
-        else:
-            if not new_links:
-                continue
-            merged_map[key] = {
+        if key not in channel_map:
+            channel_map[key] = {
                 "name": c_name,
                 "group": get_preferred_group(c_name, item.get("group")),
-                "logo": item.get("logo") or "",
-                "url": new_links[-1],
-                "links": new_links,
-                "status": "active",
-                "added_at": now_iso,
-                "updated_at": now_iso,
+                "logo": logo,
+                "links": [],
             }
             order_keys.append(key)
-            added_ch += 1
 
-    print(f"OTTPlus Clean Total: {len(order_keys)} | New Channels: {added_ch} | New Links Added: {added_links}")
-    return [merged_map[k] for k in order_keys]
+        entry = channel_map[key]
+        if logo and not entry.get("logo"):
+            entry["logo"] = logo
+        entry["group"] = get_preferred_group(c_name, entry.get("group"))
+
+        if stream_url and is_link_allowed_for_channel(c_name, stream_url):
+            if stream_url not in entry["links"]:
+                entry["links"].append(stream_url)
+
+    return [channel_map[k] for k in order_keys]
 
 
-def save_outputs(channels):
+def save_m3u_only(channels):
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-
-    with open(JSON_FILE, "w", encoding="utf-8") as f:
-        json.dump(channels, f, ensure_ascii=False, indent=2)
-
     m3u_lines = ["#EXTM3U"]
     seen_urls = set()
+    included_channels = 0
 
     for ch in channels:
         name = ch.get("name", "TV Channel")
         logo = ch.get("logo", "")
         group = ch.get("group") or "General"
-        links = filter_owner_links(
-            name,
-            (ch.get("links") or []) + ([ch["url"].strip()] if ch.get("url") else [])
-        )
+        links = [u for u in (ch.get("links") or []) if is_link_allowed_for_channel(name, u)]
 
-        # নতুন আসা লিংক আগে দেখাবে (reverse) যাতে প্লেয়ার সর্বশেষ লিংক সহজে পায়
+        # সর্বশেষ লিংক আগে যুক্ত করা হচ্ছে (reversed)
+        added_for_this_ch = 0
         for link in reversed(links):
             if link in seen_urls:
                 continue
             seen_urls.add(link)
             m3u_lines.append(f'#EXTINF:-1 tvg-logo="{logo}" group-title="{group}",{name}')
             m3u_lines.append(link)
+            added_for_this_ch += 1
+
+        if added_for_this_ch > 0:
+            included_channels += 1
 
     with open(M3U_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(m3u_lines) + "\n")
 
+    print(f"OTTPlus M3U Ready | Active Streams: {len(seen_urls)} | Channels with Streams: {included_channels}")
+
 
 if __name__ == "__main__":
-    existing = load_existing()
-    incoming = OTTPLUS_CHANNELS + scrape_live_sites() + fetch_external_feeds()
-    final_channels = merge_channels(existing, incoming)
-    save_outputs(final_channels)
+    incoming = scrape_live_sites() + fetch_external_feeds()
+    channels = build_channel_list(incoming)
+    save_m3u_only(channels)
