@@ -199,6 +199,13 @@ ALIAS_MAP = {
     "ananda tv": "Ananda TV",
 }
 
+ALIAS_MAP.update({
+    "sony ert": "Sony Aath",
+    "sonyert": "Sony Aath",
+    "sonyert hbe": "Sony Aath",
+    "sony aath": "Sony Aath",
+})
+
 
 def normalize_key(text: str) -> str:
     s = (text or "").strip().lower()
@@ -570,7 +577,7 @@ def save_outputs(channels):
             (ch.get("links") or []) + ([ch["url"].strip()] if ch.get("url") else [])
         )
 
-        # নতুন আসা লিংক আগে দেখাবে (reverse) যাতে প্লেয়ার সর্বশেষ লিংক সহজে পায়
+        # নতুন আসা লিংক আগে দেখাবে (reverse) যাতে প্লেয়ার সর্বশেষ লিংক সহজে পায়
         for link in reversed(links):
             if link in seen_urls:
                 continue
