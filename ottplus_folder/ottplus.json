@@ -15,13 +15,15 @@
     "name": "Sony Sports Ten 1 HD",
     "group": "Sports",
     "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/08/31/posters_be6fd8413b4d3ca573430db4f13a2da5_goplay_poster.jpg",
-    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v.m3u8",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8",
     "links": [
-      "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v.m3u8"
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v.m3u8",
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w.m3u8",
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8"
     ],
     "status": "active",
     "added_at": "2026-12-08T08:21:33.821605+00:00",
-    "updated_at": "2026-12-08T08:40:54.070249+00:00"
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
   },
   {
     "name": "Sony Sports Ten 2 HD",
@@ -62,22 +64,26 @@
   {
     "name": "Zee Bangla",
     "group": "Bangla Movies",
-    "logo": "",
-    "url": "",
-    "links": [],
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/04/images_244251052e1d2c269d14d22dd9930fdf_goplay_z_bangla_logo.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_a5dz1rb8wt4mk7p.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_a5dz1rb8wt4mk7p.m3u8"
+    ],
     "status": "active",
     "added_at": "2026-12-08T08:09:11.243780+00:00",
-    "updated_at": "2026-12-08T08:09:11.243780+00:00"
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
   },
   {
     "name": "Sony Entertainment SD",
     "group": "Hindi",
-    "logo": "",
-    "url": "",
-    "links": [],
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_e076f74905b6ef84178ab192781c58d4_goplay_poster_copy.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8"
+    ],
     "status": "active",
     "added_at": "2026-12-08T08:09:11.243780+00:00",
-    "updated_at": "2026-12-08T08:09:11.243780+00:00"
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
   },
   {
     "name": "Sony Entertainment HD",
@@ -94,32 +100,38 @@
   {
     "name": "Sony Aath",
     "group": "Bangla",
-    "logo": "",
-    "url": "",
-    "links": [],
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/03/images_cad90f571762928b47be864be889564b_goplay_poster_copy.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w.m3u8"
+    ],
     "status": "active",
     "added_at": "2026-12-08T08:09:11.243780+00:00",
-    "updated_at": "2026-12-08T08:09:11.243780+00:00"
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
   },
   {
     "name": "Zee TV",
     "group": "Hindi",
-    "logo": "",
-    "url": "",
-    "links": [],
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_79f932f98fbf96feafa3fc168bad28c1_goplay_poster.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/zee_tv_hd_x7vb3yn9pd6wr2k.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/zee_tv_hd_x7vb3yn9pd6wr2k.m3u8"
+    ],
     "status": "active",
     "added_at": "2026-12-08T08:09:11.243780+00:00",
-    "updated_at": "2026-12-08T08:09:11.243780+00:00"
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
   },
   {
     "name": "And TV",
     "group": "Hindi",
-    "logo": "",
-    "url": "",
-    "links": [],
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_309ef1c00425bb1749ead78cebf4d974_goplay_poster1.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/and_tv_hd_s6vz2lp9tw5nm3k.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/and_tv_hd_s6vz2lp9tw5nm3k.m3u8"
+    ],
     "status": "active",
     "added_at": "2026-12-08T08:09:11.243780+00:00",
-    "updated_at": "2026-12-08T08:09:11.243780+00:00"
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
   },
   {
     "name": "Zing SD",
@@ -144,12 +156,14 @@
   {
     "name": "Zee Bangla",
     "group": "Bangla Movies",
-    "logo": "",
-    "url": "",
-    "links": [],
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/04/images_244251052e1d2c269d14d22dd9930fdf_goplay_z_bangla_logo.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_a5dz1rb8wt4mk7p.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_a5dz1rb8wt4mk7p.m3u8"
+    ],
     "status": "active",
     "added_at": "2026-12-08T08:09:11.243780+00:00",
-    "updated_at": "2026-12-08T08:09:11.243780+00:00"
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
   },
   {
     "name": "Sony Max",
@@ -375,13 +389,15 @@
     "name": "Sony Sports Ten 1 HD",
     "group": "Sports",
     "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/08/31/posters_be6fd8413b4d3ca573430db4f13a2da5_goplay_poster.jpg",
-    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v.m3u8",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8",
     "links": [
-      "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v.m3u8"
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v.m3u8",
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w.m3u8",
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8"
     ],
     "status": "active",
     "added_at": "2026-12-08T08:21:33.821605+00:00",
-    "updated_at": "2026-12-08T08:40:54.070249+00:00"
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
   },
   {
     "name": "icecream",
@@ -612,5 +628,473 @@
     "status": "active",
     "added_at": "2026-12-08T08:21:33.821605+00:00",
     "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "al jazeera int",
+    "group": "General",
+    "logo": "",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/al_jazeera_int.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/al_jazeera_int.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Discovery HD",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_60136ecbf66fee190bbf4f0924765215_goplay_320x480_poster.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/discovery_hd.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/discovery_hd.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Star News HD",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/26/images_dba2887db1c2a8451ad389b218622f86_goplay_poster.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/star_news_hd.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/star_news_hd.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "kbs world",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/06/30/images_59a9a82a8d9a83e385137488f082edba_goplay_poster.png",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/kbs_world.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/kbs_world.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "nhk world",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/06/08/posters_3a3397fcad39927bb0cd737b41b0ce8d_goplay_poster_copy.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/nhk_world.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/nhk_world.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "cna sd",
+    "group": "General",
+    "logo": "",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/cna_sd.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/cna_sd.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "cnn sd",
+    "group": "General",
+    "logo": "",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/cnn_sd.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/cnn_sd.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Channel 24",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_1d96359b34d51237c10fef7b0d5a7b3c_goplay_poster_copy.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/channel_24.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/channel_24.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Independent TV",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/09/images_c57f51fa97401872b76eec2111d3e9f5_goplay_undependent_poster.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/independent_tv.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/independent_tv.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "france24",
+    "group": "General",
+    "logo": "",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/france24.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/france24.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "euro news",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/10/30/images_e2f0ee994c3125ed163ad8d1fd1d6fe0_goplay_poster_copy.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/euro_news.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/euro_news.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "cgtn",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/10/30/images_148a3216104ee93a4aeaf01d4bc32c62_goplay_poster_copy.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/cgtn.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/cgtn.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "tv5 monde",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/10/30/images_c9625e40c8ecd3a402aee0bdd1e342a4_goplay_poster.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/tv5_monde.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/tv5_monde.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "trt world",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/10/30/images_6cd0f41ca35e4ea78b9d07e2783a92c1_goplay_poster_copy.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/trt_world.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/trt_world.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "russia today",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/10/30/images_12923d469a1837762b62952053ede266_goplay_poster_copy.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/russia_today.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/russia_today.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "dw tv asia",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/10/30/images_27e527756948f7338d02a7f2c59dbf75_goplay_poster_copy.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/dw_tv_asia.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/dw_tv_asia.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "rtr",
+    "group": "General",
+    "logo": "",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/rtr_planeta.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/rtr_planeta.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "zee anmol",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/04/10/images_969643d6d7c447bf4875ba442695dfb1_goplay_poster1.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/zee_anmol_h8tq4lm2rv6wz1p.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/zee_anmol_h8tq4lm2rv6wz1p.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "zee café",
+    "group": "General",
+    "logo": "",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/zee_café_f4rn9wp5kx2tm7v.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/zee_café_f4rn9wp5kx2tm7v.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "sony sab",
+    "group": "General",
+    "logo": "",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_sab_b3rt8lp1kx9fm6y.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_sab_b3rt8lp1kx9fm6y.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "hum tv",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/10/31/images_eb416aa86ce204082dda5b81edb80a4f_goplay_poster.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/hum_tv.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/hum_tv.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Islamic TV",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/06/30/images_ea9cec3847e433f8d788306fa107a55b_goplay_poster.png",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/islamic_tv.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/islamic_tv.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Channel 1 HD",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/05/23/posters_705b90fab72b9e3316950fc83aa81b83_goplay_channel_1_poster.png",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/channel_1_hd.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/channel_1_hd.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Channel S HD",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/11/09/images_0e097ba9fd6dbec7424881b1b7064fd3_goplay_poster.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/channel_s_hd.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/channel_s_hd.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Rajdhani TV",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/02/18/images_1fedf13c4c31fe5b775188e77be9320d_goplay_thumbnail.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/rajdhani_tv.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/rajdhani_tv.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Nexus TV",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/09/images_ad9c3fd985b595cb46b7a65711d98113_goplay_320x480_logo_bd_1_17.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/nexus_tv.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/nexus_tv.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Mohona TV",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/09/images_8c4b65bbae2bbe591b1de8c3c5c045e9_goplay_320x480_logo_bd_1_16.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/mohona_tv.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/mohona_tv.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Global TV HD",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/09/images_a2ea0296f7239da7e4c2944ebf229c2b_goplay_320x480_logo_bd_1_32.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/global_tv_hd.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/global_tv_hd.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Channel 9",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/09/images_e1b855c4ca8f3d20d65e851e1c3fa3bd_goplay_320x480_logo_bd_1_33.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/channel_9.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/channel_9.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Bijoy TV",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/09/images_57248da45a491d53bd8f1f6ee800fe54_goplay_bijoy_tv_poster.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/bijoy_tv.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/bijoy_tv.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Bangla TV HD",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/09/images_dc9d4159245fa24d594d69f5f98124c5_goplay_poster.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/bangla_tv_hd.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/bangla_tv_hd.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Asian TV",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/09/images_f953668b884a5008b3d04ae72b729514_goplay_320x480_logo_bd_1_10.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/asian_tv.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/asian_tv.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Al Jazeera",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/26/images_ff57924928033805a6a29a8760798d5d_goplay_poster_copy.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/al_jazeera_int.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/al_jazeera_int.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "CNA",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/06/30/posters_fe8f136804dfe44783cf23f4e3c73e7d_goplay_poster.png",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/cna_sd.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/cna_sd.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "CNN",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/06/30/images_787789e7e692d74d2dbc45ad16120882_goplay_poster.png",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/cnn_sd.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/cnn_sd.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "France 24",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/10/30/images_66800c5b41d02fc02a6608b7063f4ddb_goplay_poster.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/france24.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/france24.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "RTR Planeta",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/06/08/posters_2fa56bde6e5ee237f7345bf75d13c2ce_goplay_poster_copy.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/rtr_planeta.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/rtr_planeta.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Zee Cafe HD",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/04/10/images_1875b86a2f6a1eda268640bccaf8c01b_goplay_zee.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/zee_café_f4rn9wp5kx2tm7v.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/zee_café_f4rn9wp5kx2tm7v.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
+  },
+  {
+    "name": "Sony SAB HD",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/02/images_36692bfa41106017dfff4ba2ea5fe373_goplay_poster.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_sab_b3rt8lp1kx9fm6y.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_sab_b3rt8lp1kx9fm6y.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T09:00:19.264527+00:00",
+    "updated_at": "2026-12-08T09:00:19.264527+00:00"
   }
 ]
