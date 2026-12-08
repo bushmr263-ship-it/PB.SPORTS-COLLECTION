@@ -200,10 +200,44 @@ ALIAS_MAP = {
 }
 
 ALIAS_MAP.update({
+    # Sony Aath / Sony Ert aliases
     "sony ert": "Sony Aath",
     "sonyert": "Sony Aath",
     "sonyert hbe": "Sony Aath",
     "sony aath": "Sony Aath",
+
+    # Music & Movies
+    "zing sd": "Zing SD",
+    "zee action": "Zee Action",
+    "zee bangla cinema": "Zee Bangla Cinema",
+    "sony max": "Sony Max",
+    "sony pix hd": "Sony Pix HD",
+    "b4u music": "B4U Music",
+    "b4u movies": "B4U Movies",
+    "zee cinema hd": "Zee Cinema HD",
+    "and picture": "And Pictures",
+    "and pictures": "And Pictures",
+    "movie bangla": "Movie Bangla",
+    "lotus macau": "Lotus Macau",
+    "sony max 2": "Sony Max 2",
+    "sony max hd": "Sony Max HD",
+
+    # Bangla & News
+    "channel s hd": "Channel S HD",
+    "bangla tv hd": "Bangla TV HD",
+    "bijoy tv": "Bijoy TV",
+    "mohona tv": "Mohona TV",
+    "rajdhani tv": "Rajdhani TV",
+    "nexus tv": "Nexus TV",
+    "global tv hd": "Global TV HD",
+    "channel 9": "Channel 9",
+    "asian tv": "Asian TV",
+    "ananda tv": "Ananda TV",
+    "channel 1 hd": "Channel 1 HD",
+    "jamuna tv": "Jamuna TV",
+    "islamic tv": "Islamic TV",
+    "star news hd": "Star News HD",
+    "channel 24": "Channel 24",
 })
 
 EXACT_URL_OWNER = {
@@ -358,7 +392,11 @@ def extract_from_json(obj, found):
 
         if is_valid_stream_url(stream_url):
             fname = stream_url.split("?")[0].split("/")[-1].lower()
-            ch_name = EXACT_URL_OWNER.get(fname) or canonical_channel_name(raw_name) or guess_name_from_m3u8(stream_url)
+            ch_name = (
+                EXACT_URL_OWNER.get(fname)
+                or canonical_channel_name(raw_name)
+                or guess_name_from_m3u8(stream_url)
+            )
             if ch_name and not is_junk_channel(ch_name, stream_url):
                 found.append({
                     "name": ch_name,
