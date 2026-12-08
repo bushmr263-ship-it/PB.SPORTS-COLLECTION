@@ -2,73 +2,59 @@ import json
 import os
 import re
 from datetime import datetime, timezone
+from urllib.parse import urljoin
 import requests
+from bs4 import BeautifulSoup
 
 OUTPUT_DIR = "ottplus_folder"
 JSON_FILE = os.path.join(OUTPUT_DIR, "ottplus.json")
 M3U_FILE = os.path.join(OUTPUT_DIR, "ottplus.m3u")
 
-# ১. এখানে যেকোনো সোর্স M3U বা JSON লিংক দিতে পারেন (ঐ চ্যানেলের নামে নতুন লিংক এলে অটো আসবে)
-SOURCE_FEEDS = [
-    # "https://example.com/feed.m3u",
-    # "https://example.com/feed.json",
+LIVE_SITE_URLS = [
+    "https://ottplus.bd/",
+    "https://ottplus.bd/live-tv",
 ]
 
-# ২. যেকোনো চ্যানেলের লিংক চেঞ্জ হলে বা নতুন লিংক পেলে এখানে বা সোর্স ফিডে দিলে অটো আপডেট হবে
-CHANNEL_LINKS = {
-    "Euro Sport HD": "",
-    "Sony Sports Ten 1 HD": "",
-    "Sony Sports Ten 2 HD": "",
-    "Sony Sports Ten 5 HD": "",
-    "Ten Cricket HD": "",
-    "Zee Bangla": "",
-    "Sony Entertainment SD": "",
-    "Sony Entertainment HD": "",
-    "Sony Aath": "",
-    "Zee TV": "",
-    "And TV": "",
-    "Zing SD": "",
-    "Zee Action": "",
-    "Zee Bangla Cinema": "",
-    "Sony Max": "",
-    "Sony Pix HD": "",
-    "B4U Music": "",
-    "B4U Movies": "",
-    "Zee Cinema HD": "",
-    "And Pictures": "",
-    "Movie Bangla": "",
-    "Lotus Macau": "",
-    "Sony Max 2": "",
-    "Sony Max HD": "",
+SOURCE_FEEDS = [
+    # প্রয়োজনে কোনো সরাসরি M3U বা JSON ফিড লিংক এখানে দিতে পারেন
+]
+
+OTTPLUS_CHANNELS = [
+    {"name": "Euro Sport HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
+    {"name": "Sony Sports Ten 1 HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
+    {"name": "Sony Sports Ten 2 HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
+    {"name": "Sony Sports Ten 5 HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
+    {"name": "Ten Cricket HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
+    {"name": "Zee Bangla", "group": "Bangla", "logo": "", "url": "", "status": "active"},
+    {"name": "Sony Entertainment SD", "group": "Hindi", "logo": "", "url": "", "status": "active"},
+    {"name": "Sony Entertainment HD", "group": "Hindi", "logo": "", "url": "", "status": "active"},
+    {"name": "Sony Aath", "group": "Bangla", "logo": "", "url": "", "status": "active"},
+    {"name": "Zee TV", "group": "Hindi", "logo": "", "url": "", "status": "active"},
+    {"name": "And TV", "group": "Hindi", "logo": "", "url": "", "status": "active"},
+    {"name": "Zing SD", "group": "Music", "logo": "", "url": "", "status": "active"},
+    {"name": "Zee Action", "group": "Movies", "logo": "", "url": "", "status": "active"},
+    {"name": "Zee Bangla Cinema", "group": "Bangla Movies", "logo": "", "url": "", "status": "active"},
+    {"name": "Sony Max", "group": "Movies", "logo": "", "url": "", "status": "active"},
+    {"name": "Sony Pix HD", "group": "Movies", "logo": "", "url": "", "status": "active"},
+    {"name": "B4U Music", "group": "Music", "logo": "", "url": "", "status": "active"},
+    {"name": "B4U Movies", "group": "Movies", "logo": "", "url": "", "status": "active"},
+    {"name": "Zee Cinema HD", "group": "Movies", "logo": "", "url": "", "status": "active"},
+    {"name": "And Pictures", "group": "Movies", "logo": "", "url": "", "status": "active"},
+    {"name": "Movie Bangla", "group": "Bangla Movies", "logo": "", "url": "", "status": "active"},
+    {"name": "Lotus Macau", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
+    {"name": "Sony Max 2", "group": "Movies", "logo": "", "url": "", "status": "active"},
+    {"name": "Sony Max HD", "group": "Movies", "logo": "", "url": "", "status": "active"},
+]
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "application/json,text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
 }
 
-# ottplus.bd এর চ্যানেল লিস্ট
-OTTPLUS_CHANNELS = [
-    {"name": "Euro Sport HD", "group": "Sports", "logo": "", "status": "active"},
-    {"name": "Sony Sports Ten 1 HD", "group": "Sports", "logo": "", "status": "active"},
-    {"name": "Sony Sports Ten 2 HD", "group": "Sports", "logo": "", "status": "active"},
-    {"name": "Sony Sports Ten 5 HD", "group": "Sports", "logo": "", "status": "active"},
-    {"name": "Ten Cricket HD", "group": "Sports", "logo": "", "status": "active"},
-    {"name": "Zee Bangla", "group": "Bangla", "logo": "", "status": "active"},
-    {"name": "Sony Entertainment SD", "group": "Hindi", "logo": "", "status": "active"},
-    {"name": "Sony Entertainment HD", "group": "Hindi", "logo": "", "status": "active"},
-    {"name": "Sony Aath", "group": "Bangla", "logo": "", "status": "active"},
-    {"name": "Zee TV", "group": "Hindi", "logo": "", "status": "active"},
-    {"name": "And TV", "group": "Hindi", "logo": "", "status": "active"},
-    {"name": "Zing SD", "group": "Music", "logo": "", "status": "active"},
-    {"name": "Zee Action", "group": "Movies", "logo": "", "status": "active"},
-    {"name": "Zee Bangla Cinema", "group": "Bangla Movies", "logo": "", "status": "active"},
-    {"name": "Sony Max", "group": "Movies", "logo": "", "status": "active"},
-    {"name": "Sony Pix HD", "group": "Movies", "logo": "", "status": "active"},
-    {"name": "B4U Music", "group": "Music", "logo": "", "status": "active"},
-    {"name": "B4U Movies", "group": "Movies", "logo": "", "status": "active"},
-    {"name": "Zee Cinema HD", "group": "Movies", "logo": "", "status": "active"},
-    {"name": "And Pictures", "group": "Movies", "logo": "", "status": "active"},
-    {"name": "Movie Bangla", "group": "Bangla Movies", "logo": "", "status": "active"},
-    {"name": "Lotus Macau", "group": "Entertainment", "logo": "", "status": "active"},
-    {"name": "Sony Max 2", "group": "Movies", "logo": "", "status": "active"},
-    {"name": "Sony Max HD", "group": "Movies", "logo": "", "status": "active"},
-]
+STREAM_REGEX = re.compile(
+    r'https?://[^\s"\'<>\\]+\.(?:m3u8|mpd|m3u)(?:\?[^\s"\'<>\\]*)?',
+    re.IGNORECASE,
+)
 
 
 def normalize_name(name: str) -> str:
@@ -78,7 +64,6 @@ def normalize_name(name: str) -> str:
 def parse_m3u_text(m3u_text: str):
     items = []
     meta = None
-
     for raw_line in (m3u_text or "").splitlines():
         line = raw_line.strip()
         if not line:
@@ -104,42 +89,139 @@ def parse_m3u_text(m3u_text: str):
     return items
 
 
+def extract_from_json_obj(obj, found_list):
+    if isinstance(obj, list):
+        for entry in obj:
+            extract_from_json_obj(entry, found_list)
+    elif isinstance(obj, dict):
+        name = str(
+            obj.get("name")
+            or obj.get("title")
+            or obj.get("channel_name")
+            or obj.get("channelName")
+            or ""
+        ).strip()
+        stream_url = str(
+            obj.get("url")
+            or obj.get("stream_url")
+            or obj.get("streamUrl")
+            or obj.get("hls_url")
+            or obj.get("mpd_url")
+            or obj.get("link")
+            or ""
+        ).strip()
+        logo = str(
+            obj.get("logo")
+            or obj.get("tvg-logo")
+            or obj.get("image")
+            or obj.get("poster")
+            or obj.get("thumbnail")
+            or ""
+        ).strip()
+        group = str(
+            obj.get("group")
+            or obj.get("group-title")
+            or obj.get("category")
+            or obj.get("genre")
+            or "General"
+        ).strip()
+
+        if name and stream_url.startswith(("http://", "https://")):
+            found_list.append({
+                "name": name,
+                "group": group,
+                "logo": logo,
+                "url": stream_url,
+                "status": "active",
+            })
+
+        for val in obj.values():
+            if isinstance(val, (list, dict)):
+                extract_from_json_obj(val, found_list)
+
+
+def scrape_site_for_streams():
+    discovered = []
+    known_names = [ch["name"] for ch in OTTPLUS_CHANNELS]
+
+    for site_url in LIVE_SITE_URLS:
+        try:
+            res = requests.get(site_url, headers=HEADERS, timeout=20)
+            if not res.ok:
+                continue
+            html = res.text
+
+            # 1. সরাসরি M3U8/MPD/M3U লিংক খুঁজে নেওয়া
+            raw_streams = list(dict.fromkeys(STREAM_REGEX.findall(html)))
+            for s_url in raw_streams:
+                clean_url = s_url.replace("\\/", "/")
+                if clean_url.lower().endswith(".m3u") or ".m3u?" in clean_url.lower():
+                    try:
+                        m_res = requests.get(clean_url, headers=HEADERS, timeout=15)
+                        if m_res.ok and "#EXTINF:" in m_res.text:
+                            discovered.extend(parse_m3u_text(m_res.text))
+                    except Exception:
+                        pass
+
+            # 2. HTML কার্ড/এলিমেন্ট থেকে চ্যানেলের নাম ও লোগো নেওয়া
+            soup = BeautifulSoup(html, "html.parser")
+            for img in soup.find_all("img"):
+                alt_text = (img.get("alt") or img.get("title") or "").strip()
+                src = (img.get("src") or img.get("data-src") or "").strip()
+                full_logo = urljoin(site_url, src) if src else ""
+                if alt_text:
+                    for k_name in known_names:
+                        if normalize_name(k_name) in normalize_name(alt_text) or normalize_name(alt_text) in normalize_name(k_name):
+                            discovered.append({
+                                "name": k_name,
+                                "group": "General",
+                                "logo": full_logo,
+                                "url": "",
+                                "status": "active",
+                            })
+
+            # 3. পেজের ভেতরের JSON বা API এন্ডপয়েন্ট চেক করা
+            api_matches = re.findall(
+                r'https?://[^\s"\'<>\\]*(?:api|channel|stream|live|iptv|playlist)[^\s"\'<>\\]*',
+                html,
+                re.IGNORECASE,
+            )
+            for api_u in list(dict.fromkeys(api_matches))[:15]:
+                clean_api = api_u.replace("\\/", "/")
+                try:
+                    a_res = requests.get(clean_api, headers=HEADERS, timeout=12)
+                    if not a_res.ok:
+                        continue
+                    txt = a_res.text.strip()
+                    if "#EXTINF:" in txt:
+                        discovered.extend(parse_m3u_text(txt))
+                    elif txt.startswith("{") or txt.startswith("["):
+                        extract_from_json_obj(a_res.json(), discovered)
+                except Exception:
+                    pass
+
+        except Exception as e:
+            print(f"Scrape skipped ({site_url}): {e}")
+
+    return discovered
+
+
 def fetch_external_feeds():
     collected = []
-    headers = {"User-Agent": "Mozilla/5.0"}
-
     for feed_url in SOURCE_FEEDS:
         feed_url = (feed_url or "").strip()
         if not feed_url:
             continue
         try:
-            res = requests.get(feed_url, headers=headers, timeout=20)
+            res = requests.get(feed_url, headers=HEADERS, timeout=20)
             res.raise_for_status()
             text = res.text.strip()
-
             if text.startswith("#EXTM3U") or "#EXTINF:" in text:
                 collected.extend(parse_m3u_text(text))
             else:
-                data = res.json()
-                rows = data if isinstance(data, list) else (data.get("channels") or data.get("data") or [])
-                for r in rows:
-                    if not isinstance(r, dict):
-                        continue
-                    name = (r.get("name") or r.get("title") or r.get("channel_name") or "").strip()
-                    url = (r.get("url") or r.get("stream_url") or r.get("link") or "").strip()
-                    logo = (r.get("logo") or r.get("tvg-logo") or r.get("image") or "").strip()
-                    group = (r.get("group") or r.get("group-title") or r.get("category") or "General").strip()
-                    if name and url.startswith(("http://", "https://")):
-                        collected.append({
-                            "name": name,
-                            "group": group,
-                            "logo": logo,
-                            "url": url,
-                            "status": "active",
-                        })
+                extract_from_json_obj(res.json(), collected)
         except Exception as e:
             print(f"Feed skipped ({feed_url}): {e}")
-
     return collected
 
 
@@ -152,26 +234,6 @@ def load_existing():
             return data if isinstance(data, list) else []
     except Exception:
         return []
-
-
-def build_incoming_list():
-    link_map_norm = {normalize_name(k): (v or "").strip() for k, v in CHANNEL_LINKS.items()}
-    incoming = []
-
-    for ch in OTTPLUS_CHANNELS:
-        name = (ch.get("name") or "").strip()
-        key = normalize_name(name)
-        mapped_url = link_map_norm.get(key, "")
-        incoming.append({
-            "name": name,
-            "group": ch.get("group") or "General",
-            "logo": ch.get("logo") or "",
-            "url": mapped_url,
-            "status": "active",
-        })
-
-    incoming.extend(fetch_external_feeds())
-    return incoming
 
 
 def merge_channels(existing_list, incoming_list):
@@ -202,7 +264,7 @@ def merge_channels(existing_list, incoming_list):
             continue
 
         new_url = (item.get("url") or "").strip()
-        new_links = [new_url] if new_url else []
+        new_links = [new_url] if new_url.startswith(("http://", "https://")) else []
 
         if key in merged_map:
             existing_ch = merged_map[key]
@@ -224,10 +286,12 @@ def merge_channels(existing_list, incoming_list):
                 changed = True
 
             existing_ch["links"] = existing_links
-            if item.get("logo"):
+            if item.get("logo") and not existing_ch.get("logo"):
                 existing_ch["logo"] = item["logo"]
-            if item.get("group"):
+                changed = True
+            if item.get("group") and existing_ch.get("group") == "General" and item.get("group") != "General":
                 existing_ch["group"] = item["group"]
+                changed = True
             existing_ch["status"] = "active"
             if changed:
                 existing_ch["updated_at"] = now_iso
@@ -265,7 +329,6 @@ def save_outputs(channels):
             + ([ch["url"].strip()] if ch.get("url") else [])
         ))
 
-        # সর্বশেষ (নতুন) লিংক আগে বা সব লিংক সিরিয়ালি যুক্ত করা
         if links:
             for link in links:
                 m3u_lines.append(f'#EXTINF:-1 tvg-logo="{logo}" group-title="{group}",{name}')
@@ -279,6 +342,6 @@ def save_outputs(channels):
 
 if __name__ == "__main__":
     existing = load_existing()
-    incoming = build_incoming_list()
+    incoming = OTTPLUS_CHANNELS + scrape_site_for_streams() + fetch_external_feeds()
     final_channels = merge_channels(existing, incoming)
     save_outputs(final_channels)
