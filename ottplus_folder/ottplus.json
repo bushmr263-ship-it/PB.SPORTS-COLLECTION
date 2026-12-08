@@ -61,7 +61,7 @@
   },
   {
     "name": "Zee Bangla",
-    "group": "Bangla",
+    "group": "Bangla Movies",
     "logo": "",
     "url": "",
     "links": [],
@@ -82,12 +82,14 @@
   {
     "name": "Sony Entertainment HD",
     "group": "Hindi",
-    "logo": "",
-    "url": "",
-    "links": [],
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_7c28a9448e198122cd3c524e08e94a75_goplay_poster_copy.jpg",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ent_hd_k7nm9px2qw4vz8a.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_ent_hd_k7nm9px2qw4vz8a.m3u8"
+    ],
     "status": "active",
-    "added_at": "2026-12-08T08:09:11.243780+00:00",
-    "updated_at": "2026-12-08T08:09:11.243780+00:00"
+    "added_at": "2026-12-08T08:16:50.600955+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
   },
   {
     "name": "Sony Aath",
@@ -140,7 +142,7 @@
     "updated_at": "2026-12-08T08:09:11.243780+00:00"
   },
   {
-    "name": "Zee Bangla Cinema",
+    "name": "Zee Bangla",
     "group": "Bangla Movies",
     "logo": "",
     "url": "",
@@ -230,7 +232,7 @@
     "updated_at": "2026-12-08T08:09:11.243780+00:00"
   },
   {
-    "name": "Sony Max 2",
+    "name": "Sony Max",
     "group": "Movies",
     "logo": "",
     "url": "",
@@ -240,7 +242,7 @@
     "updated_at": "2026-12-08T08:09:11.243780+00:00"
   },
   {
-    "name": "Sony Max HD",
+    "name": "Sony Max",
     "group": "Movies",
     "logo": "",
     "url": "",
@@ -248,18 +250,6 @@
     "status": "active",
     "added_at": "2026-12-08T08:09:11.243780+00:00",
     "updated_at": "2026-12-08T08:09:11.243780+00:00"
-  },
-  {
-    "name": "Default Ad Campaign",
-    "group": "General",
-    "logo": "",
-    "url": "https://api.ottplus.bd/v1/ads/campaigns/1.xml",
-    "links": [
-      "https://api.ottplus.bd/v1/ads/campaigns/1.xml"
-    ],
-    "status": "active",
-    "added_at": "2026-12-08T08:16:50.600955+00:00",
-    "updated_at": "2026-12-08T08:16:50.600955+00:00"
   },
   {
     "name": "Jamuna TV",
@@ -286,8 +276,8 @@
     "updated_at": "2026-12-08T08:16:50.600955+00:00"
   },
   {
-    "name": "Sony Entertainmaint HD",
-    "group": "General",
+    "name": "Sony Entertainment HD",
+    "group": "Hindi",
     "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_7c28a9448e198122cd3c524e08e94a75_goplay_poster_copy.jpg",
     "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ent_hd_k7nm9px2qw4vz8a.m3u8",
     "links": [
@@ -295,7 +285,7 @@
     ],
     "status": "active",
     "added_at": "2026-12-08T08:16:50.600955+00:00",
-    "updated_at": "2026-12-08T08:16:50.600955+00:00"
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
   },
   {
     "name": "Cartoon Network HD",
@@ -308,5 +298,547 @@
     "status": "active",
     "added_at": "2026-12-08T08:16:50.600955+00:00",
     "updated_at": "2026-12-08T08:16:50.600955+00:00"
+  },
+  {
+    "name": "hum",
+    "group": "General",
+    "logo": "",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/hum_sitaray.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/hum_sitaray.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "sony ent hd",
+    "group": "General",
+    "logo": "",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ent_hd_k7nm9px2qw4vz8a.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_ent_hd_k7nm9px2qw4vz8a.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "cn hd",
+    "group": "General",
+    "logo": "",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/cn_hd.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/cn_hd.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "euro sports hd",
+    "group": "General",
+    "logo": "",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/euro_sports_hd.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/euro_sports_hd.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "sony ten 2",
+    "group": "General",
+    "logo": "",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_2_r6bv1yn8pk4wm9q.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_2_r6bv1yn8pk4wm9q.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "sony ten 5",
+    "group": "General",
+    "logo": "",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "sony ten 1",
+    "group": "General",
+    "logo": "",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v.m3u8",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "OTT Plus",
+    "group": "General",
+    "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/04/09/logo_inverses_bcd40b849d286cbde955721a12a606cc_goplay_images_2df103330b838df213023b441df86940_goplay_ottplus.png?w=480",
+    "url": "",
+    "links": [],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "Google Playstore",
+    "group": "General",
+    "logo": "https://ottplus.bd/images/google-play.png?w=384",
+    "url": "",
+    "links": [],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "App Store",
+    "group": "General",
+    "logo": "https://ottplus.bd/images/apple-play.png?w=384",
+    "url": "",
+    "links": [],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "Android TV",
+    "group": "General",
+    "logo": "https://ottplus.bd/images/android-tv.png?w=384",
+    "url": "",
+    "links": [],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "bottom-nav-icon",
+    "group": "General",
+    "logo": "https://ottplus.bd/images/icons/bottom-navbar-icon.svg?w=128",
+    "url": "",
+    "links": [],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "icecream",
+    "group": "General",
+    "logo": "",
+    "url": "https://www.chorki.net/movie/icecream",
+    "links": [
+      "https://www.chorki.net/movie/icecream"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "happily married",
+    "group": "General",
+    "logo": "",
+    "url": "https://www.chorki.net/movie/happily-married",
+    "links": [
+      "https://www.chorki.net/movie/happily-married"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "subtitles e38fb806aaafca25d7eb2f9b2cbc5975 goplay bd platform happilly married eng.vtt",
+    "group": "General",
+    "logo": "",
+    "url": "https://video.chorkicdn.com/uploads/subtitles/2026/10/11/subtitles_e38fb806aaafca25d7eb2f9b2cbc5975_goplay_bd_platform_happilly_married_eng.vtt",
+    "links": [
+      "https://video.chorkicdn.com/uploads/subtitles/2026/10/11/subtitles_e38fb806aaafca25d7eb2f9b2cbc5975_goplay_bd_platform_happilly_married_eng.vtt"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "the university of chankharpul",
+    "group": "General",
+    "logo": "",
+    "url": "https://www.chorki.net/movie/the-university-of-chankharpul",
+    "links": [
+      "https://www.chorki.net/movie/the-university-of-chankharpul"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "subtitles 4171e964304e4a77e85660929bde9aca goplay uoc for platform.vtt",
+    "group": "General",
+    "logo": "",
+    "url": "https://video.chorkicdn.com/uploads/subtitles/2026/08/25/subtitles_4171e964304e4a77e85660929bde9aca_goplay_uoc_for_platform.vtt",
+    "links": [
+      "https://video.chorkicdn.com/uploads/subtitles/2026/08/25/subtitles_4171e964304e4a77e85660929bde9aca_goplay_uoc_for_platform.vtt"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "rongin surma",
+    "group": "General",
+    "logo": "",
+    "url": "https://www.chorki.net/shortfilm/rongin-surma",
+    "links": [
+      "https://www.chorki.net/shortfilm/rongin-surma"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "subtitles e602082c715929e17ee609fff3138b82 goplay rongin shurma.vtt",
+    "group": "General",
+    "logo": "",
+    "url": "https://video.chorkicdn.com/uploads/subtitles/2026/08/13/subtitles_e602082c715929e17ee609fff3138b82_goplay_rongin_shurma.vtt",
+    "links": [
+      "https://video.chorkicdn.com/uploads/subtitles/2026/08/13/subtitles_e602082c715929e17ee609fff3138b82_goplay_rongin_shurma.vtt"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "ekhane rajnoitik alap jorury",
+    "group": "General",
+    "logo": "",
+    "url": "https://www.chorki.net/movie/ekhane-rajnoitik-alap-jorury",
+    "links": [
+      "https://www.chorki.net/movie/ekhane-rajnoitik-alap-jorury"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "f7a8707f fd58 4873 9cc5 00aef9ffddb8",
+    "group": "General",
+    "logo": "",
+    "url": "https://bongobd.com/watch/f7a8707f-fd58-4873-9cc5-00aef9ffddb8",
+    "links": [
+      "https://bongobd.com/watch/f7a8707f-fd58-4873-9cc5-00aef9ffddb8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "74771024 94a6 456e 8c0d ec622dc511b9",
+    "group": "General",
+    "logo": "",
+    "url": "https://bongobd.com/watch/74771024-94a6-456e-8c0d-ec622dc511b9",
+    "links": [
+      "https://bongobd.com/watch/74771024-94a6-456e-8c0d-ec622dc511b9"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "utshob",
+    "group": "General",
+    "logo": "",
+    "url": "https://www.chorki.net/movie/utshob",
+    "links": [
+      "https://www.chorki.net/movie/utshob"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "subtitles ed00c642e81ddd8f6d55d3414d283205 goplay utshob full film final out chorki.vtt",
+    "group": "General",
+    "logo": "",
+    "url": "https://video.chorkicdn.com/uploads/subtitles/2025/08/06/subtitles_ed00c642e81ddd8f6d55d3414d283205_goplay_utshob_full_film_final_out_chorki.vtt",
+    "links": [
+      "https://video.chorkicdn.com/uploads/subtitles/2025/08/06/subtitles_ed00c642e81ddd8f6d55d3414d283205_goplay_utshob_full_film_final_out_chorki.vtt"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "eee1601b 37d3 4fc9 a859 eabed9523289",
+    "group": "General",
+    "logo": "",
+    "url": "https://bongobd.com/watch/eee1601b-37d3-4fc9-a859-eabed9523289",
+    "links": [
+      "https://bongobd.com/watch/eee1601b-37d3-4fc9-a859-eabed9523289"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "cha gorom",
+    "group": "General",
+    "logo": "",
+    "url": "https://www.chorki.net/movie/cha-gorom",
+    "links": [
+      "https://www.chorki.net/movie/cha-gorom"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "subtitles 12d3de259ec11e34d80b33e48e041229 goplay cha gorom edit.vtt",
+    "group": "General",
+    "logo": "",
+    "url": "https://video.chorkicdn.com/uploads/subtitles/2026/04/13/subtitles_12d3de259ec11e34d80b33e48e041229_goplay_cha_gorom_edit.vtt",
+    "links": [
+      "https://video.chorkicdn.com/uploads/subtitles/2026/04/13/subtitles_12d3de259ec11e34d80b33e48e041229_goplay_cha_gorom_edit.vtt"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "cha garam official trailer",
+    "group": "General",
+    "logo": "",
+    "url": "https://www.chorki.net/clip/cha-garam-official-trailer",
+    "links": [
+      "https://www.chorki.net/clip/cha-garam-official-trailer"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "daagi",
+    "group": "General",
+    "logo": "",
+    "url": "https://www.chorki.net/movie/daagi",
+    "links": [
+      "https://www.chorki.net/movie/daagi"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "subtitles 3d54d29495340f386f9947ea264fc093 goplay daagi.vtt",
+    "group": "General",
+    "logo": "",
+    "url": "https://video.chorkicdn.com/uploads/subtitles/2025/06/05/subtitles_3d54d29495340f386f9947ea264fc093_goplay_daagi.vtt",
+    "links": [
+      "https://video.chorkicdn.com/uploads/subtitles/2025/06/05/subtitles_3d54d29495340f386f9947ea264fc093_goplay_daagi.vtt"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "meu",
+    "group": "General",
+    "logo": "",
+    "url": "https://www.chorki.net/movie/meu",
+    "links": [
+      "https://www.chorki.net/movie/meu"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "subtitles 08653e83e54d62a4fcdda6762c1e3abb goplay miu subtitle.vtt",
+    "group": "General",
+    "logo": "",
+    "url": "https://video.chorkicdn.com/uploads/subtitles/2026/03/04/subtitles_08653e83e54d62a4fcdda6762c1e3abb_goplay_miu_subtitle.vtt",
+    "links": [
+      "https://video.chorkicdn.com/uploads/subtitles/2026/03/04/subtitles_08653e83e54d62a4fcdda6762c1e3abb_goplay_miu_subtitle.vtt"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "borbaad",
+    "group": "General",
+    "logo": "",
+    "url": "https://www.chorki.net/movie/borbaad",
+    "links": [
+      "https://www.chorki.net/movie/borbaad"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "subtitles 4a90d2c5c773dd7daa6d03490c28d8f6 goplay borbaad.vtt",
+    "group": "General",
+    "logo": "",
+    "url": "https://video.chorkicdn.com/uploads/subtitles/2025/06/05/subtitles_4a90d2c5c773dd7daa6d03490c28d8f6_goplay_borbaad.vtt",
+    "links": [
+      "https://video.chorkicdn.com/uploads/subtitles/2025/06/05/subtitles_4a90d2c5c773dd7daa6d03490c28d8f6_goplay_borbaad.vtt"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "09965576 5b5c 4465 94ec 2818cd37653b",
+    "group": "General",
+    "logo": "",
+    "url": "https://bongobd.com/watch/09965576-5b5c-4465-94ec-2818cd37653b",
+    "links": [
+      "https://bongobd.com/watch/09965576-5b5c-4465-94ec-2818cd37653b"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "toofan",
+    "group": "General",
+    "logo": "",
+    "url": "https://www.chorki.net/movie/toofan",
+    "links": [
+      "https://www.chorki.net/movie/toofan"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "subtitles 79ce190e5782d0c208fd2595c77d9a60 goplay toofan subtitle.vtt",
+    "group": "General",
+    "logo": "",
+    "url": "https://video.chorkicdn.com/uploads/subtitles/2024/09/18/subtitles_79ce190e5782d0c208fd2595c77d9a60_goplay_toofan_subtitle.vtt",
+    "links": [
+      "https://video.chorkicdn.com/uploads/subtitles/2024/09/18/subtitles_79ce190e5782d0c208fd2595c77d9a60_goplay_toofan_subtitle.vtt"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "cf2758b4 fc7b 4e32 9c08 992c9ff0afd3",
+    "group": "General",
+    "logo": "",
+    "url": "https://bongobd.com/watch/cf2758b4-fc7b-4e32-9c08-992c9ff0afd3",
+    "links": [
+      "https://bongobd.com/watch/cf2758b4-fc7b-4e32-9c08-992c9ff0afd3"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "a0754c76 9447 490b 804b f5e089d49dab",
+    "group": "General",
+    "logo": "",
+    "url": "https://bongobd.com/watch/a0754c76-9447-490b-804b-f5e089d49dab",
+    "links": [
+      "https://bongobd.com/watch/a0754c76-9447-490b-804b-f5e089d49dab"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "7dd7ce51 469d 4fea 8a09 6226ecd343c5",
+    "group": "General",
+    "logo": "",
+    "url": "https://bongobd.com/watch/7dd7ce51-469d-4fea-8a09-6226ecd343c5",
+    "links": [
+      "https://bongobd.com/watch/7dd7ce51-469d-4fea-8a09-6226ecd343c5"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "kacher manush dure thuiya dekhar vasha",
+    "group": "General",
+    "logo": "",
+    "url": "https://www.chorki.com/movie/kacher-manush-dure-thuiya-dekhar-vasha",
+    "links": [
+      "https://www.chorki.com/movie/kacher-manush-dure-thuiya-dekhar-vasha"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "a0f2f407 cbe0 46f0 8c44 bed3f1db25dc",
+    "group": "General",
+    "logo": "",
+    "url": "https://bongobd.com/watch/a0f2f407-cbe0-46f0-8c44-bed3f1db25dc",
+    "links": [
+      "https://bongobd.com/watch/a0f2f407-cbe0-46f0-8c44-bed3f1db25dc"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "munshigiri",
+    "group": "General",
+    "logo": "",
+    "url": "https://www.chorki.net/movie/munshigiri",
+    "links": [
+      "https://www.chorki.net/movie/munshigiri"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "subtitles 3ba727908dcd4eeff5a867d56a940645 goplay munshigiri.vtt",
+    "group": "General",
+    "logo": "",
+    "url": "https://video.chorkicdn.com/uploads/subtitles/2024/06/25/subtitles_3ba727908dcd4eeff5a867d56a940645_goplay_munshigiri.vtt",
+    "links": [
+      "https://video.chorkicdn.com/uploads/subtitles/2024/06/25/subtitles_3ba727908dcd4eeff5a867d56a940645_goplay_munshigiri.vtt"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "lifeline",
+    "group": "General",
+    "logo": "",
+    "url": "https://www.chorki.net/movie/lifeline",
+    "links": [
+      "https://www.chorki.net/movie/lifeline"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
+  },
+  {
+    "name": "subtitles ab0b2b5fe6b6c0d22460d45cd3617b40 goplay lifeline en subtitle.vtt",
+    "group": "General",
+    "logo": "",
+    "url": "https://video.chorkicdn.com/uploads/subtitles/2026/06/20/subtitles_ab0b2b5fe6b6c0d22460d45cd3617b40_goplay_lifeline_en_subtitle.vtt",
+    "links": [
+      "https://video.chorkicdn.com/uploads/subtitles/2026/06/20/subtitles_ab0b2b5fe6b6c0d22460d45cd3617b40_goplay_lifeline_en_subtitle.vtt"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T08:21:33.821605+00:00",
+    "updated_at": "2026-12-08T08:21:33.821605+00:00"
   }
 ]

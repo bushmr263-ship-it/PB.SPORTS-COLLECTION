@@ -9,15 +9,16 @@ https://drk6xq0vhn.gpcdn.net/hls/sony_ten_2_r6bv1yn8pk4wm9q.m3u8
 https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/08/31/posters_33d51892fd96ec876f905c5293a93af1_goplay_poster.jpg" group-title="Sports",Ten Cricket HD
 https://drk6xq0vhn.gpcdn.net/hls/ten_cricket_hd.m3u8
-#EXTINF:-1 tvg-logo="" group-title="Bangla",Zee Bangla
+#EXTINF:-1 tvg-logo="" group-title="Bangla Movies",Zee Bangla
 #EXTINF:-1 tvg-logo="" group-title="Hindi",Sony Entertainment SD
-#EXTINF:-1 tvg-logo="" group-title="Hindi",Sony Entertainment HD
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_7c28a9448e198122cd3c524e08e94a75_goplay_poster_copy.jpg" group-title="Hindi",Sony Entertainment HD
+https://drk6xq0vhn.gpcdn.net/hls/sony_ent_hd_k7nm9px2qw4vz8a.m3u8
 #EXTINF:-1 tvg-logo="" group-title="Bangla",Sony Aath
 #EXTINF:-1 tvg-logo="" group-title="Hindi",Zee TV
 #EXTINF:-1 tvg-logo="" group-title="Hindi",And TV
 #EXTINF:-1 tvg-logo="" group-title="Music",Zing SD
 #EXTINF:-1 tvg-logo="" group-title="Movies",Zee Action
-#EXTINF:-1 tvg-logo="" group-title="Bangla Movies",Zee Bangla Cinema
+#EXTINF:-1 tvg-logo="" group-title="Bangla Movies",Zee Bangla
 #EXTINF:-1 tvg-logo="" group-title="Movies",Sony Max
 #EXTINF:-1 tvg-logo="" group-title="Movies",Sony Pix HD
 #EXTINF:-1 tvg-logo="" group-title="Music",B4U Music
@@ -26,15 +27,100 @@ https://drk6xq0vhn.gpcdn.net/hls/ten_cricket_hd.m3u8
 #EXTINF:-1 tvg-logo="" group-title="Movies",And Pictures
 #EXTINF:-1 tvg-logo="" group-title="Bangla Movies",Movie Bangla
 #EXTINF:-1 tvg-logo="" group-title="Entertainment",Lotus Macau
-#EXTINF:-1 tvg-logo="" group-title="Movies",Sony Max 2
-#EXTINF:-1 tvg-logo="" group-title="Movies",Sony Max HD
-#EXTINF:-1 tvg-logo="" group-title="General",Default Ad Campaign
-https://api.ottplus.bd/v1/ads/campaigns/1.xml
+#EXTINF:-1 tvg-logo="" group-title="Movies",Sony Max
+#EXTINF:-1 tvg-logo="" group-title="Movies",Sony Max
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_d4653f1cf02659a899b5bcf7f21d917a_goplay_poster_image.jpg" group-title="General",Jamuna TV
 https://drk6xq0vhn.gpcdn.net/hls/jamuna_tv.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/10/31/images_69049cbee7b15ce5f72d85ef1f639c3b_goplay_poster.jpg" group-title="General",Hum Sitarey
 https://drk6xq0vhn.gpcdn.net/hls/hum_sitaray.m3u8
-#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_7c28a9448e198122cd3c524e08e94a75_goplay_poster_copy.jpg" group-title="General",Sony Entertainmaint HD
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_7c28a9448e198122cd3c524e08e94a75_goplay_poster_copy.jpg" group-title="Hindi",Sony Entertainment HD
 https://drk6xq0vhn.gpcdn.net/hls/sony_ent_hd_k7nm9px2qw4vz8a.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_81d71d95cd9fefc4491583081b074121_goplay_poster_copy.jpg" group-title="General",Cartoon Network HD
 https://drk6xq0vhn.gpcdn.net/hls/cn_hd.m3u8
+#EXTINF:-1 tvg-logo="" group-title="General",hum
+https://drk6xq0vhn.gpcdn.net/hls/hum_sitaray.m3u8
+#EXTINF:-1 tvg-logo="" group-title="General",sony ent hd
+https://drk6xq0vhn.gpcdn.net/hls/sony_ent_hd_k7nm9px2qw4vz8a.m3u8
+#EXTINF:-1 tvg-logo="" group-title="General",cn hd
+https://drk6xq0vhn.gpcdn.net/hls/cn_hd.m3u8
+#EXTINF:-1 tvg-logo="" group-title="General",euro sports hd
+https://drk6xq0vhn.gpcdn.net/hls/euro_sports_hd.m3u8
+#EXTINF:-1 tvg-logo="" group-title="General",sony ten 2
+https://drk6xq0vhn.gpcdn.net/hls/sony_ten_2_r6bv1yn8pk4wm9q.m3u8
+#EXTINF:-1 tvg-logo="" group-title="General",sony ten 5
+https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z.m3u8
+#EXTINF:-1 tvg-logo="" group-title="General",sony ten 1
+https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/04/09/logo_inverses_bcd40b849d286cbde955721a12a606cc_goplay_images_2df103330b838df213023b441df86940_goplay_ottplus.png?w=480" group-title="General",OTT Plus
+#EXTINF:-1 tvg-logo="https://ottplus.bd/images/google-play.png?w=384" group-title="General",Google Playstore
+#EXTINF:-1 tvg-logo="https://ottplus.bd/images/apple-play.png?w=384" group-title="General",App Store
+#EXTINF:-1 tvg-logo="https://ottplus.bd/images/android-tv.png?w=384" group-title="General",Android TV
+#EXTINF:-1 tvg-logo="https://ottplus.bd/images/icons/bottom-navbar-icon.svg?w=128" group-title="General",bottom-nav-icon
+#EXTINF:-1 tvg-logo="" group-title="General",icecream
+https://www.chorki.net/movie/icecream
+#EXTINF:-1 tvg-logo="" group-title="General",happily married
+https://www.chorki.net/movie/happily-married
+#EXTINF:-1 tvg-logo="" group-title="General",subtitles e38fb806aaafca25d7eb2f9b2cbc5975 goplay bd platform happilly married eng.vtt
+https://video.chorkicdn.com/uploads/subtitles/2026/10/11/subtitles_e38fb806aaafca25d7eb2f9b2cbc5975_goplay_bd_platform_happilly_married_eng.vtt
+#EXTINF:-1 tvg-logo="" group-title="General",the university of chankharpul
+https://www.chorki.net/movie/the-university-of-chankharpul
+#EXTINF:-1 tvg-logo="" group-title="General",subtitles 4171e964304e4a77e85660929bde9aca goplay uoc for platform.vtt
+https://video.chorkicdn.com/uploads/subtitles/2026/08/25/subtitles_4171e964304e4a77e85660929bde9aca_goplay_uoc_for_platform.vtt
+#EXTINF:-1 tvg-logo="" group-title="General",rongin surma
+https://www.chorki.net/shortfilm/rongin-surma
+#EXTINF:-1 tvg-logo="" group-title="General",subtitles e602082c715929e17ee609fff3138b82 goplay rongin shurma.vtt
+https://video.chorkicdn.com/uploads/subtitles/2026/08/13/subtitles_e602082c715929e17ee609fff3138b82_goplay_rongin_shurma.vtt
+#EXTINF:-1 tvg-logo="" group-title="General",ekhane rajnoitik alap jorury
+https://www.chorki.net/movie/ekhane-rajnoitik-alap-jorury
+#EXTINF:-1 tvg-logo="" group-title="General",f7a8707f fd58 4873 9cc5 00aef9ffddb8
+https://bongobd.com/watch/f7a8707f-fd58-4873-9cc5-00aef9ffddb8
+#EXTINF:-1 tvg-logo="" group-title="General",74771024 94a6 456e 8c0d ec622dc511b9
+https://bongobd.com/watch/74771024-94a6-456e-8c0d-ec622dc511b9
+#EXTINF:-1 tvg-logo="" group-title="General",utshob
+https://www.chorki.net/movie/utshob
+#EXTINF:-1 tvg-logo="" group-title="General",subtitles ed00c642e81ddd8f6d55d3414d283205 goplay utshob full film final out chorki.vtt
+https://video.chorkicdn.com/uploads/subtitles/2025/08/06/subtitles_ed00c642e81ddd8f6d55d3414d283205_goplay_utshob_full_film_final_out_chorki.vtt
+#EXTINF:-1 tvg-logo="" group-title="General",eee1601b 37d3 4fc9 a859 eabed9523289
+https://bongobd.com/watch/eee1601b-37d3-4fc9-a859-eabed9523289
+#EXTINF:-1 tvg-logo="" group-title="General",cha gorom
+https://www.chorki.net/movie/cha-gorom
+#EXTINF:-1 tvg-logo="" group-title="General",subtitles 12d3de259ec11e34d80b33e48e041229 goplay cha gorom edit.vtt
+https://video.chorkicdn.com/uploads/subtitles/2026/04/13/subtitles_12d3de259ec11e34d80b33e48e041229_goplay_cha_gorom_edit.vtt
+#EXTINF:-1 tvg-logo="" group-title="General",cha garam official trailer
+https://www.chorki.net/clip/cha-garam-official-trailer
+#EXTINF:-1 tvg-logo="" group-title="General",daagi
+https://www.chorki.net/movie/daagi
+#EXTINF:-1 tvg-logo="" group-title="General",subtitles 3d54d29495340f386f9947ea264fc093 goplay daagi.vtt
+https://video.chorkicdn.com/uploads/subtitles/2025/06/05/subtitles_3d54d29495340f386f9947ea264fc093_goplay_daagi.vtt
+#EXTINF:-1 tvg-logo="" group-title="General",meu
+https://www.chorki.net/movie/meu
+#EXTINF:-1 tvg-logo="" group-title="General",subtitles 08653e83e54d62a4fcdda6762c1e3abb goplay miu subtitle.vtt
+https://video.chorkicdn.com/uploads/subtitles/2026/03/04/subtitles_08653e83e54d62a4fcdda6762c1e3abb_goplay_miu_subtitle.vtt
+#EXTINF:-1 tvg-logo="" group-title="General",borbaad
+https://www.chorki.net/movie/borbaad
+#EXTINF:-1 tvg-logo="" group-title="General",subtitles 4a90d2c5c773dd7daa6d03490c28d8f6 goplay borbaad.vtt
+https://video.chorkicdn.com/uploads/subtitles/2025/06/05/subtitles_4a90d2c5c773dd7daa6d03490c28d8f6_goplay_borbaad.vtt
+#EXTINF:-1 tvg-logo="" group-title="General",09965576 5b5c 4465 94ec 2818cd37653b
+https://bongobd.com/watch/09965576-5b5c-4465-94ec-2818cd37653b
+#EXTINF:-1 tvg-logo="" group-title="General",toofan
+https://www.chorki.net/movie/toofan
+#EXTINF:-1 tvg-logo="" group-title="General",subtitles 79ce190e5782d0c208fd2595c77d9a60 goplay toofan subtitle.vtt
+https://video.chorkicdn.com/uploads/subtitles/2024/09/18/subtitles_79ce190e5782d0c208fd2595c77d9a60_goplay_toofan_subtitle.vtt
+#EXTINF:-1 tvg-logo="" group-title="General",cf2758b4 fc7b 4e32 9c08 992c9ff0afd3
+https://bongobd.com/watch/cf2758b4-fc7b-4e32-9c08-992c9ff0afd3
+#EXTINF:-1 tvg-logo="" group-title="General",a0754c76 9447 490b 804b f5e089d49dab
+https://bongobd.com/watch/a0754c76-9447-490b-804b-f5e089d49dab
+#EXTINF:-1 tvg-logo="" group-title="General",7dd7ce51 469d 4fea 8a09 6226ecd343c5
+https://bongobd.com/watch/7dd7ce51-469d-4fea-8a09-6226ecd343c5
+#EXTINF:-1 tvg-logo="" group-title="General",kacher manush dure thuiya dekhar vasha
+https://www.chorki.com/movie/kacher-manush-dure-thuiya-dekhar-vasha
+#EXTINF:-1 tvg-logo="" group-title="General",a0f2f407 cbe0 46f0 8c44 bed3f1db25dc
+https://bongobd.com/watch/a0f2f407-cbe0-46f0-8c44-bed3f1db25dc
+#EXTINF:-1 tvg-logo="" group-title="General",munshigiri
+https://www.chorki.net/movie/munshigiri
+#EXTINF:-1 tvg-logo="" group-title="General",subtitles 3ba727908dcd4eeff5a867d56a940645 goplay munshigiri.vtt
+https://video.chorkicdn.com/uploads/subtitles/2024/06/25/subtitles_3ba727908dcd4eeff5a867d56a940645_goplay_munshigiri.vtt
+#EXTINF:-1 tvg-logo="" group-title="General",lifeline
+https://www.chorki.net/movie/lifeline
+#EXTINF:-1 tvg-logo="" group-title="General",subtitles ab0b2b5fe6b6c0d22460d45cd3617b40 goplay lifeline en subtitle.vtt
+https://video.chorkicdn.com/uploads/subtitles/2026/06/20/subtitles_ab0b2b5fe6b6c0d22460d45cd3617b40_goplay_lifeline_en_subtitle.vtt
