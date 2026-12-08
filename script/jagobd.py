@@ -7,7 +7,6 @@ from bs4 import BeautifulSoup
 OUTPUT_DIR = "jagobd_folder"
 M3U_FILE = os.path.join(OUTPUT_DIR, "jagobd.m3u")
 
-# আপনার দেওয়া চ্যানেল লিস্ট (ডুপ্লিকেট এন্ট্রি পরিষ্কার করে রাখা হয়েছে)
 RAW_CHANNEL_NAMES = [
     "Al Jazeera",
     "Ananda TV",
@@ -110,7 +109,7 @@ RAW_CHANNEL_NAMES = [
     "Songsad TV",
 ]
 
-# কোনো চ্যানেলের নিশ্চিত .m3u8 বা .mpd লিংক থাকলে এখানে "চ্যানেলের নাম": "লিংক" আকারে দিন
+# নিশ্চিত .m3u8 বা .mpd লিংক থাকলে এখানে দিন
 KNOWN_STREAMS = {}
 
 START_URLS = [
@@ -154,6 +153,8 @@ def clean_name(raw: str) -> str:
 def is_valid_stream(url: str) -> bool:
     u = (url or "").strip().lower()
     if not u.startswith(("http://", "https://")):
+        return False
+    if "jagobd.com/" in u and not (".m3u8" in u or ".mpd" in u):
         return False
     return (".m3u8" in u) or (".mpd" in u)
 
@@ -234,11 +235,19 @@ def extract_stream_from_url(page_url: str) -> str:
                     try:
                         sub_res = requests.get(val, headers={**HEADERS, "Referer": page_url}, timeout=12)
                         if sub_res.ok:
-                            found = STREAM_REGEX.findall(sub_res.text)
-                            if found:
-                                return found[0].replace("\\/", "/")
+                            for found_u in STREAM_REGEX.findall(sub_res.text):
+                                clean_f = found_u.replace("\\/", "/")
+                                if is_valid_stream(clean_f):
+                                    return clean_f
                     except Exception:
                         pass
+
+        for sc in soup.find_all("script"):
+            txt = sc.string or ""
+            for found_u in STREAM_REGEX.findall(txt):
+                clean_f = found_u.replace("\\/", "/")
+                if is_valid_stream(clean_f):
+                    return clean_f
     except Exception:
         pass
     return ""
@@ -259,6 +268,8 @@ def build_channels():
         unique_names.append(name)
 
     channels = []
+    seen_streams = set()
+
     for name in unique_names:
         nk = normalize_key(name)
         matched_page = None
@@ -273,9 +284,12 @@ def build_channels():
         if not stream_url and matched_page:
             stream_url = extract_stream_from_url(matched_page["url"])
 
-        if not stream_url:
-            slug_part = slug_candidates(name)[0] if slug_candidates(name) else ""
-            stream_url = f"https://jagobd.com/{slug_part}" if slug_part else "https://jagobd.com/"
+        # শুধু আসল .m3u8 বা .mpd লিংক পেলেই যুক্ত হবে; পেজের লিংক বসবে না
+        if not stream_url or not is_valid_stream(stream_url):
+            continue
+        if stream_url in seen_streams:
+            continue
+        seen_streams.add(stream_url)
 
         channels.append({
             "name": name,
@@ -297,7 +311,7 @@ def save_m3u_only(channels):
     with open(M3U_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
-    print(f"JagoBD Bangla M3U Ready | Total Channels: {len(channels)}")
+    print(f"JagoBD Bangla M3U Ready | Total Real Streams: {len(channels)}")
 
 
 if __name__ == "__main__":
