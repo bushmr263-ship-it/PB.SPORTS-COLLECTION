@@ -33,6 +33,10 @@ https://drk6xq0vhn.gpcdn.net/hls/bijoy_tv.m3u8
 https://drk6xq0vhn.gpcdn.net/hls/bangla_tv_hd.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/09/images_f953668b884a5008b3d04ae72b729514_goplay_320x480_logo_bd_1_10.jpg" group-title="Bangla",Asian TV
 https://drk6xq0vhn.gpcdn.net/hls/asian_tv.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/02/images_4e280822db1b33f6a0d10a2a2e4584ea_goplay_thumbnail1.jpg?w=1080" group-title="Bangla Movies",Movie Bangla
+https://drk6xq0vhn.gpcdn.net/hls/movie_bangla.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/04/10/images_406462665185fb4f78c60b6471039b04_goplay_thumbnail.jpg?w=1080" group-title="Bangla Movies",Zee Bangla Cinema
+https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_cinema_e7kn3tv8qp5lx2z.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_e076f74905b6ef84178ab192781c58d4_goplay_poster_copy.jpg" group-title="Hindi",Sony Entertainment SD
 https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_7c28a9448e198122cd3c524e08e94a75_goplay_poster_copy.jpg" group-title="Hindi",Sony Entertainment HD
@@ -57,6 +61,28 @@ https://drk6xq0vhn.gpcdn.net/hls/kbs_world.m3u8
 https://drk6xq0vhn.gpcdn.net/hls/nhk_world.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/10/30/images_c9625e40c8ecd3a402aee0bdd1e342a4_goplay_poster.jpg" group-title="Entertainment",TV5 Monde
 https://drk6xq0vhn.gpcdn.net/hls/tv5_monde.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/10/30/images_92c2ee59ecc600cbfe5d3f125fda5d56_goplay_thumbnail.jpg?w=1080" group-title="Entertainment",Lotus Macau
+https://drk6xq0vhn.gpcdn.net/hls/lotus_macau_hd.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/06/21/images_0a441f0a961daecc6183a44165efecc6_goplay_group_2.png?w=1080" group-title="Music",Zing SD
+https://drk6xq0vhn.gpcdn.net/hls/zing_r2wp8mv4kq1yt6m.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/10/29/images_be71047d1656bbe5e92f232132bdeea5_goplay_thumbnail.jpg?w=1080" group-title="Music",B4U Music
+https://drk6xq0vhn.gpcdn.net/hls/b4u_music.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/04/10/images_48a3448f6cb00876d8b1d541cbf9e6dd_goplay_thumbnail.jpg?w=1080" group-title="Movies",Zee Action
+https://drk6xq0vhn.gpcdn.net/hls/zee_action_y1kb7mn3xd8vr5w.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/02/images_e32e56760c9238d54c4d083eba29bbd9_goplay_thumbnail.jpg?w=1080" group-title="Movies",Sony Max
+https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/03/images_99d5aa7f0dfdf616d4c6e800e48bb0e0_goplay_thumbnail.jpg?w=1080" group-title="Movies",Sony Max 2
+https://drk6xq0vhn.gpcdn.net/hls/sony_max_2_h2gn8bv4sk6tp9m.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/02/images_e32e56760c9238d54c4d083eba29bbd9_goplay_thumbnail.jpg?w=1080" group-title="Movies",Sony Max HD
+https://drk6xq0vhn.gpcdn.net/hls/set_max_hd_x9yw3tq7lm1rv5k.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/02/images_651fa871861df50c04ffe8046e94c946_goplay_thumbnail.jpg?w=1080" group-title="Movies",Sony Pix HD
+https://drk6xq0vhn.gpcdn.net/hls/sony_pix_t8pz2vb6gd4ry1m.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/10/28/images_c4c12fb18404022a798a973692b692d2_goplay_1thumbnail.jpg?w=1080" group-title="Movies",B4U Movies
+https://drk6xq0vhn.gpcdn.net/hls/b4u_movies.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/02/images_fd846e23a6fa58f479d350e24d0b66f4_goplay_thumbnail.jpg?w=1080" group-title="Movies",Zee Cinema HD
+https://drk6xq0vhn.gpcdn.net/hls/zee_cinema_hd_t4tm1xp7lv5fd9z.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/02/images_44d2c86d4eb1f93a35d8106f02fc24e7_goplay_thumbnail.jpg?w=1080" group-title="Movies",And Pictures
+https://drk6xq0vhn.gpcdn.net/hls/and_pictures_hd_c9wk5vb2rp8my3t.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_60136ecbf66fee190bbf4f0924765215_goplay_320x480_poster.jpg" group-title="Infotainment",Discovery HD
 https://drk6xq0vhn.gpcdn.net/hls/discovery_hd.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_81d71d95cd9fefc4491583081b074121_goplay_poster_copy.jpg" group-title="Kids",Cartoon Network HD
