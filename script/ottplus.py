@@ -13,6 +13,7 @@ LIVE_SITE_URLS = [
     "https://ottplus.bd/live-tv",
     "https://ottplus.bd/live-tvs",
     "https://ottplus.bd/channels",
+    "https://ottplus.bd/live-tvs/tv-categories/music-movies",
 ]
 
 SOURCE_FEEDS = []
@@ -141,6 +142,8 @@ ALIAS_MAP = {
     "sony ent hd": "Sony Entertainment HD",
     "sony entertainmaint hd": "Sony Entertainment HD",
     "sony entertainment hd": "Sony Entertainment HD",
+    "sony ent sd": "Sony Entertainment SD",
+    "sony entertainment sd": "Sony Entertainment SD",
     "sony sab": "Sony SAB HD",
     "sony sab hd": "Sony SAB HD",
     "zee café": "Zee Cafe HD",
@@ -470,7 +473,6 @@ def build_channel_list(incoming_list):
     channel_map = {}
     order_keys = []
 
-    # প্রথমে OTTPLUS_CHANNELS-এর সব চ্যানেল সিরিয়াল ও গ্রুপ ঠিক রেখে যুক্ত করা হচ্ছে
     for base_ch in OTTPLUS_CHANNELS:
         c_name = canonical_channel_name(base_ch["name"])
         if not c_name or is_junk_channel(c_name, ""):
@@ -485,7 +487,6 @@ def build_channel_list(incoming_list):
             }
             order_keys.append(key)
 
-    # এরপর স্ক্র্যাপ করা বা ফিড থেকে আসা সব চ্যানেল ও লিংক যুক্ত করা হচ্ছে
     for item in incoming_list:
         raw_name = (item.get("name") or "").strip()
         c_name = canonical_channel_name(raw_name)
@@ -528,7 +529,6 @@ def save_m3u_only(channels):
         group = ch.get("group") or "General"
         links = [u for u in (ch.get("links") or []) if is_link_allowed_for_channel(name, u)]
 
-        # সর্বশেষ লিংক আগে যুক্ত করা হচ্ছে (reversed)
         added_for_this_ch = 0
         for link in reversed(links):
             if link in seen_urls:
