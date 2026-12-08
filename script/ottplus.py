@@ -206,6 +206,13 @@ ALIAS_MAP.update({
     "sony aath": "Sony Aath",
 })
 
+EXACT_URL_OWNER = {
+    "sony_ten_1_j5wk9mr2xp7tq3v.m3u8": "Sony Sports Ten 1 HD",
+    "sony_c1kn7tv9qm3lx5w.m3u8": "Sony Aath",
+    "sony_k7nm9px2qw4vz8a.m3u8": "Sony Entertainment HD",
+    "sony_ent_hd_k7nm9px2qw4vz8a.m3u8": "Sony Entertainment HD",
+}
+
 
 def normalize_key(text: str) -> str:
     s = (text or "").strip().lower()
@@ -248,6 +255,9 @@ def canonical_channel_name(raw_name: str) -> str:
 
 def guess_name_from_m3u8(url: str) -> str:
     clean_path = url.split("?")[0].split("/")[-1]
+    fname_lower = clean_path.lower()
+    if fname_lower in EXACT_URL_OWNER:
+        return EXACT_URL_OWNER[fname_lower]
     base = re.sub(r"\.m3u8$", "", clean_path, flags=re.IGNORECASE)
     base = re.sub(r"_[a-z0-9]{6,}$", "", base, flags=re.IGNORECASE)
     base = base.replace("_", " ").replace("-", " ").strip()
@@ -260,6 +270,22 @@ def get_preferred_group(ch_name: str, current_group: str = "General") -> str:
         if normalize_key(item["name"]) == nk:
             return item["group"]
     return current_group or "General"
+
+
+def filter_owner_links(ch_name: str, urls: list) -> list:
+    cleaned = []
+    for u in urls:
+        u = (u or "").strip()
+        if not is_valid_stream_url(u):
+            continue
+        fname = u.split("?")[0].split("/")[-1].lower()
+        owner = EXACT_URL_OWNER.get(fname)
+        # নির্দিষ্ট মালিক জানা থাকলে ভুল চ্যানেলে রাখবে না; নতুন লিংক এলে অটো অ্যাড হবে
+        if owner and normalize_key(owner) != normalize_key(ch_name):
+            continue
+        if u not in cleaned:
+            cleaned.append(u)
+    return cleaned
 
 
 def parse_m3u_text(m3u_text: str):
@@ -285,7 +311,8 @@ def parse_m3u_text(m3u_text: str):
             continue
         else:
             if meta is not None and is_valid_stream_url(line):
-                ch_name = meta["name"] or guess_name_from_m3u8(line)
+                fname = line.split("?")[0].split("/")[-1].lower()
+                ch_name = EXACT_URL_OWNER.get(fname) or meta["name"] or guess_name_from_m3u8(line)
                 if ch_name and not is_junk_channel(ch_name, line):
                     meta["name"] = ch_name
                     meta["group"] = get_preferred_group(ch_name, meta["group"])
@@ -330,7 +357,8 @@ def extract_from_json(obj, found):
         ).strip()
 
         if is_valid_stream_url(stream_url):
-            ch_name = canonical_channel_name(raw_name) or guess_name_from_m3u8(stream_url)
+            fname = stream_url.split("?")[0].split("/")[-1].lower()
+            ch_name = EXACT_URL_OWNER.get(fname) or canonical_channel_name(raw_name) or guess_name_from_m3u8(stream_url)
             if ch_name and not is_junk_channel(ch_name, stream_url):
                 found.append({
                     "name": ch_name,
@@ -457,15 +485,6 @@ def load_existing():
         return []
 
 
-def collect_valid_links(urls: list) -> list:
-    cleaned = []
-    for u in urls:
-        u = (u or "").strip()
-        if is_valid_stream_url(u) and u not in cleaned:
-            cleaned.append(u)
-    return cleaned
-
-
 def merge_channels(existing_list, incoming_list):
     merged_map = {}
     order_keys = []
@@ -478,7 +497,7 @@ def merge_channels(existing_list, incoming_list):
             continue
         key = normalize_key(c_name)
         raw_links = (ch.get("links") or []) + ([ch["url"].strip()] if ch.get("url") else [])
-        valid_links = collect_valid_links(raw_links)
+        valid_links = filter_owner_links(c_name, raw_links)
 
         if key in merged_map:
             prev = merged_map[key]
@@ -508,11 +527,12 @@ def merge_channels(existing_list, incoming_list):
         key = normalize_key(c_name)
 
         new_url = (item.get("url") or "").strip()
-        new_links = collect_valid_links([new_url]) if new_url else []
+        new_links = filter_owner_links(c_name, [new_url]) if new_url else []
 
         if key in merged_map:
             existing_ch = merged_map[key]
-            existing_links = collect_valid_links(
+            existing_links = filter_owner_links(
+                c_name,
                 (existing_ch.get("links") or []) + ([existing_ch["url"].strip()] if existing_ch.get("url") else [])
             )
 
@@ -573,7 +593,8 @@ def save_outputs(channels):
         name = ch.get("name", "TV Channel")
         logo = ch.get("logo", "")
         group = ch.get("group") or "General"
-        links = collect_valid_links(
+        links = filter_owner_links(
+            name,
             (ch.get("links") or []) + ([ch["url"].strip()] if ch.get("url") else [])
         )
 
