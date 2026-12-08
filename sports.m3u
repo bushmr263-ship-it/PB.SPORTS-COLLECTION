@@ -13,3 +13,19 @@ https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v_720/index.m3u8
 https://drk6xq0vhn.gpcdn.net/hls/sony_ten_2_r6bv1yn8pk4wm9q_720/index.m3u8
 #EXTINF:-1 tvg-logo="https://alixbd.com/assets/images/sonytensports5_1789211983.png" group-title="Sports",Sony Ten Sports 5
 https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z_720/index.m3u8
+#EXTINF:-1 tvg-logo="https://alixbd.com/assets/images/stargoldhd_1788806906.png" group-title="Hindi",Star Gold HD
+https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-star-gold/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-logo="https://alixbd.com/assets/images/stargoldselect_1788806915.png" group-title="Hindi",Star Gold Select
+https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-STAR-GOLD-SELECT-HD/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-logo="https://alixbd.com/assets/images/starmovies.png" group-title="English",Star Movies HD
+https://livetv.shamon-cable.net/proxy/proxy.php?id=ad809548c10c6cb571acf6f9d5c793a085d0
+#EXTINF:-1 tvg-logo="https://alixbd.com/assets/images/starmoviesselect.png" group-title="English",Star Movies Select
+https://livetv.shamon-cable.net/proxy/proxy.php?id=7307ad6796348e19a738c64938cd39514777
+#EXTINF:-1 tvg-logo="https://alixbd.com/assets/images/Colors%20Bangla.png" group-title="Indian Bangla",Colors Bangla
+https://livetv.shamon-cable.net/proxy/proxy.php?id=46daf13f73939b8fdd2a3e1acd64f25dd7be
+#EXTINF:-1 tvg-logo="https://alixbd.com/assets/images/colorsbanglacinema.png" group-title="Indian Bangla",Colors Bangla Cinema
+https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-COLORS-BANGLA-CINEMA/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-logo="https://alixbd.com/assets/images/colors-hd.png" group-title="Indian Bangla",Colors HD
+https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-COLORS-BANGLA-HD/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-logo="https://alixbd.com/assets/images/starjalshamovies.png" group-title="Indian Bangla",Jalsha Movies
+https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-JALSHA-MOVIES/tracks-v1a1/mono.ts.m3u8

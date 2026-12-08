@@ -6,7 +6,10 @@
     "url": "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-Star-sports-select-1/index.m3u8",
     "status": "active",
     "added_at": "2026-12-08T07:39:16.899105+00:00",
-    "updated_at": "2026-12-08T07:39:16.899105+00:00"
+    "updated_at": "2026-12-08T07:39:16.899105+00:00",
+    "links": [
+      "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-Star-sports-select-1/index.m3u8"
+    ]
   },
   {
     "name": "Star Select 2",
@@ -15,7 +18,10 @@
     "url": "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-Star-sports-select-2/tracks-v1a1/mono.ts.m3u8",
     "status": "active",
     "added_at": "2026-12-08T07:39:16.899105+00:00",
-    "updated_at": "2026-12-08T07:39:16.899105+00:00"
+    "updated_at": "2026-12-08T07:39:16.899105+00:00",
+    "links": [
+      "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-Star-sports-select-2/tracks-v1a1/mono.ts.m3u8"
+    ]
   },
   {
     "name": "Star Sports 1",
@@ -24,7 +30,10 @@
     "url": "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-STAR-SPORTS-1/index.m3u8",
     "status": "active",
     "added_at": "2026-12-08T07:39:16.899105+00:00",
-    "updated_at": "2026-12-08T07:39:16.899105+00:00"
+    "updated_at": "2026-12-08T07:39:16.899105+00:00",
+    "links": [
+      "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-STAR-SPORTS-1/index.m3u8"
+    ]
   },
   {
     "name": "Star Sports 3",
@@ -33,7 +42,10 @@
     "url": "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-STAR-SPORTS-3/tracks-v1a1/mono.ts.m3u8",
     "status": "active",
     "added_at": "2026-12-08T07:39:16.899105+00:00",
-    "updated_at": "2026-12-08T07:39:16.899105+00:00"
+    "updated_at": "2026-12-08T07:39:16.899105+00:00",
+    "links": [
+      "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-STAR-SPORTS-3/tracks-v1a1/mono.ts.m3u8"
+    ]
   },
   {
     "name": "Sony Ten Sports 1",
@@ -42,7 +54,10 @@
     "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v_720/index.m3u8",
     "status": "active",
     "added_at": "2026-12-08T07:39:16.899105+00:00",
-    "updated_at": "2026-12-08T07:39:16.899105+00:00"
+    "updated_at": "2026-12-08T07:39:16.899105+00:00",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v_720/index.m3u8"
+    ]
   },
   {
     "name": "Sony Ten Sports 2 (Server 2)",
@@ -51,7 +66,10 @@
     "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_2_r6bv1yn8pk4wm9q_720/index.m3u8",
     "status": "active",
     "added_at": "2026-12-08T07:39:16.899105+00:00",
-    "updated_at": "2026-12-08T07:39:16.899105+00:00"
+    "updated_at": "2026-12-08T07:39:16.899105+00:00",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_2_r6bv1yn8pk4wm9q_720/index.m3u8"
+    ]
   },
   {
     "name": "Sony Ten Sports 5",
@@ -60,6 +78,105 @@
     "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z_720/index.m3u8",
     "status": "active",
     "added_at": "2026-12-08T07:39:16.899105+00:00",
-    "updated_at": "2026-12-08T07:39:16.899105+00:00"
+    "updated_at": "2026-12-08T07:39:16.899105+00:00",
+    "links": [
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z_720/index.m3u8"
+    ]
+  },
+  {
+    "name": "Star Gold HD",
+    "group": "Hindi",
+    "logo": "https://alixbd.com/assets/images/stargoldhd_1788806906.png",
+    "url": "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-star-gold/tracks-v1a1/mono.ts.m3u8",
+    "links": [
+      "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-star-gold/tracks-v1a1/mono.ts.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T07:46:00.010961+00:00",
+    "updated_at": "2026-12-08T07:46:00.010961+00:00"
+  },
+  {
+    "name": "Star Gold Select",
+    "group": "Hindi",
+    "logo": "https://alixbd.com/assets/images/stargoldselect_1788806915.png",
+    "url": "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-STAR-GOLD-SELECT-HD/tracks-v1a1/mono.ts.m3u8",
+    "links": [
+      "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-STAR-GOLD-SELECT-HD/tracks-v1a1/mono.ts.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T07:46:00.010961+00:00",
+    "updated_at": "2026-12-08T07:46:00.010961+00:00"
+  },
+  {
+    "name": "Star Movies HD",
+    "group": "English",
+    "logo": "https://alixbd.com/assets/images/starmovies.png",
+    "url": "https://livetv.shamon-cable.net/proxy/proxy.php?id=ad809548c10c6cb571acf6f9d5c793a085d0",
+    "links": [
+      "https://livetv.shamon-cable.net/proxy/proxy.php?id=ad809548c10c6cb571acf6f9d5c793a085d0"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T07:46:00.010961+00:00",
+    "updated_at": "2026-12-08T07:46:00.010961+00:00"
+  },
+  {
+    "name": "Star Movies Select",
+    "group": "English",
+    "logo": "https://alixbd.com/assets/images/starmoviesselect.png",
+    "url": "https://livetv.shamon-cable.net/proxy/proxy.php?id=7307ad6796348e19a738c64938cd39514777",
+    "links": [
+      "https://livetv.shamon-cable.net/proxy/proxy.php?id=7307ad6796348e19a738c64938cd39514777"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T07:46:00.010961+00:00",
+    "updated_at": "2026-12-08T07:46:00.010961+00:00"
+  },
+  {
+    "name": "Colors Bangla",
+    "group": "Indian Bangla",
+    "logo": "https://alixbd.com/assets/images/Colors%20Bangla.png",
+    "url": "https://livetv.shamon-cable.net/proxy/proxy.php?id=46daf13f73939b8fdd2a3e1acd64f25dd7be",
+    "links": [
+      "https://livetv.shamon-cable.net/proxy/proxy.php?id=46daf13f73939b8fdd2a3e1acd64f25dd7be"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T07:46:00.010961+00:00",
+    "updated_at": "2026-12-08T07:46:00.010961+00:00"
+  },
+  {
+    "name": "Colors Bangla Cinema",
+    "group": "Indian Bangla",
+    "logo": "https://alixbd.com/assets/images/colorsbanglacinema.png",
+    "url": "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-COLORS-BANGLA-CINEMA/tracks-v1a1/mono.ts.m3u8",
+    "links": [
+      "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-COLORS-BANGLA-CINEMA/tracks-v1a1/mono.ts.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T07:46:00.010961+00:00",
+    "updated_at": "2026-12-08T07:46:00.010961+00:00"
+  },
+  {
+    "name": "Colors HD",
+    "group": "Indian Bangla",
+    "logo": "https://alixbd.com/assets/images/colors-hd.png",
+    "url": "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-COLORS-BANGLA-HD/tracks-v1a1/mono.ts.m3u8",
+    "links": [
+      "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-COLORS-BANGLA-HD/tracks-v1a1/mono.ts.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T07:46:00.010961+00:00",
+    "updated_at": "2026-12-08T07:46:00.010961+00:00"
+  },
+  {
+    "name": "Jalsha Movies",
+    "group": "Indian Bangla",
+    "logo": "https://alixbd.com/assets/images/starjalshamovies.png",
+    "url": "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-JALSHA-MOVIES/tracks-v1a1/mono.ts.m3u8",
+    "links": [
+      "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-JALSHA-MOVIES/tracks-v1a1/mono.ts.m3u8"
+    ],
+    "status": "active",
+    "added_at": "2026-12-08T07:46:00.010961+00:00",
+    "updated_at": "2026-12-08T07:46:00.010961+00:00"
   }
 ]
