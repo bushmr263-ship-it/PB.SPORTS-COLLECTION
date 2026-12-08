@@ -2,7 +2,7 @@ name: Auto Update Sports Channels
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "0 */3 * * *" # প্রতি ৩ ঘণ্টা পরপর চলবে
   workflow_dispatch:
 
 permissions:
