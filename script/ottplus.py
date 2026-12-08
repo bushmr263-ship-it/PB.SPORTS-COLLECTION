@@ -17,35 +17,75 @@ LIVE_SITE_URLS = [
 
 SOURCE_FEEDS = []
 
-# মূল চ্যানেল লিস্ট (লোগো ও গ্রুপ ঠিক রাখার জন্য)
 OTTPLUS_CHANNELS = [
+    # Sports
     {"name": "Euro Sport HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
     {"name": "Sony Sports Ten 1 HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
     {"name": "Sony Sports Ten 2 HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
     {"name": "Sony Sports Ten 5 HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
     {"name": "Ten Cricket HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
+
+    # Bangla / Hindi Entertainment
     {"name": "Zee Bangla", "group": "Bangla", "logo": "", "url": "", "status": "active"},
     {"name": "Sony Entertainment SD", "group": "Hindi", "logo": "", "url": "", "status": "active"},
     {"name": "Sony Entertainment HD", "group": "Hindi", "logo": "", "url": "", "status": "active"},
     {"name": "Sony Aath", "group": "Bangla", "logo": "", "url": "", "status": "active"},
     {"name": "Zee TV", "group": "Hindi", "logo": "", "url": "", "status": "active"},
     {"name": "And TV", "group": "Hindi", "logo": "", "url": "", "status": "active"},
+    {"name": "Hum Sitarey", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
+    {"name": "Hum Masala", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
+    {"name": "Lotus Macau", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
+    {"name": "Arirang", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
+
+    # Music & Movies
     {"name": "Zing SD", "group": "Music", "logo": "", "url": "", "status": "active"},
+    {"name": "B4U Music", "group": "Music", "logo": "", "url": "", "status": "active"},
     {"name": "Zee Action", "group": "Movies", "logo": "", "url": "", "status": "active"},
     {"name": "Zee Bangla Cinema", "group": "Bangla Movies", "logo": "", "url": "", "status": "active"},
+    {"name": "Movie Bangla", "group": "Bangla Movies", "logo": "", "url": "", "status": "active"},
     {"name": "Sony Max", "group": "Movies", "logo": "", "url": "", "status": "active"},
+    {"name": "Sony Max 2", "group": "Movies", "logo": "", "url": "", "status": "active"},
+    {"name": "Sony Max HD", "group": "Movies", "logo": "", "url": "", "status": "active"},
     {"name": "Sony Pix HD", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "B4U Music", "group": "Music", "logo": "", "url": "", "status": "active"},
     {"name": "B4U Movies", "group": "Movies", "logo": "", "url": "", "status": "active"},
     {"name": "Zee Cinema HD", "group": "Movies", "logo": "", "url": "", "status": "active"},
     {"name": "And Pictures", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Movie Bangla", "group": "Bangla Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Lotus Macau", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Max 2", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Max HD", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Jamuna TV", "group": "News", "logo": "", "url": "", "status": "active"},
-    {"name": "Hum Sitarey", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
+
+    # Infotainment & Documentary
+    {"name": "Turbo India", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
+    {"name": "TLC HD", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
+    {"name": "TLC", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
+    {"name": "ID HD", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
+    {"name": "Discovery Science", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
+    {"name": "Animal Planet HD", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
+    {"name": "Animal Planet", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
+    {"name": "Discovery SD", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
+    {"name": "Discovery HD", "group": "Infotainment", "logo": "", "url": "", "status": "active"},
+
+    # Kids
+    {"name": "Cartoon Network", "group": "Kids", "logo": "", "url": "", "status": "active"},
     {"name": "Cartoon Network HD", "group": "Kids", "logo": "", "url": "", "status": "active"},
+    {"name": "Sony YaY", "group": "Kids", "logo": "", "url": "", "status": "active"},
+    {"name": "Pogo", "group": "Kids", "logo": "", "url": "", "status": "active"},
+    {"name": "Discovery Kids", "group": "Kids", "logo": "", "url": "", "status": "active"},
+
+    # News & Bangladeshi Live TVs
+    {"name": "Jamuna TV", "group": "News", "logo": "", "url": "", "status": "active"},
+    {"name": "Islamic TV", "group": "News", "logo": "", "url": "", "status": "active"},
+    {"name": "Star News HD", "group": "News", "logo": "", "url": "", "status": "active"},
+    {"name": "Channel 24", "group": "News", "logo": "", "url": "", "status": "active"},
+    {"name": "Independent TV", "group": "News", "logo": "", "url": "", "status": "active"},
+    {"name": "Channel S HD", "group": "Bangla", "logo": "", "url": "", "status": "active"},
+    {"name": "Bangla TV HD", "group": "Bangla", "logo": "", "url": "", "status": "active"},
+    {"name": "Bijoy TV", "group": "Bangla", "logo": "", "url": "", "status": "active"},
+    {"name": "Mohona TV", "group": "Bangla", "logo": "", "url": "", "status": "active"},
+    {"name": "Rajdhani TV", "group": "Bangla", "logo": "", "url": "", "status": "active"},
+    {"name": "Nexus TV", "group": "Bangla", "logo": "", "url": "", "status": "active"},
+    {"name": "Global TV HD", "group": "Bangla", "logo": "", "url": "", "status": "active"},
+    {"name": "Channel 9", "group": "Bangla", "logo": "", "url": "", "status": "active"},
+    {"name": "Asian TV", "group": "Bangla", "logo": "", "url": "", "status": "active"},
+    {"name": "Ananda TV", "group": "Bangla", "logo": "", "url": "", "status": "active"},
+    {"name": "Channel 1 HD", "group": "Bangla", "logo": "", "url": "", "status": "active"},
 ]
 
 HEADERS = {
@@ -77,11 +117,27 @@ ALIAS_MAP = {
     "hum": "Hum Sitarey",
     "hum sitaray": "Hum Sitarey",
     "hum sitarey": "Hum Sitarey",
+    "hum masala": "Hum Masala",
+    "turbo india": "Turbo India",
+    "tlc hd": "TLC HD",
+    "tlc": "TLC",
+    "id hd": "ID HD",
+    "discovery science": "Discovery Science",
+    "animal planet hd": "Animal Planet HD",
+    "animal planet": "Animal Planet",
+    "discovery sd": "Discovery SD",
+    "discovery hd": "Discovery HD",
+    "arirang": "Arirang",
+    "cn": "Cartoon Network",
+    "cartoon network": "Cartoon Network",
+    "cn hd": "Cartoon Network HD",
+    "cartoon network hd": "Cartoon Network HD",
+    "sony yay": "Sony YaY",
+    "pogo": "Pogo",
+    "discovery kids": "Discovery Kids",
     "sony ent hd": "Sony Entertainment HD",
     "sony entertainmaint hd": "Sony Entertainment HD",
     "sony entertainment hd": "Sony Entertainment HD",
-    "cn hd": "Cartoon Network HD",
-    "cartoon network hd": "Cartoon Network HD",
     "euro sports hd": "Euro Sport HD",
     "euro sport hd": "Euro Sport HD",
     "sony ten 1": "Sony Sports Ten 1 HD",
@@ -92,6 +148,22 @@ ALIAS_MAP = {
     "sony sports ten 5 hd": "Sony Sports Ten 5 HD",
     "ten cricket hd": "Ten Cricket HD",
     "jamuna tv": "Jamuna TV",
+    "islamic tv": "Islamic TV",
+    "star news hd": "Star News HD",
+    "channel 24": "Channel 24",
+    "independent tv": "Independent TV",
+    "movie bangla": "Movie Bangla",
+    "channel s hd": "Channel S HD",
+    "bangla tv hd": "Bangla TV HD",
+    "bijoy tv": "Bijoy TV",
+    "mohona tv": "Mohona TV",
+    "rajdhani tv": "Rajdhani TV",
+    "nexus tv": "Nexus TV",
+    "global tv hd": "Global TV HD",
+    "channel 9": "Channel 9",
+    "asian tv": "Asian TV",
+    "ananda tv": "Ananda TV",
+    "channel 1 hd": "Channel 1 HD",
 }
 
 
@@ -398,11 +470,13 @@ def merge_channels(existing_list, incoming_list):
             if changed:
                 existing_ch["updated_at"] = now_iso
         else:
+            if not new_links:
+                continue
             merged_map[key] = {
                 "name": c_name,
                 "group": item.get("group") or "General",
                 "logo": item.get("logo") or "",
-                "url": new_links[-1] if new_links else "",
+                "url": new_links[-1],
                 "links": new_links,
                 "status": "active",
                 "added_at": now_iso,
@@ -421,7 +495,6 @@ def save_outputs(channels):
     with open(JSON_FILE, "w", encoding="utf-8") as f:
         json.dump(channels, f, ensure_ascii=False, indent=2)
 
-    # M3U ফাইলে শুধু আসল .m3u8 লিংক থাকা চ্যানেলগুলোই রাখা হয়েছে যাতে প্লেয়ারে ডেড/লিংকহীন এন্ট্রি না থাকে
     m3u_lines = ["#EXTM3U"]
     for ch in channels:
         name = ch.get("name", "TV Channel")
