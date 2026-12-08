@@ -19,8 +19,10 @@ LIVE_SITE_URLS = [
 SOURCE_FEEDS = []
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-    "Accept": "application/json,text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "Accept": "*/*",
+    "Accept-Language": "en-US,en;q=0.9,bn;q=0.8",
+    "Origin": "https://torongoplus.vercel.app",
     "Referer": "https://torongoplus.vercel.app/",
 }
 
@@ -60,6 +62,9 @@ def is_valid_stream_url(url: str) -> bool:
         return False
     if any(k in u for k in JUNK_URL_KEYWORDS):
         return False
+    # সাব-কোয়ালিটি ট্র্যাক (720p, 480p, audio ইত্যাদি) বাদ দিয়ে master.m3u8 বা মূল স্ট্রীম রাখা
+    if re.search(r"/(?:720p|480p|360p|240p|144p|1080p|audio)\.m3u8(?:\?|$)", u):
+        return False
     return (".m3u8" in u) or (".mpd" in u)
 
 
@@ -73,11 +78,16 @@ def is_junk_name(name: str) -> bool:
 
 
 def guess_name_from_url(url: str) -> str:
-    clean_path = url.split("?")[0].split("/")[-1]
-    base = re.sub(r"\.(?:m3u8|mpd)$", "", clean_path, flags=re.IGNORECASE)
-    base = re.sub(r"_[a-z0-9]{6,}$", "", base, flags=re.IGNORECASE)
-    base = base.replace("_", " ").replace("-", " ").strip()
-    return clean_channel_name(base.title()) if base else ""
+    clean_url = url.split("?")[0].rstrip("/")
+    parts = clean_url.split("/")
+    last = parts[-1].lower() if parts else ""
+    if last in {"master.m3u8", "index.m3u8", "playlist.m3u8", "manifest.mpd"} and len(parts) >= 2:
+        slug = parts[-2]
+    else:
+        slug = re.sub(r"\.(?:m3u8|mpd)$", "", last, flags=re.IGNORECASE)
+    slug = re.sub(r"_[a-z0-9]{6,}$", "", slug, flags=re.IGNORECASE)
+    slug = slug.replace("_", " ").replace("-", " ").strip()
+    return clean_channel_name(slug.title()) if slug else ""
 
 
 def parse_m3u_text(m3u_text: str):
@@ -206,38 +216,43 @@ def extract_from_json(obj, found, base_url="https://torongoplus.vercel.app/"):
                 extract_from_json(v, found, base_url)
 
 
+def scan_text_for_streams(text: str, discovered: list):
+    for m_url in list(dict.fromkeys(M3U_PLAYLIST_REGEX.findall(text))):
+        clean_m = m_url.replace("\\/", "/")
+        try:
+            m_res = requests.get(clean_m, headers=HEADERS, timeout=15)
+            if m_res.ok and "#EXTINF:" in m_res.text:
+                discovered.extend(parse_m3u_text(m_res.text))
+        except Exception:
+            pass
+
+    for s_url in list(dict.fromkeys(STREAM_URL_REGEX.findall(text))):
+        clean_s = s_url.replace("\\/", "/")
+        if is_valid_stream_url(clean_s):
+            ch_name = guess_name_from_url(clean_s)
+            if ch_name and not is_junk_name(ch_name):
+                discovered.append({
+                    "name": ch_name,
+                    "group": "General",
+                    "logo": "",
+                    "url": clean_s,
+                    "license_url": "",
+                    "clear_key": "",
+                })
+
+
 def scrape_torongo_sites():
     discovered = []
+    visited_js = set()
 
     for site_url in LIVE_SITE_URLS:
         try:
             res = requests.get(site_url, headers=HEADERS, timeout=20)
+            print(f"Page {site_url} -> status {res.status_code}")
             if not res.ok:
                 continue
             html = res.text
-
-            for m_url in list(dict.fromkeys(M3U_PLAYLIST_REGEX.findall(html))):
-                clean_m = urljoin(site_url, m_url.replace("\\/", "/"))
-                try:
-                    m_res = requests.get(clean_m, headers=HEADERS, timeout=15)
-                    if m_res.ok and "#EXTINF:" in m_res.text:
-                        discovered.extend(parse_m3u_text(m_res.text))
-                except Exception:
-                    pass
-
-            for s_url in list(dict.fromkeys(STREAM_URL_REGEX.findall(html))):
-                clean_s = urljoin(site_url, s_url.replace("\\/", "/"))
-                if is_valid_stream_url(clean_s):
-                    ch_name = guess_name_from_url(clean_s)
-                    if ch_name and not is_junk_name(ch_name):
-                        discovered.append({
-                            "name": ch_name,
-                            "group": "General",
-                            "logo": "",
-                            "url": clean_s,
-                            "license_url": "",
-                            "clear_key": "",
-                        })
+            scan_text_for_streams(html, discovered)
 
             soup = BeautifulSoup(html, "html.parser")
 
@@ -248,50 +263,35 @@ def scrape_torongo_sites():
                 except Exception:
                     pass
 
-            api_candidates = re.findall(
-                r'(?:https?://[^\s"\'<>\\]+|/[^\s"\'<>\\]+)\.(?:json|m3u8?|mpd|php)(?:\?[^\s"\'<>\\]*)?',
-                html,
-                re.IGNORECASE,
-            )
-            extra_api = re.findall(
-                r'(?:https?://[^\s"\'<>\\]+|/api/[^\s"\'<>\\]+)',
-                html,
-                re.IGNORECASE,
-            )
-            for raw_u in list(dict.fromkeys(api_candidates + extra_api))[:30]:
-                full_u = urljoin(site_url, raw_u.replace("\\/", "/"))
-                if "torongoplus.vercel.app" not in full_u and not is_valid_stream_url(full_u):
+            for script_tag in soup.find_all("script"):
+                src = (script_tag.get("src") or "").strip()
+                if not src:
                     continue
-                if any(k in full_u.lower() for k in JUNK_URL_KEYWORDS):
+                js_url = urljoin(site_url, src)
+                if js_url in visited_js:
                     continue
+                visited_js.add(js_url)
                 try:
-                    if is_valid_stream_url(full_u):
-                        ch_name = guess_name_from_url(full_u)
-                        if ch_name and not is_junk_name(ch_name):
-                            discovered.append({
-                                "name": ch_name,
-                                "group": "General",
-                                "logo": "",
-                                "url": full_u,
-                                "license_url": "",
-                                "clear_key": "",
-                            })
-                        continue
-
-                    a_res = requests.get(full_u, headers=HEADERS, timeout=12)
-                    if not a_res.ok:
-                        continue
-                    txt = a_res.text.strip()
-                    if "#EXTINF:" in txt:
-                        discovered.extend(parse_m3u_text(txt))
-                    elif txt.startswith("{") or txt.startswith("["):
-                        extract_from_json(a_res.json(), discovered, site_url)
+                    js_res = requests.get(js_url, headers=HEADERS, timeout=15)
+                    if js_res.ok and js_res.text:
+                        scan_text_for_streams(js_res.text, discovered)
+                        for m in re.findall(r'https?://[^\s"\'<>\\]+\.json(?:\?[^\s"\'<>\\]*)?', js_res.text, re.IGNORECASE):
+                            clean_json_u = m.replace("\\/", "/")
+                            if any(k in clean_json_u.lower() for k in JUNK_URL_KEYWORDS):
+                                continue
+                            try:
+                                jr = requests.get(clean_json_u, headers=HEADERS, timeout=12)
+                                if jr.ok and (jr.text.strip().startswith("{") or jr.text.strip().startswith("[")):
+                                    extract_from_json(jr.json(), discovered, site_url)
+                            except Exception:
+                                pass
                 except Exception:
                     pass
 
         except Exception as e:
             print(f"Scrape skipped ({site_url}): {e}")
 
+    print(f"Total raw stream items discovered: {len(discovered)}")
     return discovered
 
 
@@ -373,10 +373,10 @@ def save_trongo_m3u(entries):
 
         lines.append(f'#EXTINF:-1 tvg-logo="{logo}" group-title="{group}",{name}')
         if ch.get("clear_key"):
-            lines.append(f'#KODIPROP:inputstream.adaptive.license_type=clearkey')
+            lines.append("#KODIPROP:inputstream.adaptive.license_type=clearkey")
             lines.append(f'#KODIPROP:inputstream.adaptive.license_key={ch["clear_key"]}')
         elif ch.get("license_url"):
-            lines.append(f'#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha')
+            lines.append("#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha")
             lines.append(f'#KODIPROP:inputstream.adaptive.license_key={ch["license_url"]}')
         lines.append(url)
 
