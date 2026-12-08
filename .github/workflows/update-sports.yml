@@ -2,8 +2,8 @@ name: Auto Update Sports Channels
 
 on:
   schedule:
-    - cron: "*/30 * * * *" # প্রতি ৩০ মিনিট পরপর চলবে
-  workflow_dispatch: # ম্যানুয়ালি Run করার বাটন
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -24,7 +24,7 @@ jobs:
         run: pip install requests beautifulsoup4
 
       - name: Fetch and build sports feed
-        run: python fetch_sports.py
+        run: python script/fetch_sports.py
 
       - name: Commit and push changes
         run: |
