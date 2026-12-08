@@ -17,6 +17,7 @@ LIVE_SITE_URLS = [
 
 SOURCE_FEEDS = []
 
+# মূল চ্যানেল লিস্ট (লোগো ও গ্রুপ ঠিক রাখার জন্য)
 OTTPLUS_CHANNELS = [
     {"name": "Euro Sport HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
     {"name": "Sony Sports Ten 1 HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
@@ -42,6 +43,9 @@ OTTPLUS_CHANNELS = [
     {"name": "Lotus Macau", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
     {"name": "Sony Max 2", "group": "Movies", "logo": "", "url": "", "status": "active"},
     {"name": "Sony Max HD", "group": "Movies", "logo": "", "url": "", "status": "active"},
+    {"name": "Jamuna TV", "group": "News", "logo": "", "url": "", "status": "active"},
+    {"name": "Hum Sitarey", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
+    {"name": "Cartoon Network HD", "group": "Kids", "logo": "", "url": "", "status": "active"},
 ]
 
 HEADERS = {
@@ -49,47 +53,94 @@ HEADERS = {
     "Accept": "application/json,text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
 }
 
-STREAM_REGEX = re.compile(
-    r'https?://[^\s"\'<>\\]+\.(?:m3u8|mpd|m3u)(?:\?[^\s"\'<>\\]*)?',
+M3U8_REGEX = re.compile(
+    r'https?://[^\s"\'<>\\]+\.m3u8(?:\?[^\s"\'<>\\]*)?',
     re.IGNORECASE,
 )
 
-BLOCKED_KEYWORDS = ["default ad campaign", "/ads/", "campaigns/"]
+M3U_PLAYLIST_REGEX = re.compile(
+    r'https?://[^\s"\'<>\\]+\.m3u(?:\?[^\s"\'<>\\]*)?',
+    re.IGNORECASE,
+)
+
+JUNK_NAME_KEYWORDS = [
+    "subtitles", ".vtt", "playstore", "app store", "android tv",
+    "bottom-nav", "ott plus", "default ad", "campaign"
+]
+
+JUNK_URL_KEYWORDS = [
+    ".vtt", "chorki.net", "chorki.com", "bongobd.com",
+    "/subtitles/", "/ads/", "campaigns/", "google-play", "apple-play", "android-tv"
+]
+
+ALIAS_MAP = {
+    "hum": "Hum Sitarey",
+    "hum sitaray": "Hum Sitarey",
+    "hum sitarey": "Hum Sitarey",
+    "sony ent hd": "Sony Entertainment HD",
+    "sony entertainmaint hd": "Sony Entertainment HD",
+    "sony entertainment hd": "Sony Entertainment HD",
+    "cn hd": "Cartoon Network HD",
+    "cartoon network hd": "Cartoon Network HD",
+    "euro sports hd": "Euro Sport HD",
+    "euro sport hd": "Euro Sport HD",
+    "sony ten 1": "Sony Sports Ten 1 HD",
+    "sony sports ten 1 hd": "Sony Sports Ten 1 HD",
+    "sony ten 2": "Sony Sports Ten 2 HD",
+    "sony sports ten 2 hd": "Sony Sports Ten 2 HD",
+    "sony ten 5": "Sony Sports Ten 5 HD",
+    "sony sports ten 5 hd": "Sony Sports Ten 5 HD",
+    "ten cricket hd": "Ten Cricket HD",
+    "jamuna tv": "Jamuna TV",
+}
 
 
-def normalize_name(name: str) -> str:
-    s = (name or "").strip().lower()
+def normalize_key(text: str) -> str:
+    s = (text or "").strip().lower()
     s = s.replace("entertainmaint", "entertainment")
     s = re.sub(r"[^a-z0-9\u0980-\u09ff]+", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
-def is_blocked_item(name: str, url: str = "") -> bool:
+def is_valid_stream_url(url: str) -> bool:
+    u = (url or "").strip().lower()
+    if not u.startswith(("http://", "https://")):
+        return False
+    if any(k in u for k in JUNK_URL_KEYWORDS):
+        return False
+    return ".m3u8" in u
+
+
+def is_junk_channel(name: str, url: str = "") -> bool:
     n = (name or "").strip().lower()
     u = (url or "").strip().lower()
-    return any(b in n or b in u for b in BLOCKED_KEYWORDS)
+    if any(k in n for k in JUNK_NAME_KEYWORDS):
+        return True
+    if url and not is_valid_stream_url(u):
+        return True
+    return False
 
 
-def match_canonical_name(raw_name: str) -> str:
-    norm_raw = normalize_name(raw_name)
-    if not norm_raw:
+def canonical_channel_name(raw_name: str) -> str:
+    nk = normalize_key(raw_name)
+    if not nk:
         return ""
+    if nk in ALIAS_MAP:
+        return ALIAS_MAP[nk]
     for item in OTTPLUS_CHANNELS:
-        canon = item["name"]
-        norm_canon = normalize_name(canon)
-        if norm_raw == norm_canon or norm_canon in norm_raw or norm_raw in norm_canon:
-            return canon
+        c_name = item["name"]
+        c_key = normalize_key(c_name)
+        if nk == c_key or c_key in nk or nk in c_key:
+            return c_name
     return (raw_name or "").strip()
 
 
-def guess_stream_name_from_url(stream_url: str) -> str:
-    path_part = stream_url.split("?")[0].split("/")[-1]
-    base = re.sub(r"\.(?:m3u8|mpd|m3u)$", "", path_part, flags=re.IGNORECASE)
+def guess_name_from_m3u8(url: str) -> str:
+    clean_path = url.split("?")[0].split("/")[-1]
+    base = re.sub(r"\.m3u8$", "", clean_path, flags=re.IGNORECASE)
     base = re.sub(r"_[a-z0-9]{6,}$", "", base, flags=re.IGNORECASE)
     base = base.replace("_", " ").replace("-", " ").strip()
-    if not base:
-        return ""
-    return match_canonical_name(base)
+    return canonical_channel_name(base)
 
 
 def parse_m3u_text(m3u_text: str):
@@ -103,9 +154,9 @@ def parse_m3u_text(m3u_text: str):
             logo_m = re.search(r'tvg-logo="([^"]*)"', line, re.IGNORECASE)
             group_m = re.search(r'group-title="([^"]*)"', line, re.IGNORECASE)
             name_m = re.search(r",(.+)$", line)
-            raw_ch_name = name_m.group(1).strip() if name_m else "Unknown"
+            raw_name = name_m.group(1).strip() if name_m else ""
             meta = {
-                "name": match_canonical_name(raw_ch_name),
+                "name": canonical_channel_name(raw_name),
                 "group": group_m.group(1).strip() if group_m else "General",
                 "logo": logo_m.group(1).strip() if logo_m else "",
                 "url": "",
@@ -114,18 +165,20 @@ def parse_m3u_text(m3u_text: str):
         elif line.startswith("#"):
             continue
         else:
-            if meta is not None and line.startswith(("http://", "https://")):
-                if not is_blocked_item(meta["name"], line):
+            if meta is not None and is_valid_stream_url(line):
+                ch_name = meta["name"] or guess_name_from_m3u8(line)
+                if ch_name and not is_junk_channel(ch_name, line):
+                    meta["name"] = ch_name
                     meta["url"] = line
                     items.append(meta)
-                meta = None
+            meta = None
     return items
 
 
-def extract_from_json_obj(obj, found_list):
+def extract_from_json(obj, found):
     if isinstance(obj, list):
-        for entry in obj:
-            extract_from_json_obj(entry, found_list)
+        for el in obj:
+            extract_from_json(el, found)
     elif isinstance(obj, dict):
         raw_name = str(
             obj.get("name")
@@ -139,7 +192,6 @@ def extract_from_json_obj(obj, found_list):
             or obj.get("stream_url")
             or obj.get("streamUrl")
             or obj.get("hls_url")
-            or obj.get("mpd_url")
             or obj.get("link")
             or ""
         ).strip()
@@ -148,33 +200,32 @@ def extract_from_json_obj(obj, found_list):
             or obj.get("tvg-logo")
             or obj.get("image")
             or obj.get("poster")
-            or obj.get("thumbnail")
             or ""
         ).strip()
         group = str(
             obj.get("group")
             or obj.get("group-title")
             or obj.get("category")
-            or obj.get("genre")
             or "General"
         ).strip()
 
-        clean_name = match_canonical_name(raw_name) or guess_stream_name_from_url(stream_url)
-        if clean_name and stream_url.startswith(("http://", "https://")) and not is_blocked_item(clean_name, stream_url):
-            found_list.append({
-                "name": clean_name,
-                "group": group,
-                "logo": logo,
-                "url": stream_url,
-                "status": "active",
-            })
+        if is_valid_stream_url(stream_url):
+            ch_name = canonical_channel_name(raw_name) or guess_name_from_m3u8(stream_url)
+            if ch_name and not is_junk_channel(ch_name, stream_url):
+                found.append({
+                    "name": ch_name,
+                    "group": group,
+                    "logo": logo,
+                    "url": stream_url,
+                    "status": "active",
+                })
 
-        for val in obj.values():
-            if isinstance(val, (list, dict)):
-                extract_from_json_obj(val, found_list)
+        for v in obj.values():
+            if isinstance(v, (list, dict)):
+                extract_from_json(v, found)
 
 
-def scrape_site_for_streams():
+def scrape_live_sites():
     discovered = []
 
     for site_url in LIVE_SITE_URLS:
@@ -184,52 +235,51 @@ def scrape_site_for_streams():
                 continue
             html = res.text
 
-            raw_streams = list(dict.fromkeys(STREAM_REGEX.findall(html)))
-            for s_url in raw_streams:
-                clean_url = s_url.replace("\\/", "/")
-                if is_blocked_item("", clean_url):
-                    continue
-                if clean_url.lower().endswith(".m3u") or ".m3u?" in clean_url.lower():
-                    try:
-                        m_res = requests.get(clean_url, headers=HEADERS, timeout=15)
-                        if m_res.ok and "#EXTINF:" in m_res.text:
-                            discovered.extend(parse_m3u_text(m_res.text))
-                    except Exception:
-                        pass
-                else:
-                    guessed_name = guess_stream_name_from_url(clean_url)
-                    if guessed_name:
+            for m_url in list(dict.fromkeys(M3U_PLAYLIST_REGEX.findall(html))):
+                clean_m = m_url.replace("\\/", "/")
+                try:
+                    m_res = requests.get(clean_m, headers=HEADERS, timeout=15)
+                    if m_res.ok and "#EXTINF:" in m_res.text:
+                        discovered.extend(parse_m3u_text(m_res.text))
+                except Exception:
+                    pass
+
+            for s_url in list(dict.fromkeys(M3U8_REGEX.findall(html))):
+                clean_s = s_url.replace("\\/", "/")
+                if is_valid_stream_url(clean_s):
+                    ch_name = guess_name_from_m3u8(clean_s)
+                    if ch_name and not is_junk_channel(ch_name, clean_s):
                         discovered.append({
-                            "name": guessed_name,
+                            "name": ch_name,
                             "group": "General",
                             "logo": "",
-                            "url": clean_url,
+                            "url": clean_s,
                             "status": "active",
                         })
 
             soup = BeautifulSoup(html, "html.parser")
             for img in soup.find_all("img"):
-                alt_text = (img.get("alt") or img.get("title") or "").strip()
+                alt_t = (img.get("alt") or img.get("title") or "").strip()
                 src = (img.get("src") or img.get("data-src") or "").strip()
                 full_logo = urljoin(site_url, src) if src else ""
-                matched = match_canonical_name(alt_text)
-                if matched and not is_blocked_item(matched, full_logo):
+                c_name = canonical_channel_name(alt_t)
+                if c_name and not is_junk_channel(c_name, ""):
                     discovered.append({
-                        "name": matched,
+                        "name": c_name,
                         "group": "General",
                         "logo": full_logo,
                         "url": "",
                         "status": "active",
                     })
 
-            api_matches = re.findall(
+            api_urls = re.findall(
                 r'https?://[^\s"\'<>\\]*(?:api|channel|stream|live|iptv|playlist)[^\s"\'<>\\]*',
                 html,
                 re.IGNORECASE,
             )
-            for api_u in list(dict.fromkeys(api_matches))[:20]:
+            for api_u in list(dict.fromkeys(api_urls))[:20]:
                 clean_api = api_u.replace("\\/", "/")
-                if is_blocked_item("", clean_api):
+                if any(k in clean_api.lower() for k in JUNK_URL_KEYWORDS):
                     continue
                 try:
                     a_res = requests.get(clean_api, headers=HEADERS, timeout=12)
@@ -239,7 +289,7 @@ def scrape_site_for_streams():
                     if "#EXTINF:" in txt:
                         discovered.extend(parse_m3u_text(txt))
                     elif txt.startswith("{") or txt.startswith("["):
-                        extract_from_json_obj(a_res.json(), discovered)
+                        extract_from_json(a_res.json(), discovered)
                 except Exception:
                     pass
 
@@ -258,11 +308,11 @@ def fetch_external_feeds():
         try:
             res = requests.get(feed_url, headers=HEADERS, timeout=20)
             res.raise_for_status()
-            text = res.text.strip()
-            if text.startswith("#EXTM3U") or "#EXTINF:" in text:
-                collected.extend(parse_m3u_text(text))
+            txt = res.text.strip()
+            if txt.startswith("#EXTM3U") or "#EXTINF:" in txt:
+                collected.extend(parse_m3u_text(txt))
             else:
-                extract_from_json_obj(res.json(), collected)
+                extract_from_json(res.json(), collected)
         except Exception as e:
             print(f"Feed skipped ({feed_url}): {e}")
     return collected
@@ -286,20 +336,18 @@ def merge_channels(existing_list, incoming_list):
 
     for ch in existing_list:
         raw_name = ch.get("name", "")
-        if is_blocked_item(raw_name, ch.get("url", "")):
+        c_name = canonical_channel_name(raw_name)
+        if not c_name or is_junk_channel(c_name, ""):
             continue
-        canon_name = match_canonical_name(raw_name) or raw_name.strip()
-        key = normalize_name(canon_name)
-        if not key:
-            continue
-        links = list(dict.fromkeys([
+        key = normalize_key(c_name)
+        valid_links = list(dict.fromkeys([
             u.strip()
             for u in ((ch.get("links") or []) + ([ch["url"].strip()] if ch.get("url") else []))
-            if u and u.strip() and not is_blocked_item(canon_name, u.strip())
+            if is_valid_stream_url(u.strip())
         ]))
-        ch["name"] = canon_name
-        ch["links"] = links
-        ch["url"] = links[-1] if links else ""
+        ch["name"] = c_name
+        ch["links"] = valid_links
+        ch["url"] = valid_links[-1] if valid_links else ""
         merged_map[key] = ch
         order_keys.append(key)
 
@@ -308,19 +356,13 @@ def merge_channels(existing_list, incoming_list):
 
     for item in incoming_list:
         raw_name = (item.get("name") or "").strip()
-        if is_blocked_item(raw_name, item.get("url", "")):
+        c_name = canonical_channel_name(raw_name)
+        if not c_name or is_junk_channel(c_name, ""):
             continue
-        name = match_canonical_name(raw_name) or raw_name
-        key = normalize_name(name)
-        if not key:
-            continue
+        key = normalize_key(c_name)
 
         new_url = (item.get("url") or "").strip()
-        new_links = (
-            [new_url]
-            if new_url.startswith(("http://", "https://")) and not is_blocked_item(name, new_url)
-            else []
-        )
+        new_links = [new_url] if is_valid_stream_url(new_url) else []
 
         if key in merged_map:
             existing_ch = merged_map[key]
@@ -330,7 +372,7 @@ def merge_channels(existing_list, incoming_list):
                     (existing_ch.get("links") or [])
                     + ([existing_ch["url"].strip()] if existing_ch.get("url") else [])
                 )
-                if u and u.strip() and not is_blocked_item(name, u.strip())
+                if is_valid_stream_url(u.strip())
             ]))
 
             changed = False
@@ -357,7 +399,7 @@ def merge_channels(existing_list, incoming_list):
                 existing_ch["updated_at"] = now_iso
         else:
             merged_map[key] = {
-                "name": name,
+                "name": c_name,
                 "group": item.get("group") or "General",
                 "logo": item.get("logo") or "",
                 "url": new_links[-1] if new_links else "",
@@ -369,7 +411,7 @@ def merge_channels(existing_list, incoming_list):
             order_keys.append(key)
             added_ch += 1
 
-    print(f"OTTPlus Total: {len(order_keys)} | New Channels: {added_ch} | New Links Added: {added_links}")
+    print(f"OTTPlus Clean Total: {len(order_keys)} | New Channels: {added_ch} | New Links Added: {added_links}")
     return [merged_map[k] for k in order_keys]
 
 
@@ -379,22 +421,21 @@ def save_outputs(channels):
     with open(JSON_FILE, "w", encoding="utf-8") as f:
         json.dump(channels, f, ensure_ascii=False, indent=2)
 
+    # M3U ফাইলে শুধু আসল .m3u8 লিংক থাকা চ্যানেলগুলোই রাখা হয়েছে যাতে প্লেয়ারে ডেড/লিংকহীন এন্ট্রি না থাকে
     m3u_lines = ["#EXTM3U"]
     for ch in channels:
         name = ch.get("name", "TV Channel")
         logo = ch.get("logo", "")
         group = ch.get("group") or "General"
-        links = list(dict.fromkeys(
-            [u.strip() for u in (ch.get("links") or []) if u and u.strip()]
-            + ([ch["url"].strip()] if ch.get("url") else [])
-        ))
+        links = list(dict.fromkeys([
+            u.strip()
+            for u in ((ch.get("links") or []) + ([ch["url"].strip()] if ch.get("url") else []))
+            if is_valid_stream_url(u.strip())
+        ]))
 
-        if links:
-            for link in links:
-                m3u_lines.append(f'#EXTINF:-1 tvg-logo="{logo}" group-title="{group}",{name}')
-                m3u_lines.append(link)
-        else:
+        for link in links:
             m3u_lines.append(f'#EXTINF:-1 tvg-logo="{logo}" group-title="{group}",{name}')
+            m3u_lines.append(link)
 
     with open(M3U_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(m3u_lines) + "\n")
@@ -402,6 +443,6 @@ def save_outputs(channels):
 
 if __name__ == "__main__":
     existing = load_existing()
-    incoming = OTTPLUS_CHANNELS + scrape_site_for_streams() + fetch_external_feeds()
+    incoming = OTTPLUS_CHANNELS + scrape_live_sites() + fetch_external_feeds()
     final_channels = merge_channels(existing, incoming)
     save_outputs(final_channels)
