@@ -1,1 +1,65 @@
-[]
+[
+  {
+    "name": "Star Select 1",
+    "group": "Sports",
+    "logo": "https://alixbd.com/assets/images/starselect1_1788793208.png",
+    "url": "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-Star-sports-select-1/index.m3u8",
+    "status": "active",
+    "added_at": "2026-12-08T07:39:16.899105+00:00",
+    "updated_at": "2026-12-08T07:39:16.899105+00:00"
+  },
+  {
+    "name": "Star Select 2",
+    "group": "Sports",
+    "logo": "https://alixbd.com/assets/images/starselect2_1788793210.png",
+    "url": "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-Star-sports-select-2/tracks-v1a1/mono.ts.m3u8",
+    "status": "active",
+    "added_at": "2026-12-08T07:39:16.899105+00:00",
+    "updated_at": "2026-12-08T07:39:16.899105+00:00"
+  },
+  {
+    "name": "Star Sports 1",
+    "group": "Sports",
+    "logo": "https://alixbd.com/assets/images/starsports1_1788793214.png",
+    "url": "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-STAR-SPORTS-1/index.m3u8",
+    "status": "active",
+    "added_at": "2026-12-08T07:39:16.899105+00:00",
+    "updated_at": "2026-12-08T07:39:16.899105+00:00"
+  },
+  {
+    "name": "Star Sports 3",
+    "group": "Sports",
+    "logo": "https://alixbd.com/assets/images/starsports3_1788793218.png",
+    "url": "https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-STAR-SPORTS-3/tracks-v1a1/mono.ts.m3u8",
+    "status": "active",
+    "added_at": "2026-12-08T07:39:16.899105+00:00",
+    "updated_at": "2026-12-08T07:39:16.899105+00:00"
+  },
+  {
+    "name": "Sony Ten Sports 1",
+    "group": "Sports",
+    "logo": "https://alixbd.com/assets/images/sonytensports1_1789212111.png",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v_720/index.m3u8",
+    "status": "active",
+    "added_at": "2026-12-08T07:39:16.899105+00:00",
+    "updated_at": "2026-12-08T07:39:16.899105+00:00"
+  },
+  {
+    "name": "Sony Ten Sports 2 (Server 2)",
+    "group": "Sports",
+    "logo": "https://alixbd.com/assets/images/sonysports2_1788793127.png",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_2_r6bv1yn8pk4wm9q_720/index.m3u8",
+    "status": "active",
+    "added_at": "2026-12-08T07:39:16.899105+00:00",
+    "updated_at": "2026-12-08T07:39:16.899105+00:00"
+  },
+  {
+    "name": "Sony Ten Sports 5",
+    "group": "Sports",
+    "logo": "https://alixbd.com/assets/images/sonytensports5_1789211983.png",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z_720/index.m3u8",
+    "status": "active",
+    "added_at": "2026-12-08T07:39:16.899105+00:00",
+    "updated_at": "2026-12-08T07:39:16.899105+00:00"
+  }
+]

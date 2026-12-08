@@ -1,1 +1,15 @@
 #EXTM3U
+#EXTINF:-1 tvg-logo="https://alixbd.com/assets/images/starselect1_1788793208.png" group-title="Sports",Star Select 1
+https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-Star-sports-select-1/index.m3u8
+#EXTINF:-1 tvg-logo="https://alixbd.com/assets/images/starselect2_1788793210.png" group-title="Sports",Star Select 2
+https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-Star-sports-select-2/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-logo="https://alixbd.com/assets/images/starsports1_1788793214.png" group-title="Sports",Star Sports 1
+https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-STAR-SPORTS-1/index.m3u8
+#EXTINF:-1 tvg-logo="https://alixbd.com/assets/images/starsports3_1788793218.png" group-title="Sports",Star Sports 3
+https://cdn1.moviemasti.net/iptv/9thUITTaawbTrJNH8W6R/dc-STAR-SPORTS-3/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-logo="https://alixbd.com/assets/images/sonytensports1_1789212111.png" group-title="Sports",Sony Ten Sports 1
+https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v_720/index.m3u8
+#EXTINF:-1 tvg-logo="https://alixbd.com/assets/images/sonysports2_1788793127.png" group-title="Sports",Sony Ten Sports 2 (Server 2)
+https://drk6xq0vhn.gpcdn.net/hls/sony_ten_2_r6bv1yn8pk4wm9q_720/index.m3u8
+#EXTINF:-1 tvg-logo="https://alixbd.com/assets/images/sonytensports5_1789211983.png" group-title="Sports",Sony Ten Sports 5
+https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z_720/index.m3u8
