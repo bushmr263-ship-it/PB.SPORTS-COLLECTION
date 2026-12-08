@@ -8,43 +8,66 @@ OUTPUT_DIR = "ottplus_folder"
 JSON_FILE = os.path.join(OUTPUT_DIR, "ottplus.json")
 M3U_FILE = os.path.join(OUTPUT_DIR, "ottplus.m3u")
 
-# চাইলে এখানে কোনো API / M3U / JSON ফিড লিংক দিতে পারেন (নতুন লিংক আসলে অটো মার্জ হবে)
+# ১. এখানে যেকোনো সোর্স M3U বা JSON লিংক দিতে পারেন (ঐ চ্যানেলের নামে নতুন লিংক এলে অটো আসবে)
 SOURCE_FEEDS = [
-    # "https://example.com/ottplus-feed.json",
-    # "https://example.com/ottplus-feed.m3u",
+    # "https://example.com/feed.m3u",
+    # "https://example.com/feed.json",
 ]
 
-# ottplus.bd এর ছবিগুলোতে দেখা চ্যানেল লিস্ট
+# ২. যেকোনো চ্যানেলের লিংক চেঞ্জ হলে বা নতুন লিংক পেলে এখানে বা সোর্স ফিডে দিলে অটো আপডেট হবে
+CHANNEL_LINKS = {
+    "Euro Sport HD": "",
+    "Sony Sports Ten 1 HD": "",
+    "Sony Sports Ten 2 HD": "",
+    "Sony Sports Ten 5 HD": "",
+    "Ten Cricket HD": "",
+    "Zee Bangla": "",
+    "Sony Entertainment SD": "",
+    "Sony Entertainment HD": "",
+    "Sony Aath": "",
+    "Zee TV": "",
+    "And TV": "",
+    "Zing SD": "",
+    "Zee Action": "",
+    "Zee Bangla Cinema": "",
+    "Sony Max": "",
+    "Sony Pix HD": "",
+    "B4U Music": "",
+    "B4U Movies": "",
+    "Zee Cinema HD": "",
+    "And Pictures": "",
+    "Movie Bangla": "",
+    "Lotus Macau": "",
+    "Sony Max 2": "",
+    "Sony Max HD": "",
+}
+
+# ottplus.bd এর চ্যানেল লিস্ট
 OTTPLUS_CHANNELS = [
-    # Sports
-    {"name": "Euro Sport HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Sports Ten 1 HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Sports Ten 2 HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Sports Ten 5 HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
-    {"name": "Ten Cricket HD", "group": "Sports", "logo": "", "url": "", "status": "active"},
-
-    # Bangla / Hindi Entertainment
-    {"name": "Zee Bangla", "group": "Bangla", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Entertainment SD", "group": "Hindi", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Entertainment HD", "group": "Hindi", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Aath", "group": "Bangla", "logo": "", "url": "", "status": "active"},
-    {"name": "Zee TV", "group": "Hindi", "logo": "", "url": "", "status": "active"},
-    {"name": "And TV", "group": "Hindi", "logo": "", "url": "", "status": "active"},
-
-    # Music & Movies
-    {"name": "Zing SD", "group": "Music", "logo": "", "url": "", "status": "active"},
-    {"name": "Zee Action", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Zee Bangla Cinema", "group": "Bangla Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Max", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Pix HD", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "B4U Music", "group": "Music", "logo": "", "url": "", "status": "active"},
-    {"name": "B4U Movies", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Zee Cinema HD", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "And Pictures", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Movie Bangla", "group": "Bangla Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Lotus Macau", "group": "Entertainment", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Max 2", "group": "Movies", "logo": "", "url": "", "status": "active"},
-    {"name": "Sony Max HD", "group": "Movies", "logo": "", "url": "", "status": "active"},
+    {"name": "Euro Sport HD", "group": "Sports", "logo": "", "status": "active"},
+    {"name": "Sony Sports Ten 1 HD", "group": "Sports", "logo": "", "status": "active"},
+    {"name": "Sony Sports Ten 2 HD", "group": "Sports", "logo": "", "status": "active"},
+    {"name": "Sony Sports Ten 5 HD", "group": "Sports", "logo": "", "status": "active"},
+    {"name": "Ten Cricket HD", "group": "Sports", "logo": "", "status": "active"},
+    {"name": "Zee Bangla", "group": "Bangla", "logo": "", "status": "active"},
+    {"name": "Sony Entertainment SD", "group": "Hindi", "logo": "", "status": "active"},
+    {"name": "Sony Entertainment HD", "group": "Hindi", "logo": "", "status": "active"},
+    {"name": "Sony Aath", "group": "Bangla", "logo": "", "status": "active"},
+    {"name": "Zee TV", "group": "Hindi", "logo": "", "status": "active"},
+    {"name": "And TV", "group": "Hindi", "logo": "", "status": "active"},
+    {"name": "Zing SD", "group": "Music", "logo": "", "status": "active"},
+    {"name": "Zee Action", "group": "Movies", "logo": "", "status": "active"},
+    {"name": "Zee Bangla Cinema", "group": "Bangla Movies", "logo": "", "status": "active"},
+    {"name": "Sony Max", "group": "Movies", "logo": "", "status": "active"},
+    {"name": "Sony Pix HD", "group": "Movies", "logo": "", "status": "active"},
+    {"name": "B4U Music", "group": "Music", "logo": "", "status": "active"},
+    {"name": "B4U Movies", "group": "Movies", "logo": "", "status": "active"},
+    {"name": "Zee Cinema HD", "group": "Movies", "logo": "", "status": "active"},
+    {"name": "And Pictures", "group": "Movies", "logo": "", "status": "active"},
+    {"name": "Movie Bangla", "group": "Bangla Movies", "logo": "", "status": "active"},
+    {"name": "Lotus Macau", "group": "Entertainment", "logo": "", "status": "active"},
+    {"name": "Sony Max 2", "group": "Movies", "logo": "", "status": "active"},
+    {"name": "Sony Max HD", "group": "Movies", "logo": "", "status": "active"},
 ]
 
 
@@ -74,7 +97,7 @@ def parse_m3u_text(m3u_text: str):
         elif line.startswith("#"):
             continue
         else:
-            if meta is not None:
+            if meta is not None and line.startswith(("http://", "https://")):
                 meta["url"] = line
                 items.append(meta)
                 meta = None
@@ -106,7 +129,7 @@ def fetch_external_feeds():
                     url = (r.get("url") or r.get("stream_url") or r.get("link") or "").strip()
                     logo = (r.get("logo") or r.get("tvg-logo") or r.get("image") or "").strip()
                     group = (r.get("group") or r.get("group-title") or r.get("category") or "General").strip()
-                    if name:
+                    if name and url.startswith(("http://", "https://")):
                         collected.append({
                             "name": name,
                             "group": group,
@@ -131,6 +154,26 @@ def load_existing():
         return []
 
 
+def build_incoming_list():
+    link_map_norm = {normalize_name(k): (v or "").strip() for k, v in CHANNEL_LINKS.items()}
+    incoming = []
+
+    for ch in OTTPLUS_CHANNELS:
+        name = (ch.get("name") or "").strip()
+        key = normalize_name(name)
+        mapped_url = link_map_norm.get(key, "")
+        incoming.append({
+            "name": name,
+            "group": ch.get("group") or "General",
+            "logo": ch.get("logo") or "",
+            "url": mapped_url,
+            "status": "active",
+        })
+
+    incoming.extend(fetch_external_feeds())
+    return incoming
+
+
 def merge_channels(existing_list, incoming_list):
     merged_map = {}
     order_keys = []
@@ -145,7 +188,7 @@ def merge_channels(existing_list, incoming_list):
             + ([ch["url"].strip()] if ch.get("url") else [])
         ))
         ch["links"] = links
-        ch["url"] = links[-1] if links else ch.get("url", "")
+        ch["url"] = links[-1] if links else ""
         merged_map[key] = ch
         order_keys.append(key)
 
@@ -158,10 +201,8 @@ def merge_channels(existing_list, incoming_list):
         if not key:
             continue
 
-        new_links = list(dict.fromkeys(
-            [u.strip() for u in (item.get("links") or []) if u and u.strip()]
-            + ([item["url"].strip()] if item.get("url") else [])
-        ))
+        new_url = (item.get("url") or "").strip()
+        new_links = [new_url] if new_url else []
 
         if key in merged_map:
             existing_ch = merged_map[key]
@@ -177,7 +218,7 @@ def merge_channels(existing_list, incoming_list):
                     added_links += 1
                     changed = True
 
-            latest_url = existing_links[-1] if existing_links else existing_ch.get("url", "")
+            latest_url = existing_links[-1] if existing_links else ""
             if latest_url and existing_ch.get("url") != latest_url:
                 existing_ch["url"] = latest_url
                 changed = True
@@ -204,7 +245,7 @@ def merge_channels(existing_list, incoming_list):
             order_keys.append(key)
             added_ch += 1
 
-    print(f"OTTPlus Total: {len(order_keys)} | New Channels: {added_ch} | New Links: {added_links}")
+    print(f"OTTPlus Total: {len(order_keys)} | New Channels: {added_ch} | New Links Added: {added_links}")
     return [merged_map[k] for k in order_keys]
 
 
@@ -218,14 +259,15 @@ def save_outputs(channels):
     for ch in channels:
         name = ch.get("name", "TV Channel")
         logo = ch.get("logo", "")
-        group = ch.get("group", "General")
-        links = ch.get("links") or ([ch["url"]] if ch.get("url") else [])
+        group = ch.get("group") or "General"
+        links = list(dict.fromkeys(
+            [u.strip() for u in (ch.get("links") or []) if u and u.strip()]
+            + ([ch["url"].strip()] if ch.get("url") else [])
+        ))
 
+        # সর্বশেষ (নতুন) লিংক আগে বা সব লিংক সিরিয়ালি যুক্ত করা
         if links:
             for link in links:
-                link = (link or "").strip()
-                if not link:
-                    continue
                 m3u_lines.append(f'#EXTINF:-1 tvg-logo="{logo}" group-title="{group}",{name}')
                 m3u_lines.append(link)
         else:
@@ -237,6 +279,6 @@ def save_outputs(channels):
 
 if __name__ == "__main__":
     existing = load_existing()
-    incoming = OTTPLUS_CHANNELS + fetch_external_feeds()
+    incoming = build_incoming_list()
     final_channels = merge_channels(existing, incoming)
     save_outputs(final_channels)
