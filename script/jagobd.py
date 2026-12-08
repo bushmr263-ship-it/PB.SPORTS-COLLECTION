@@ -109,20 +109,27 @@ RAW_CHANNEL_NAMES = [
     "Songsad TV",
 ]
 
-# নিশ্চিত .m3u8 বা .mpd লিংক থাকলে এখানে দিন
+# যে চ্যানেলগুলোর লিংক সরাসরি পাওয়া যাবে বা বসাতে চাইবেন সেগুলো এখানে যুক্ত হবে
 KNOWN_STREAMS = {}
 
 START_URLS = [
     "https://jagobd.com/",
+    "https://www.jagobd.com/",
+    "https://tvz.jagobd.com/",
+    "https://www.jagobd.com/banglavision",
     "https://jagobd.com/banglavision",
     "https://jagobd.com/biswabangla24",
     "https://jagobd.com/atn-bangla",
+    "https://jagobd.com/nexus-tv",
+    "https://jagobd.com/somoy-news",
 ]
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Referer": "https://jagobd.com/",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "Accept": "*/*",
+    "Accept-Language": "en-US,en;q=0.9,bn;q=0.8",
+    "Origin": "https://tvz.jagobd.com",
+    "Referer": "https://tvz.jagobd.com/",
 }
 
 STREAM_REGEX = re.compile(
@@ -153,8 +160,6 @@ def clean_name(raw: str) -> str:
 def is_valid_stream(url: str) -> bool:
     u = (url or "").strip().lower()
     if not u.startswith(("http://", "https://")):
-        return False
-    if "jagobd.com/" in u and not (".m3u8" in u or ".mpd" in u):
         return False
     return (".m3u8" in u) or (".mpd" in u)
 
@@ -284,7 +289,6 @@ def build_channels():
         if not stream_url and matched_page:
             stream_url = extract_stream_from_url(matched_page["url"])
 
-        # শুধু আসল .m3u8 বা .mpd লিংক পেলেই যুক্ত হবে; পেজের লিংক বসবে না
         if not stream_url or not is_valid_stream(stream_url):
             continue
         if stream_url in seen_streams:
