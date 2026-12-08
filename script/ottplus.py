@@ -13,6 +13,8 @@ M3U_FILE = os.path.join(OUTPUT_DIR, "ottplus.m3u")
 LIVE_SITE_URLS = [
     "https://ottplus.bd/",
     "https://ottplus.bd/live-tv",
+    "https://ottplus.bd/live-tvs",
+    "https://ottplus.bd/channels",
 ]
 
 SOURCE_FEEDS = []
@@ -330,6 +332,14 @@ def scrape_live_sites():
                         })
 
             soup = BeautifulSoup(html, "html.parser")
+
+            next_data = soup.find("script", id="__NEXT_DATA__")
+            if next_data and next_data.string:
+                try:
+                    extract_from_json(json.loads(next_data.string), discovered)
+                except Exception:
+                    pass
+
             for img in soup.find_all("img"):
                 alt_t = (img.get("alt") or img.get("title") or "").strip()
                 src = (img.get("src") or img.get("data-src") or "").strip()
@@ -496,6 +506,8 @@ def save_outputs(channels):
         json.dump(channels, f, ensure_ascii=False, indent=2)
 
     m3u_lines = ["#EXTM3U"]
+    seen_pairs = set()
+
     for ch in channels:
         name = ch.get("name", "TV Channel")
         logo = ch.get("logo", "")
@@ -507,6 +519,10 @@ def save_outputs(channels):
         ]))
 
         for link in links:
+            pair_key = (normalize_key(name), link)
+            if pair_key in seen_pairs:
+                continue
+            seen_pairs.add(pair_key)
             m3u_lines.append(f'#EXTINF:-1 tvg-logo="{logo}" group-title="{group}",{name}')
             m3u_lines.append(link)
 
