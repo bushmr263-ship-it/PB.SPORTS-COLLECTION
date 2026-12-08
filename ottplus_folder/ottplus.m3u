@@ -1,9 +1,6 @@
 #EXTM3U
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/10/27/images_d3f68cd820db872785431b81c682d782_goplay_poster_copy.jpg" group-title="Sports",Euro Sport HD
 https://drk6xq0vhn.gpcdn.net/hls/euro_sports_hd.m3u8
-
-#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/08/31/posters_be6fd8413b4d3ca573430db4f13a2da5_goplay_poster.jpg" group-title="Sports",Sony AATH
-https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/08/31/posters_be6fd8413b4d3ca573430db4f13a2da5_goplay_poster.jpg" group-title="Sports",Sony Sports Ten 1 HD
 https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/09/images_035b2e58f10974d28228b614d1e8185f_goplay_poster.jpg" group-title="Sports",Sony Sports Ten 2 HD
@@ -15,7 +12,11 @@ https://drk6xq0vhn.gpcdn.net/hls/ten_cricket_hd.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/04/images_244251052e1d2c269d14d22dd9930fdf_goplay_z_bangla_logo.jpg" group-title="Bangla",Zee Bangla
 https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_a5dz1rb8wt4mk7p.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_7c28a9448e198122cd3c524e08e94a75_goplay_poster_copy.jpg" group-title="Hindi",Sony Entertainment HD
+https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_7c28a9448e198122cd3c524e08e94a75_goplay_poster_copy.jpg" group-title="Hindi",Sony Entertainment HD
 https://drk6xq0vhn.gpcdn.net/hls/sony_ent_hd_k7nm9px2qw4vz8a.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/03/images_cad90f571762928b47be864be889564b_goplay_poster_copy.jpg" group-title="Bangla",Sony Aath
+https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_79f932f98fbf96feafa3fc168bad28c1_goplay_poster.jpg" group-title="Hindi",Zee TV
 https://drk6xq0vhn.gpcdn.net/hls/zee_tv_hd_x7vb3yn9pd6wr2k.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_309ef1c00425bb1749ead78cebf4d974_goplay_poster1.jpg" group-title="Hindi",And TV

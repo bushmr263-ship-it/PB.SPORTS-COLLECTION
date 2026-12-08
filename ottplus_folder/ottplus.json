@@ -15,11 +15,9 @@
     "name": "Sony Sports Ten 1 HD",
     "group": "Sports",
     "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/08/31/posters_be6fd8413b4d3ca573430db4f13a2da5_goplay_poster.jpg",
-    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v.m3u8",
     "links": [
-      "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v.m3u8",
-      "https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w.m3u8",
-      "https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8"
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v.m3u8"
     ],
     "status": "active",
     "added_at": "2026-12-08T08:21:33.821605+00:00",
@@ -77,10 +75,8 @@
     "name": "Sony Entertainment SD",
     "group": "Hindi",
     "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_e076f74905b6ef84178ab192781c58d4_goplay_poster_copy.jpg",
-    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8",
-    "links": [
-      "https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8"
-    ],
+    "url": "",
+    "links": [],
     "status": "active",
     "added_at": "2026-12-08T08:09:11.243780+00:00",
     "updated_at": "2026-12-08T09:00:19.264527+00:00"
@@ -89,13 +85,14 @@
     "name": "Sony Entertainment HD",
     "group": "Hindi",
     "logo": "https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_7c28a9448e198122cd3c524e08e94a75_goplay_poster_copy.jpg",
-    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ent_hd_k7nm9px2qw4vz8a.m3u8",
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8",
     "links": [
-      "https://drk6xq0vhn.gpcdn.net/hls/sony_ent_hd_k7nm9px2qw4vz8a.m3u8"
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_ent_hd_k7nm9px2qw4vz8a.m3u8",
+      "https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8"
     ],
     "status": "active",
     "added_at": "2026-12-08T08:21:33.821605+00:00",
-    "updated_at": "2026-12-08T08:40:54.070249+00:00"
+    "updated_at": "2026-12-08T09:35:13.058296+00:00"
   },
   {
     "name": "Sony Aath",
@@ -887,11 +884,8 @@
     "name": "sony",
     "group": "General",
     "logo": "",
-    "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8",
-    "links": [
-      "https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w.m3u8",
-      "https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8"
-    ],
+    "url": "",
+    "links": [],
     "status": "active",
     "added_at": "2026-12-08T09:10:16.996055+00:00",
     "updated_at": "2026-12-08T09:10:16.996055+00:00"
