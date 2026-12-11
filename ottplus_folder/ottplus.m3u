@@ -10,6 +10,8 @@ https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/08/31/posters_33d51892fd96ec876f905c5293a93af1_goplay_poster.jpg" group-title="Sports",Ten Cricket HD
 https://drk6xq0vhn.gpcdn.net/hls/ten_cricket_hd.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/04/images_244251052e1d2c269d14d22dd9930fdf_goplay_z_bangla_logo.jpg" group-title="Bangla",Zee Bangla
+https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_cinema_e7kn3tv8qp5lx2z.m3u8
+#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/04/images_244251052e1d2c269d14d22dd9930fdf_goplay_z_bangla_logo.jpg" group-title="Bangla",Zee Bangla
 https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_a5dz1rb8wt4mk7p.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/03/images_cad90f571762928b47be864be889564b_goplay_poster_copy.jpg" group-title="Bangla",Sony Aath
 https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w.m3u8
@@ -35,8 +37,6 @@ https://drk6xq0vhn.gpcdn.net/hls/bangla_tv_hd.m3u8
 https://drk6xq0vhn.gpcdn.net/hls/asian_tv.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2025/11/02/images_4e280822db1b33f6a0d10a2a2e4584ea_goplay_thumbnail1.jpg?w=1080" group-title="Bangla Movies",Movie Bangla
 https://drk6xq0vhn.gpcdn.net/hls/movie_bangla.m3u8
-#EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/04/10/images_406462665185fb4f78c60b6471039b04_goplay_thumbnail.jpg?w=1080" group-title="Bangla Movies",Zee Bangla Cinema
-https://drk6xq0vhn.gpcdn.net/hls/zee_bangla_cinema_e7kn3tv8qp5lx2z.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_e076f74905b6ef84178ab192781c58d4_goplay_poster_copy.jpg" group-title="Hindi",Sony Entertainment SD
 https://drk6xq0vhn.gpcdn.net/hls/sony_k7nm9px2qw4vz8a.m3u8
 #EXTINF:-1 tvg-logo="https://6rgfinyqha.gpcdn.net/uploads/images/2026/10/05/posters_7c28a9448e198122cd3c524e08e94a75_goplay_poster_copy.jpg" group-title="Hindi",Sony Entertainment HD
