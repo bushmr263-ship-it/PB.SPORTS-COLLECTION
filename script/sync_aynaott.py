@@ -10,15 +10,16 @@ import requests
 AYNA_BASE = "https://web.aynaott.com"
 AYNA_PAGES = [
     "https://web.aynaott.com/",
-    "https://web.aynaott.com/live-tvs",
     "https://web.aynaott.com/live-tvs/willow-tv",
-    "https://web.aynaott.com/live-tvs/sony-aath",
+    "https://web.aynaott.com/live-tvs/channel-i",
+    "https://web.aynaott.com/live-tvs",
     "https://web.aynaott.com/home/blocks/019f0e23-752f-71ba-a0c7-ec33901e27aa",
 ]
 
 PLAYLIST_PATH = "playlist.m3u"
 AYNA_M3U_OUT = "ayna_folder/aynaott.m3u"
 CATALOG_CACHE_PATH = "ayna_folder/ayna_catalog.json"
+M3U_EXPORT_JSON_PATH = "ayna_folder/ayna_channels.json"
 
 HEADERS = {
     "User-Agent": (
@@ -30,37 +31,126 @@ HEADERS = {
     "Referer": "https://web.aynaott.com/",
 }
 
+INITIAL_SPORTS_CATALOG = [
+    {"slug": "tsn-1", "name": "TSN 1", "group": "SPORTS", "stream_url": ""},
+    {"slug": "tsn-2", "name": "TSN 2", "group": "SPORTS", "stream_url": ""},
+    {"slug": "tsn-3", "name": "TSN 3", "group": "SPORTS", "stream_url": ""},
+    {"slug": "espn", "name": "ESPN", "group": "SPORTS", "stream_url": ""},
+    {
+        "slug": "willow-tv",
+        "name": "Willow TV",
+        "group": "SPORTS",
+        "stream_url": "",
+    },
+    {
+        "slug": "willow-sports-2",
+        "name": "Willow Sports 2",
+        "group": "SPORTS",
+        "stream_url": "",
+    },
+    {
+        "slug": "tnt-sport-1",
+        "name": "TNT Sport 1",
+        "group": "SPORTS",
+        "stream_url": "https://tvsen5.aynaott.com/asdfadsf/index.m3u8",
+    },
+    {
+        "slug": "t-sports-hd",
+        "name": "T Sports HD",
+        "group": "SPORTS",
+        "stream_url": "https://tvsen5.aynaott.com/Tndtrtnudrnurtmu/index.m3u8",
+    },
+    {
+        "slug": "ptv-sports",
+        "name": "PTV Sports",
+        "group": "SPORTS",
+        "stream_url": "https://tvsen5.aynaott.com/kP9vX2mZ7qL5wN3t/index.m3u8",
+    },
+    {"slug": "sportv", "name": "Sportv", "group": "SPORTS", "stream_url": ""},
+    {
+        "slug": "bein-sports-1",
+        "name": "Bein Sports 1",
+        "group": "SPORTS",
+        "stream_url": "",
+    },
+    {
+        "slug": "bleav-football",
+        "name": "Bleav Football",
+        "group": "SPORTS",
+        "stream_url": "",
+    },
+    {
+        "slug": "cricket-gold",
+        "name": "Cricket Gold",
+        "group": "SPORTS",
+        "stream_url": "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8",
+    },
+    {
+        "slug": "xtrem-sports",
+        "name": "Xtrem Sports",
+        "group": "SPORTS",
+        "stream_url": (
+            "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8"
+        ),
+    },
+    {
+        "slug": "fox-sports-1",
+        "name": "Fox Sports 1",
+        "group": "SPORTS",
+        "stream_url": "",
+    },
+    {
+        "slug": "fox-sports-2",
+        "name": "Fox Sports 2",
+        "group": "SPORTS",
+        "stream_url": "",
+    },
+    {
+        "slug": "sports-first-tv",
+        "name": "Sports First TV",
+        "group": "SPORTS",
+        "stream_url": (
+            "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8"
+        ),
+    },
+    {
+        "slug": "goal-tv",
+        "name": "Goal TV",
+        "group": "SPORTS",
+        "stream_url": (
+            "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8"
+        ),
+    },
+    {
+        "slug": "dubai-sports-1",
+        "name": "Dubai Sports 1",
+        "group": "SPORTS",
+        "stream_url": "",
+    },
+    {
+        "slug": "dd-sports",
+        "name": "DD Sports",
+        "group": "SPORTS",
+        "stream_url": "",
+    },
+]
+
 KNOWN_CHANNELS = [
-    # Sports
-    ("tsn-1", "TSN 1", "SPORTS"),
-    ("tsn-2", "TSN 2", "SPORTS"),
-    ("tsn-3", "TSN 3", "SPORTS"),
-    ("espn", "ESPN", "SPORTS"),
-    ("willow-tv", "Willow TV", "SPORTS"),
-    ("willow-sports-2", "Willow Sports 2", "SPORTS"),
-    ("tnt-sport-1", "TNT Sport 1", "SPORTS"),
-    ("t-sports-hd", "T Sports HD", "SPORTS"),
-    ("ptv-sports", "PTV Sports", "SPORTS"),
-    ("sportv", "Sportv", "SPORTS"),
-    ("bein-sports-1", "Bein Sports 1", "SPORTS"),
-    ("bleav-football", "Bleav Football", "SPORTS"),
-    ("cricket-gold", "Cricket Gold", "SPORTS"),
-    ("xtrem-sports", "Xtrem Sports", "SPORTS"),
-    ("fox-sports-1", "Fox Sports 1", "SPORTS"),
-    ("fox-sports-2", "Fox Sports 2", "SPORTS"),
-    ("sports-first-tv", "Sports First TV", "SPORTS"),
-    ("goal-tv", "Goal TV", "SPORTS"),
-    ("dubai-sports-1", "Dubai Sports 1", "SPORTS"),
-    ("dd-sports", "DD Sports", "SPORTS"),
-    ("ifa", "IFA", "SPORTS"),
-    ("nfl-network", "NFL Network", "SPORTS"),
-    ("talksport", "talkSPORT", "SPORTS"),
-    ("bahrain-sports", "Bahrain Sports", "SPORTS"),
-    ("more-than-sports", "More Than Sports", "SPORTS"),
-    ("arq-sports-network", "ARQ Sports Network", "SPORTS"),
-    ("sharjah-sports", "Sharjah Sports", "SPORTS"),
-    ("nbc-golf", "NBC Golf", "SPORTS"),
-    # Bangla
+    ("channel-i", "Channel I", "BANGLA"),
+    ("sony-aath", "Sony AATH", "INDIAN BANGLA"),
+    ("sangeet-bangla", "Sangeet Bangla", "INDIAN BANGLA"),
+    ("colors-bangla", "Colors Bangla", "INDIAN BANGLA"),
+    ("zee-24-ghanta", "Zee 24 Ghanta", "INDIAN BANGLA"),
+    ("kolkata-tv", "kolkata TV", "INDIAN BANGLA"),
+    ("zee-bangla-sonar", "Zee Bangla Sonar", "INDIAN BANGLA"),
+    ("rupshi-bangla", "Rupshi Bangla", "INDIAN BANGLA"),
+    ("rongon", "Rongon", "INDIAN BANGLA"),
+    ("republic-bangla", "Republic Bangla", "INDIAN BANGLA"),
+    ("tv9-bangla", "TV9 Bangla", "INDIAN BANGLA"),
+    ("assam-talks", "ASSAM TALKS", "INDIAN BANGLA"),
+    ("rplus", "RPLUS", "INDIAN BANGLA"),
+    ("news-time-bangla", "NEWS TIME BANGLA", "INDIAN BANGLA"),
+    ("enterr10-bangla", "Enterr10 Bangla", "INDIAN BANGLA"),
     ("atn-bangla", "ATN Bangla", "BANGLA"),
     ("gtv", "Gazi TV", "BANGLA"),
     ("ekhon-tv", "Ekhon TV", "BANGLA"),
@@ -68,7 +158,6 @@ KNOWN_CHANNELS = [
     ("peace-tv-bangla-hd", "Peace TV Bangla HD", "BANGLA"),
     ("dhoom-music-bangla", "Dhoom Music Bangla", "BANGLA"),
     ("iqra-bangla", "IQRA Bangla", "BANGLA"),
-    ("channel-i", "Channel I", "BANGLA"),
     ("ntv", "NTV", "BANGLA"),
     ("bangla-vision", "Bangla Vision", "BANGLA"),
     ("rtv", "RTV", "BANGLA"),
@@ -97,25 +186,6 @@ KNOWN_CHANNELS = [
     ("btv-national-hd", "BTV NATIONAL HD", "BANGLA"),
     ("btv-ctg", "BTV CTG", "BANGLA"),
     ("btv-news", "BTV News", "BANGLA"),
-    # Indian Bangla
-    ("sony-aath", "Sony AATH", "INDIAN BANGLA"),
-    ("sangeet-bangla", "Sangeet Bangla", "INDIAN BANGLA"),
-    ("colors-bangla", "Colors Bangla", "INDIAN BANGLA"),
-    ("zee-24-ghanta", "Zee 24 Ghanta", "INDIAN BANGLA"),
-    ("kolkata-tv", "kolkata TV", "INDIAN BANGLA"),
-    ("zee-bangla-sonar", "Zee Bangla Sonar", "INDIAN BANGLA"),
-    ("rupshi-bangla", "Rupshi Bangla", "INDIAN BANGLA"),
-    ("rongon", "Rongon", "INDIAN BANGLA"),
-    ("star-news", "Star News", "INDIAN BANGLA"),
-    ("thikana", "Thikana", "INDIAN BANGLA"),
-    ("khushboo", "Khushboo", "INDIAN BANGLA"),
-    ("republic-bangla", "Republic Bangla", "INDIAN BANGLA"),
-    ("tv9-bangla", "TV9 Bangla", "INDIAN BANGLA"),
-    ("assam-talks", "ASSAM TALKS", "INDIAN BANGLA"),
-    ("rplus", "RPLUS", "INDIAN BANGLA"),
-    ("news-time-bangla", "NEWS TIME BANGLA", "INDIAN BANGLA"),
-    ("enterr10-bangla", "Enterr10 Bangla", "INDIAN BANGLA"),
-    # Hindi & Music
     ("and-pictures-hd", "And Pictures HD", "HINDI"),
     ("music-india", "Music India", "HINDI"),
     ("hindi-classic-24", "Hindi Classic 24", "HINDI"),
@@ -126,159 +196,94 @@ KNOWN_CHANNELS = [
     ("bharat-samachar", "Bharat Samachar", "HINDI"),
     ("network-10", "Network 10", "HINDI"),
     ("republic-tv-bharat", "Republic TV Bharat", "HINDI"),
-    ("hindi-khabar", "Hindi Khabar", "HINDI"),
-    ("india-today", "India Today", "HINDI"),
-    ("anb-news", "ANB News", "HINDI"),
-    ("9x-tashan", "9X Tashan", "HINDI"),
-    ("9x-jalwa", "9x Jalwa", "HINDI"),
-    ("goldmines", "Goldmines", "HINDI"),
-    ("goldmines-movies", "Goldmines Movies", "HINDI"),
-    ("goldmines-bollywood", "Goldmines Bollywood", "HINDI"),
-    ("news-india-24x7", "News India 24x7", "HINDI"),
-    ("dangal-2", "Dangal 2", "HINDI"),
     ("dangal", "Dangal", "HINDI"),
     ("shemaroo-tv", "Shemaroo TV", "HINDI"),
     ("dhamaal", "Dhamaal", "HINDI"),
-    ("hi-dost", "Hi Dost", "HINDI"),
-    ("news-1-india", "News 1 India", "HINDI"),
-    ("sadhna-prime-news", "Sadhna Prime News", "HINDI"),
     ("b4u-kadak", "B4U Kadak", "HINDI"),
-    ("dabangg", "Dabangg", "HINDI"),
-    ("taaza-tv", "Taaza TV", "HINDI"),
     ("dhinchak", "Dhinchak", "HINDI"),
-    ("b4u-hitz", "B4U Hitz", "HINDI"),
-    ("geo-ent", "Geo ENT", "HINDI"),
-    ("and-tv", "And tv", "HINDI"),
-    ("manoranjan-movies", "Manoranjan Movies", "HINDI"),
-    ("manoranjan-tv", "Manoranjan TV", "HINDI"),
-    # Cartoon & Documentary
+    ("9x-tashan", "9X Tashan", "HINDI"),
     ("disney-xd", "Disney XD", "CARTOON"),
     ("teennick", "TeenNick", "CARTOON"),
     ("discovery-hd", "Discovery HD", "DOCUMENTARY"),
     ("national-geographic-channel", "National Geographic Channel", "DOCUMENTARY"),
     ("travelxp", "Travelxp", "DOCUMENTARY"),
-    # Movies & International
     ("hbo", "HBO", "ENGLISH (MOVIES & ENTERTAINMENT)"),
-    ("sky-cinema-animation", "Sky Cinema Animation", "ENGLISH (MOVIES & ENTERTAINMENT)"),
-    ("ytv", "YTV", "ENGLISH (MOVIES & ENTERTAINMENT)"),
-    ("world-war-tv", "World War TV", "ENGLISH (MOVIES & ENTERTAINMENT)"),
+    (
+        "sky-cinema-animation",
+        "Sky Cinema Animation",
+        "ENGLISH (MOVIES & ENTERTAINMENT)",
+    ),
     ("bbc-news", "BBC News", "ENGLISH (MOVIES & ENTERTAINMENT)"),
     ("dw-news", "DW News", "ENGLISH (MOVIES & ENTERTAINMENT)"),
     ("cnn", "CNN", "ENGLISH (MOVIES & ENTERTAINMENT)"),
     ("aljazeera-news", "Aljazeera News", "ENGLISH (MOVIES & ENTERTAINMENT)"),
-    ("bloomberg-tv", "Bloomberg TV", "ENGLISH (MOVIES & ENTERTAINMENT)"),
-    ("abc-news", "ABC News", "ENGLISH (MOVIES & ENTERTAINMENT)"),
-    ("cnbc-tv", "CNBC TV", "ENGLISH (MOVIES & ENTERTAINMENT)"),
-    ("cp-24", "CP 24", "ENGLISH (MOVIES & ENTERTAINMENT)"),
     ("fox-news", "Fox News", "ENGLISH (MOVIES & ENTERTAINMENT)"),
     ("sky-news", "Sky News", "ENGLISH (MOVIES & ENTERTAINMENT)"),
-    ("abc-7-bay", "ABC 7 Bay", "ENGLISH (MOVIES & ENTERTAINMENT)"),
     ("msnbc-news", "MSNBC News", "ENGLISH (MOVIES & ENTERTAINMENT)"),
-    ("trt-world", "TRT World", "ENGLISH (MOVIES & ENTERTAINMENT)"),
-    ("mtv", "MTV", "ENGLISH (MOVIES & ENTERTAINMENT)"),
-    ("amc", "Amc", "ENGLISH (MOVIES & ENTERTAINMENT)"),
-    ("wion", "Wion", "ENGLISH (MOVIES & ENTERTAINMENT)"),
     ("life-time", "LIFE TIME", "ENGLISH (MOVIES & ENTERTAINMENT)"),
-    ("afroturk-tv", "Afroturk TV", "ENGLISH (MOVIES & ENTERTAINMENT)"),
-    ("fox-business", "Fox business", "ENGLISH (MOVIES & ENTERTAINMENT)"),
 ]
 
 CHANNEL_ALIASES = {
-    "sony aath": ["sony aath", "sonyaath", "sony 8"],
-    "espn": ["espn"],
-    "willow tv": ["willow tv", "willow", "willow hd"],
-    "willow sports 2": ["willow sports 2", "willow 2"],
     "tsn 1": ["tsn 1", "tsn1"],
     "tsn 2": ["tsn 2", "tsn2"],
     "tsn 3": ["tsn 3", "tsn3"],
-    "tnt sport 1": ["tnt sport 1", "tnt sports 1"],
-    "t sports": ["t sports", "t sports hd", "tsports"],
-    "ptv sports": ["ptv sports", "ptvsports"],
+    "espn": ["espn"],
+    "willow tv": ["willow tv", "willow", "willow hd"],
+    "willow sports 2": ["willow sports 2", "willow 2"],
+    "tnt sport 1": ["tnt sport 1", "tnt sports 1", "asdfadsf"],
+    "t sports hd": ["t sports hd", "t sports", "tsports", "tndtrtnudrnurtmu"],
+    "ptv sports": ["ptv sports", "ptvsports", "kp9vx2mz7ql5wn3t"],
+    "sportv": ["sportv"],
     "bein sports 1": ["bein sports 1", "bein sports", "bein 1"],
     "bleav football": ["bleav football", "bleav"],
-    "cricket gold": ["cricket gold"],
-    "xtrem sports": ["xtrem sports", "extreme sports"],
+    "cricket gold": ["cricket gold", "m2w2ur49dmekbznmdrzn"],
+    "xtrem sports": ["xtrem sports", "extreme sports", "e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9"],
     "fox sports 1": ["fox sports 1", "fs1", "fox sports1"],
     "fox sports 2": ["fox sports 2", "fs2", "fox sports2"],
-    "sports first tv": ["sports first tv", "sports first"],
-    "goal tv": ["goal tv"],
+    "sports first tv": ["sports first tv", "sports first", "schedulemaster/409"],
+    "goal tv": ["goal tv", "wisem3u8_1"],
     "dubai sports 1": ["dubai sports 1", "dubai sports"],
     "dd sports": ["dd sports", "doordarshan sports"],
-    "ifa": ["ifa"],
-    "nfl network": ["nfl network", "nfl"],
-    "talksport": ["talksport", "talk sport"],
-    "bahrain sports": ["bahrain sports"],
-    "more than sports": ["more than sports"],
-    "arq sports network": ["arq sports network", "arq sports"],
-    "sharjah sports": ["sharjah sports"],
-    "nbc golf": ["nbc golf", "golf"],
-    "atn bangla": ["atn bangla", "atnbangla"],
-    "gtv": ["gtv", "gazi tv"],
-    "ekhon tv": ["ekhon tv", "ekhon"],
-    "btv world": ["btv world"],
-    "peace tv bangla": ["peace tv bangla hd", "peace tv bangla", "peace tv"],
-    "dhoom music bangla": ["dhoom music bangla", "dhoom music"],
-    "iqra bangla": ["iqra bangla", "iqra"],
-    "channel i": ["channel i", "channel-i"],
-    "ntv": ["ntv"],
-    "bangla vision": ["bangla vision", "banglavision"],
-    "rtv": ["rtv"],
-    "ekushey tv": ["etv", "ekushey tv"],
-    "maasranga tv": ["maasranga tv", "maasranga"],
-    "deepto tv": ["deepto tv", "deepto"],
-    "ekattor tv": ["ekattor tv", "ekattor"],
-    "jamuna tv": ["jamuna tv", "jamuna"],
-    "news 24": ["news 24", "news 24 bd", "news24"],
-    "channel 24": ["channel 24", "channel24"],
-    "dbc news": ["dbc news", "dbc"],
-    "atn news": ["atn news", "atnnews"],
-    "independent tv": ["independent tv", "independent"],
-    "satv": ["sa tv", "satv", "sa-tv"],
-    "asian tv": ["asian tv", "asiantv"],
-    "channel 9": ["channel 9", "channel9"],
-    "bangla tv": ["bangla tv", "banglatv"],
-    "desh tv": ["desh tv", "deshtv"],
-    "boishakhi tv": ["boishakhi tv", "boishakhi"],
-    "mohona tv": ["mohona tv", "mohona"],
-    "nexus tv": ["nexus tv", "nexus"],
-    "bijoy tv": ["bijoy tv", "bijoy"],
-    "global tv": ["global tv", "globaltv"],
-    "my tv": ["my tv", "mytv"],
-    "ananda tv": ["ananda tv", "ananda"],
-    "btv": ["btv", "btv national hd", "btv national"],
-    "btv ctg": ["btv ctg", "btv chattogram"],
-    "btv news": ["btv news"],
-    "sangeet bangla": ["sangeet bangla"],
-    "colors bangla": ["colors bangla"],
-    "zee 24 ghanta": ["zee 24 ghanta"],
-    "kolkata tv": ["kolkata tv"],
+    "channel i": ["channel i", "channel-i", "channel 1"],
+    "sony aath": ["sony aath", "sonyaath", "sony 8"],
     "zee bangla sonar": ["zee bangla sonar"],
     "rupshi bangla": ["rupshi bangla", "rupsi bangla"],
     "rongon": ["rongon", "rongeon"],
-    "republic bangla": ["republic bangla"],
-    "tv9 bangla": ["tv9 bangla"],
     "enterr10 bangla": ["enterr10 bangla"],
-    "and pictures hd": ["and pictures hd", "and pictures"],
-    "music india": ["music india"],
-    "hindi classic 24": ["hindi classic 24"],
-    "9xm": ["9xm", "9x m"],
-    "zoom tv": ["zoom tv", "zoom"],
+    "tv9 bharatvarsh": ["tv9 bharatvarsh"],
+    "bharat samachar": ["bharat samachar"],
+    "network 10": ["network 10"],
     "mastiii": ["mastiii", "masti"],
     "disney xd": ["disney xd"],
     "teennick": ["teennick", "teen nick"],
-    "discovery": ["discovery hd", "discovery"],
-    "national geographic": ["national geographic channel", "national geographic"],
     "travelxp": ["travelxp", "travel xp"],
-    "hbo": ["hbo"],
-    "sky cinema": ["sky cinema animation", "sky cinema"],
-    "ytv": ["ytv"],
-    "world war tv": ["world war tv"],
-    "bbc news": ["bbc news", "bbc world news"],
-    "dw news": ["dw news", "dw"],
-    "cnn": ["cnn"],
-    "al jazeera": ["aljazeera news", "al jazeera"],
-    "fox news": ["fox news"],
-    "sky news": ["sky news"],
+    "sky cinema animation": ["sky cinema animation", "sky cinema"],
+    "life time": ["life time", "lifetime"],
+}
+
+STOP_WORDS = {
+    "hd",
+    "fhd",
+    "sd",
+    "4k",
+    "live",
+    "stream",
+    "official",
+    "tv",
+    "channel",
+    "bd",
+    "bangla",
+    "bengali",
+    "hindi",
+    "english",
+    "sports",
+    "sport",
+    "news",
+    "plus",
+    "max",
+    "world",
+    "intl",
+    "international",
 }
 
 _URL_CACHE = {}
@@ -295,45 +300,52 @@ def normalize_name(name: str) -> str:
   return re.sub(r"\s+", " ", s)
 
 
-def fetch_text(url: str, timeout: int = 5) -> str:
-  try:
-    r = _SESSION.get(url, timeout=timeout)
-    if r.status_code != 200:
-      return ""
-    return r.text or ""
-  except Exception:
-    return ""
+def extract_name_tokens(text: str) -> set:
+  norm = normalize_name(text)
+  if not norm:
+    return set()
+  tokens = {
+      tok for tok in norm.split() if len(tok) > 1 and tok not in STOP_WORDS
+  }
+  return tokens if tokens else set(norm.split())
 
 
-def is_alive_stream(url: str) -> bool:
-  with _CACHE_LOCK:
-    if url in _URL_CACHE:
-      return _URL_CACHE[url]
-
-  alive = False
-  try:
-    r = _SESSION.get(url, timeout=4, stream=True)
-    if 200 <= r.status_code < 400:
-      chunk = b""
-      for part in r.iter_content(chunk_size=1024):
-        if part:
-          chunk += part
-        if len(chunk) >= 1024:
-          break
-      txt = chunk.decode("utf-8", errors="ignore")
-      alive = (
-          ("#EXTM3U" in txt)
-          or ("#EXTINF" in txt)
-          or ("#EXT-X-STREAM-INF" in txt)
-          or ("<MPD" in txt)
-      )
-    r.close()
-  except Exception:
-    alive = False
-
-  with _CACHE_LOCK:
-    _URL_CACHE[url] = alive
-  return alive
+def infer_name_from_url(url: str) -> str:
+  cleaned = re.sub(r"https?://", "", (url or "").lower())
+  cleaned = cleaned.split("?", 1)[0]
+  parts = re.split(r"[/._-]+", cleaned)
+  meaningful = [
+      p
+      for p in parts
+      if p
+      and len(p) > 2
+      and p
+      not in {
+          "http",
+          "https",
+          "www",
+          "m3u8",
+          "mpd",
+          "ts",
+          "index",
+          "playlist",
+          "master",
+          "live",
+          "stream",
+          "hls",
+          "dash",
+          "chunklist",
+          "manifest",
+          "com",
+          "net",
+          "org",
+          "in",
+      }
+      and not p.isdigit()
+  ]
+  if not meaningful:
+    return "Live Channel"
+  return " ".join(meaningful[:3]).title()
 
 
 def guess_group(name: str, slug: str) -> str:
@@ -357,6 +369,7 @@ def guess_group(name: str, slug: str) -> str:
           "sharjah",
           "golf",
           "arq",
+          "goal",
       ]
   ):
     return "SPORTS"
@@ -453,58 +466,201 @@ def guess_group(name: str, slug: str) -> str:
           "9xm",
           "mastiii",
           "samachar",
+          "network 10",
       ]
   ):
     return "HINDI"
   return "ENGLISH (MOVIES & ENTERTAINMENT)"
 
 
-def load_cached_catalog() -> dict:
+def smart_name_match_score(
+    source_name: str, source_slug: str, source_url: str, target_name: str
+) -> int:
+  t_norm = normalize_name(target_name)
+  s_norm = normalize_name(source_name)
+  sl_norm = normalize_name((source_slug or "").replace("-", " "))
+  u_low = (source_url or "").lower()
+
+  if not t_norm:
+    return 0
+
+  if s_norm and t_norm == s_norm:
+    return 100
+  if sl_norm and t_norm == sl_norm:
+    return 95
+
+  for key, aliases in CHANNEL_ALIASES.items():
+    key_norm = normalize_name(key)
+    alias_norms = [normalize_name(a) for a in aliases] + [key_norm]
+    t_hit = (t_norm == key_norm) or any(
+        a and (a == t_norm or f" {a} " in f" {t_norm} ") for a in alias_norms
+    )
+    s_hit = any(
+        a
+        and (
+            a == s_norm
+            or a == sl_norm
+            or (s_norm and a in s_norm)
+            or a.replace(" ", "") in u_low
+            or a.replace(" ", "_") in u_low
+        )
+        for a in alias_norms
+    )
+    if t_hit and s_hit:
+      return 90
+
+  t_tokens = extract_name_tokens(target_name)
+  s_tokens = extract_name_tokens(f"{source_name} {source_slug}")
+  if t_tokens and s_tokens:
+    common = t_tokens & s_tokens
+    if common:
+      if t_tokens.issubset(s_tokens) or s_tokens.issubset(t_tokens):
+        return 80 + len(common) * 5
+      if len(common) >= 2 or (len(t_tokens) == 1 and len(common) == 1):
+        return 65 + len(common) * 5
+
+  for tok in t_tokens:
+    if len(tok) >= 3 and tok in u_low:
+      return 60
+
+  return 0
+
+
+def fetch_text(url: str, timeout: int = 5) -> str:
+  try:
+    r = _SESSION.get(url, timeout=timeout)
+    if r.status_code != 200:
+      return ""
+    return r.text or ""
+  except Exception:
+    return ""
+
+
+def is_alive_stream(url: str) -> bool:
+  with _CACHE_LOCK:
+    if url in _URL_CACHE:
+      return _URL_CACHE[url]
+
+  alive = False
+  try:
+    r = _SESSION.get(url, timeout=4, stream=True)
+    if 200 <= r.status_code < 400:
+      chunk = b""
+      for part in r.iter_content(chunk_size=1024):
+        if part:
+          chunk += part
+        if len(chunk) >= 1024:
+          break
+      txt = chunk.decode("utf-8", errors="ignore")
+      alive = (
+          ("#EXTM3U" in txt)
+          or ("#EXTINF" in txt)
+          or ("#EXT-X-STREAM-INF" in txt)
+          or ("<MPD" in txt)
+      )
+    r.close()
+  except Exception:
+    alive = False
+
+  with _CACHE_LOCK:
+    _URL_CACHE[url] = alive
+  return alive
+
+
+def load_cached_catalog() -> list:
   if not os.path.exists(CATALOG_CACHE_PATH):
-    return {}
+    return []
   try:
     with open(CATALOG_CACHE_PATH, "r", encoding="utf-8") as f:
       data = json.load(f)
-      if isinstance(data, dict):
+      if isinstance(data, list):
         return data
+      if isinstance(data, dict):
+        return list(data.values())
   except Exception:
     pass
-  return {}
+  return []
 
 
-def save_cached_catalog(entries: list):
+def save_catalog_json(entries: list):
   os.makedirs(os.path.dirname(CATALOG_CACHE_PATH) or ".", exist_ok=True)
+  clean_list = []
+  for e in entries:
+    s = (e.get("slug") or "").strip().lower()
+    if not s:
+      continue
+    clean_list.append({
+        "slug": s,
+        "name": (e.get("name") or s.replace("-", " ").title()).strip(),
+        "group": (e.get("group") or guess_group(e.get("name", ""), s)).strip(),
+        "stream_url": (e.get("stream_url") or e.get("url") or "").strip(),
+    })
   with open(CATALOG_CACHE_PATH, "w", encoding="utf-8") as f:
-    json.dump(entries, f, ensure_ascii=False, indent=2)
+    json.dump(clean_list, f, ensure_ascii=False, indent=2)
 
 
-def scrape_catalog() -> list:
-  merged_map = {}
+def build_base_catalog_and_streams() -> tuple:
+  by_slug = {}
+  urls_by_slug = {}
+
+  def register(slug: str, name: str, group: str, stream_url: str = ""):
+    s = (slug or "").strip().lower()
+    if not s:
+      return
+    n = (name or s.replace("-", " ").title()).strip()
+    g = (group or guess_group(n, s)).strip()
+    u = (stream_url or "").strip()
+
+    if s not in by_slug:
+      by_slug[s] = {"slug": s, "name": n, "group": g, "stream_url": u}
+      urls_by_slug[s] = []
+    else:
+      if n and by_slug[s]["name"] == s.replace("-", " ").title():
+        by_slug[s]["name"] = n
+      if g:
+        by_slug[s]["group"] = g
+      if u and not by_slug[s]["stream_url"]:
+        by_slug[s]["stream_url"] = u
+
+    if u and u not in urls_by_slug[s]:
+      urls_by_slug[s].append(u)
+
+  for item in INITIAL_SPORTS_CATALOG:
+    register(
+        item["slug"], item["name"], item["group"], item.get("stream_url", "")
+    )
 
   for cached in load_cached_catalog():
-    s = (cached.get("slug") or "").strip().lower()
-    if s:
-      merged_map[s] = {
-          "slug": s,
-          "name": cached.get("name") or s.replace("-", " ").title(),
-          "group": cached.get("group") or guess_group(cached.get("name", ""), s),
-          "stream_url": cached.get("stream_url") or "",
-      }
+    if isinstance(cached, dict):
+      register(
+          cached.get("slug", ""),
+          cached.get("name", ""),
+          cached.get("group", ""),
+          cached.get("stream_url") or cached.get("url") or "",
+      )
 
   for slug, name, grp in KNOWN_CHANNELS:
-    prev = merged_map.get(slug, {})
-    merged_map[slug] = {
-        "slug": slug,
-        "name": name,
-        "group": grp,
-        "stream_url": prev.get("stream_url") or "",
-    }
+    register(slug, name, grp, "")
 
-  new_count = 0
+  stream_rx = re.compile(
+      r'https?://[^\s"\'<>\\]+\.(?:m3u8|mpd)(?:\?[^\s"\'<>\\]*)?',
+      re.IGNORECASE,
+  )
+  discovered_streams = []
+  seen_urls = set()
+
+  new_slugs = 0
   for page_url in AYNA_PAGES:
     html = fetch_text(page_url, timeout=6)
     if not html:
       continue
+
+    page_m = re.search(r"/live-tvs/([a-zA-Z0-9_-]+)", page_url)
+    page_slug = page_m.group(1).lower() if page_m else ""
+    page_name = (
+        page_slug.replace("-", " ").title() if page_slug else "AynaOTT"
+    )
+
     soup = BeautifulSoup(html, "html.parser")
     for a in soup.find_all("a", href=True):
       href = urljoin(AYNA_BASE, a["href"].strip())
@@ -515,26 +671,30 @@ def scrape_catalog() -> list:
       label = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).strip()
       if not label:
         label = slug.replace("-", " ").title()
-      if slug not in merged_map:
-        grp = guess_group(label, slug)
-        merged_map[slug] = {
-            "slug": slug,
-            "name": label,
-            "group": grp,
-            "stream_url": "",
-        }
-        new_count += 1
-        print(f"[NEW] Added channel -> [{grp}] {label} ({slug})", flush=True)
-      elif label and merged_map[slug]["name"] == slug.replace("-", " ").title():
-        merged_map[slug]["name"] = label
+      if slug not in by_slug:
+        new_slugs += 1
+        print(
+            f"[NEW] Discovered slug -> [{guess_group(label, slug)}] {label} ({slug})",
+            flush=True,
+        )
+      register(slug, label, guess_group(label, slug), "")
 
-  catalog = list(merged_map.values())
-  save_cached_catalog(catalog)
+    for raw_u in stream_rx.findall(html.replace("\\/", "/")):
+      u = raw_u.strip()
+      if u and u not in seen_urls and is_alive_stream(u):
+        seen_urls.add(u)
+        discovered_streams.append({
+            "name": page_name,
+            "slug": page_slug,
+            "group": guess_group(page_name, page_slug),
+            "url": u,
+        })
+
   print(
-      f"[INFO] Catalog ready: {len(catalog)} total channels ({new_count} newly discovered)",
+      f"[INFO] Catalog ready: {len(by_slug)} unique channels ({new_slugs} newly found on pages)",
       flush=True,
   )
-  return catalog
+  return by_slug, urls_by_slug, discovered_streams
 
 
 def fetch_stream_for_channel(ch: dict):
@@ -551,7 +711,6 @@ def fetch_stream_for_channel(ch: dict):
   for raw_u in stream_rx.findall(html.replace("\\/", "/")):
     u = raw_u.strip()
     if is_alive_stream(u):
-      ch["stream_url"] = u
       return {
           "slug": ch["slug"],
           "name": ch["name"],
@@ -562,38 +721,146 @@ def fetch_stream_for_channel(ch: dict):
   return None
 
 
-def save_ayna_m3u(items: list, out_path: str):
-  os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
-  lines = ["#EXTM3U"]
-  for it in items:
-    lines.append(f'#EXTINF:-1 group-title="{it["group"]}",{it["name"]}')
-    lines.append(it["url"])
-  with open(out_path, "w", encoding="utf-8") as f:
-    f.write("\n".join(lines).strip() + "\n")
-  print(f"[OK] Saved {len(items)} live stream(s) to {out_path}", flush=True)
+def parse_existing_m3u(m3u_path: str) -> list:
+  if not os.path.exists(m3u_path):
+    return []
+  with open(m3u_path, "r", encoding="utf-8", errors="ignore") as f:
+    lines = f.read().splitlines()
+
+  parsed = []
+  cur_name = ""
+  cur_group = "BANGLA"
+  for raw in lines:
+    line = raw.strip()
+    if not line:
+      continue
+    if line.startswith("#EXTINF:"):
+      m_grp = re.search(
+          r'group-title=["\']([^"\']*)["\']', line, re.IGNORECASE
+      )
+      cur_group = m_grp.group(1).strip() if m_grp else "BANGLA"
+      cur_name = line.split(",", 1)[1].strip() if "," in line else "Channel"
+    elif not line.startswith("#"):
+      urls = [u.strip() for u in re.split(r"\s{2,}", line) if u.strip()]
+      slug = re.sub(r"[^a-z0-9]+", "-", normalize_name(cur_name)).strip("-")
+      for u in urls:
+        parsed.append({
+            "slug": slug or "channel",
+            "name": cur_name or "Channel",
+            "group": cur_group or guess_group(cur_name, slug),
+            "url": u,
+        })
+      cur_name = ""
+  return parsed
 
 
-def match_target_key(target_name: str, item: dict) -> bool:
-  t_norm = normalize_name(target_name)
-  i_norm = normalize_name(item["name"])
-  s_norm = normalize_name(item["slug"])
-  u_low = item["url"].lower()
+def attach_new_links_to_catalog(
+    incoming_links: list, by_slug: dict, urls_by_slug: dict
+) -> list:
+  attached = 0
+  created = 0
 
-  for key, aliases in CHANNEL_ALIASES.items():
-    key_norm = normalize_name(key)
-    alias_norms = [normalize_name(a) for a in aliases]
-    if t_norm == key_norm or key_norm in t_norm:
-      for an in alias_norms:
-        if an and (
-            an == i_norm
-            or an == s_norm
-            or an in i_norm
-            or an.replace(" ", "") in u_low
-            or an.replace(" ", "_") in u_low
-        ):
-          return True
+  for item in incoming_links:
+    u = (item.get("url") or item.get("stream_url") or "").strip()
+    if not u:
+      continue
+    name = (item.get("name") or "").strip()
+    slug = (item.get("slug") or "").strip().lower()
+    grp = (item.get("group") or "").strip()
 
-  return bool(t_norm and i_norm and t_norm == i_norm)
+    best_slug = None
+    best_score = 0
+
+    if slug and slug in by_slug:
+      best_slug = slug
+      best_score = 100
+    else:
+      for s_key, entry in by_slug.items():
+        score = smart_name_match_score(name, slug, u, entry["name"])
+        if score > best_score:
+          best_score = score
+          best_slug = s_key
+
+    if best_slug and best_score >= 60:
+      target = by_slug[best_slug]
+      if u not in urls_by_slug[best_slug]:
+        urls_by_slug[best_slug].append(u)
+        attached += 1
+        print(
+            f"[AUTO-ATTACH] {target['name']} ({best_slug}) <- '{name or infer_name_from_url(u)}' [score={best_score}]",
+            flush=True,
+        )
+      target["stream_url"] = u
+      if grp:
+        target["group"] = grp
+    else:
+      new_slug = (
+          slug
+          or re.sub(
+              r"[^a-z0-9]+",
+              "-",
+              normalize_name(name or infer_name_from_url(u)),
+          ).strip("-")
+      )
+      if not new_slug:
+        continue
+      new_name = name or new_slug.replace("-", " ").title()
+      new_grp = grp or guess_group(new_name, new_slug)
+      by_slug[new_slug] = {
+          "slug": new_slug,
+          "name": new_name,
+          "group": new_grp,
+          "stream_url": u,
+      }
+      urls_by_slug[new_slug] = [u]
+      created += 1
+      print(
+          f"[AUTO-NEW] {new_name} ({new_slug}) [{new_grp}] -> {u}", flush=True
+      )
+
+  print(
+      f"[AUTO-SUMMARY] Attached to existing: {attached} | New channels added: {created}",
+      flush=True,
+  )
+  return list(by_slug.values())
+
+
+def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
+  save_catalog_json(catalog_entries)
+
+  m3u_items = []
+  for e in catalog_entries:
+    s = e["slug"]
+    all_u = list(urls_by_slug.get(s) or [])
+    primary_u = (e.get("stream_url") or "").strip()
+    if primary_u and primary_u not in all_u:
+      all_u.append(primary_u)
+    if all_u:
+      m3u_items.append({
+          "slug": s,
+          "name": e["name"],
+          "group": e["group"],
+          "url": primary_u or all_u[0],
+          "urls": all_u,
+      })
+
+  os.makedirs(os.path.dirname(M3U_EXPORT_JSON_PATH) or ".", exist_ok=True)
+  with open(M3U_EXPORT_JSON_PATH, "w", encoding="utf-8") as f:
+    json.dump(m3u_items, f, ensure_ascii=False, indent=2)
+
+  os.makedirs(os.path.dirname(AYNA_M3U_OUT) or ".", exist_ok=True)
+  m3u_lines = ["#EXTM3U"]
+  for it in m3u_items:
+    m3u_lines.append(f'#EXTINF:-1 group-title="{it["group"]}",{it["name"]}')
+    m3u_lines.append("  ".join(it["urls"]))
+  with open(AYNA_M3U_OUT, "w", encoding="utf-8") as f:
+    f.write("\n".join(m3u_lines).strip() + "\n")
+
+  print(
+      f"[SYNC OK] Catalog JSON: {len(catalog_entries)} | M3U & Channels JSON: {len(m3u_items)}",
+      flush=True,
+  )
+  return m3u_items
 
 
 def merge_into_playlist(items: list, playlist_path: str):
@@ -622,10 +889,19 @@ def merge_into_playlist(items: list, playlist_path: str):
         new_for_ch = []
 
         for it in items:
-          u = it["url"].strip()
-          if u and u not in existing_set and match_target_key(ch_name, it):
-            new_for_ch.append(u)
-            existing_set.add(u)
+          cand_urls = it.get("urls") or ([it["url"]] if it.get("url") else [])
+          for u in cand_urls:
+            u = u.strip()
+            if (
+                u
+                and u not in existing_set
+                and smart_name_match_score(
+                    it.get("name", ""), it.get("slug", ""), u, ch_name
+                )
+                >= 60
+            ):
+              new_for_ch.append(u)
+              existing_set.add(u)
 
         if new_for_ch:
           lines[j] = "  ".join(existing_urls + new_for_ch)
@@ -644,16 +920,21 @@ def merge_into_playlist(items: list, playlist_path: str):
 
 
 if __name__ == "__main__":
-  catalog = scrape_catalog()
+  by_slug, urls_by_slug, page_streams = build_base_catalog_and_streams()
 
-  live_items = []
+  incoming = list(page_streams)
+  incoming.extend(parse_existing_m3u(AYNA_M3U_OUT))
+
+  catalog_list = list(by_slug.values())
   with ThreadPoolExecutor(max_workers=20) as ex:
-    fmap = {ex.submit(fetch_stream_for_channel, ch): ch for ch in catalog}
+    fmap = {
+        ex.submit(fetch_stream_for_channel, ch): ch for ch in catalog_list
+    }
     for fut in as_completed(fmap):
       try:
         res = fut.result()
         if res:
-          live_items.append(res)
+          incoming.append(res)
           print(
               f"[ALIVE] [{res['group']}] {res['name']} -> {res['url']}",
               flush=True,
@@ -661,9 +942,8 @@ if __name__ == "__main__":
       except Exception:
         pass
 
-  save_cached_catalog(catalog)
-  order_map = {c["slug"]: idx for idx, c in enumerate(catalog)}
-  live_items.sort(key=lambda x: order_map.get(x["slug"], 9999))
-
-  save_ayna_m3u(live_items, AYNA_M3U_OUT)
-  merge_into_playlist(live_items, PLAYLIST_PATH)
+  final_catalog = attach_new_links_to_catalog(
+      incoming, by_slug, urls_by_slug
+  )
+  final_m3u_items = write_outputs(final_catalog, urls_by_slug)
+  merge_into_playlist(final_m3u_items, PLAYLIST_PATH)
