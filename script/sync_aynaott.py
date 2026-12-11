@@ -16,7 +16,17 @@ AYNA_PAGES = [
     "https://web.aynaott.com/home/blocks/019f0e23-752f-71ba-a0c7-ec33901e27aa",
 ]
 
-PLAYLIST_PATH = "playlist.m3u"
+_CANDIDATE_PLAYLISTS = [
+    "playlist.m3u",
+    "../playlist.m3u",
+    os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "playlist.m3u",
+    ),
+]
+PLAYLIST_PATH = next(
+    (p for p in _CANDIDATE_PLAYLISTS if os.path.exists(p)), "playlist.m3u"
+)
 AYNA_M3U_OUT = "ayna_folder/aynaott.m3u"
 CATALOG_CACHE_PATH = "ayna_folder/ayna_catalog.json"
 M3U_EXPORT_JSON_PATH = "ayna_folder/ayna_channels.json"
@@ -237,10 +247,18 @@ CHANNEL_ALIASES = {
     "bein sports 1": ["bein sports 1", "bein sports", "bein 1"],
     "bleav football": ["bleav football", "bleav"],
     "cricket gold": ["cricket gold", "m2w2ur49dmekbznmdrzn"],
-    "xtrem sports": ["xtrem sports", "extreme sports", "e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9"],
+    "xtrem sports": [
+        "xtrem sports",
+        "extreme sports",
+        "e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9",
+    ],
     "fox sports 1": ["fox sports 1", "fs1", "fox sports1"],
     "fox sports 2": ["fox sports 2", "fs2", "fox sports2"],
-    "sports first tv": ["sports first tv", "sports first", "schedulemaster/409"],
+    "sports first tv": [
+        "sports first tv",
+        "sports first",
+        "schedulemaster/409",
+    ],
     "goal tv": ["goal tv", "wisem3u8_1"],
     "dubai sports 1": ["dubai sports 1", "dubai sports"],
     "dd sports": ["dd sports", "doordarshan sports"],
@@ -286,6 +304,21 @@ STOP_WORDS = {
     "international",
 }
 
+NOISE_SOURCE_NAMES = {
+    "aynaott",
+    "live tv",
+    "live tvs",
+    "home",
+    "drama",
+    "movies",
+    "series",
+    "subscribe",
+    "login",
+    "search",
+    "more like this",
+    "sort recommended",
+}
+
 _URL_CACHE = {}
 _CACHE_LOCK = threading.Lock()
 _SESSION = requests.Session()
@@ -298,6 +331,22 @@ def normalize_name(name: str) -> str:
   s = re.sub(r"\b(hd|fhd|sd|4k|live|stream|official|tv|channel)\b", " ", s)
   s = re.sub(r"[^a-z0-9]+", " ", s).strip()
   return re.sub(r"\s+", " ", s)
+
+
+def is_noise_source(name: str, slug: str) -> bool:
+  n_low = normalize_name(name)
+  s_low = (slug or "").strip().lower()
+  if not n_low and not s_low:
+    return True
+  if n_low in NOISE_SOURCE_NAMES or s_low in {
+      "live-tvs",
+      "home",
+      "drama",
+      "movies",
+      "series",
+  }:
+    return True
+  return False
 
 
 def extract_name_tokens(text: str) -> set:
@@ -476,6 +525,9 @@ def guess_group(name: str, slug: str) -> str:
 def smart_name_match_score(
     source_name: str, source_slug: str, source_url: str, target_name: str
 ) -> int:
+  if is_noise_source(source_name, source_slug):
+    return 0
+
   t_norm = normalize_name(target_name)
   s_norm = normalize_name(source_name)
   sl_norm = normalize_name((source_slug or "").replace("-", " "))
@@ -605,7 +657,7 @@ def build_base_catalog_and_streams() -> tuple:
 
   def register(slug: str, name: str, group: str, stream_url: str = ""):
     s = (slug or "").strip().lower()
-    if not s:
+    if not s or is_noise_source(name, s):
       return
     n = (name or s.replace("-", " ").title()).strip()
     g = (group or guess_group(n, s)).strip()
@@ -657,9 +709,7 @@ def build_base_catalog_and_streams() -> tuple:
 
     page_m = re.search(r"/live-tvs/([a-zA-Z0-9_-]+)", page_url)
     page_slug = page_m.group(1).lower() if page_m else ""
-    page_name = (
-        page_slug.replace("-", " ").title() if page_slug else "AynaOTT"
-    )
+    page_name = page_slug.replace("-", " ").title() if page_slug else ""
 
     soup = BeautifulSoup(html, "html.parser")
     for a in soup.find_all("a", href=True):
@@ -671,7 +721,7 @@ def build_base_catalog_and_streams() -> tuple:
       label = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).strip()
       if not label:
         label = slug.replace("-", " ").title()
-      if slug not in by_slug:
+      if slug not in by_slug and not is_noise_source(label, slug):
         new_slugs += 1
         print(
             f"[NEW] Discovered slug -> [{guess_group(label, slug)}] {label} ({slug})",
@@ -679,16 +729,17 @@ def build_base_catalog_and_streams() -> tuple:
         )
       register(slug, label, guess_group(label, slug), "")
 
-    for raw_u in stream_rx.findall(html.replace("\\/", "/")):
-      u = raw_u.strip()
-      if u and u not in seen_urls and is_alive_stream(u):
-        seen_urls.add(u)
-        discovered_streams.append({
-            "name": page_name,
-            "slug": page_slug,
-            "group": guess_group(page_name, page_slug),
-            "url": u,
-        })
+    if page_slug and not is_noise_source(page_name, page_slug):
+      for raw_u in stream_rx.findall(html.replace("\\/", "/")):
+        u = raw_u.strip()
+        if u and u not in seen_urls and is_alive_stream(u):
+          seen_urls.add(u)
+          discovered_streams.append({
+              "name": page_name,
+              "slug": page_slug,
+              "group": guess_group(page_name, page_slug),
+              "url": u,
+          })
 
   print(
       f"[INFO] Catalog ready: {len(by_slug)} unique channels ({new_slugs} newly found on pages)",
@@ -768,6 +819,9 @@ def attach_new_links_to_catalog(
     slug = (item.get("slug") or "").strip().lower()
     grp = (item.get("group") or "").strip()
 
+    if is_noise_source(name, slug):
+      continue
+
     best_slug = None
     best_score = 0
 
@@ -802,7 +856,7 @@ def attach_new_links_to_catalog(
               normalize_name(name or infer_name_from_url(u)),
           ).strip("-")
       )
-      if not new_slug:
+      if not new_slug or is_noise_source(name, new_slug):
         continue
       new_name = name or new_slug.replace("-", " ").title()
       new_grp = grp or guess_group(new_name, new_slug)
