@@ -218,7 +218,7 @@ ALIAS_MAP = {
     "sony max hd": "Sony Max HD",
 }
 
-# যে লিংকগুলো ভুল চ্যানেলে যেত সেগুলো নির্দিষ্ট চ্যানেলে আটকে রাখা হয়েছে
+# যে লিংকগুলো ভুল চ্যানেলে যেত সেগুলো নির্দিষ্ট চ্যানেলে আটকে রাখা হয়েছে
 EXACT_URL_OWNER = {
     "sony_c1kn7tv9qm3lx5w.m3u8": "Sony Aath",
 }
@@ -550,4 +550,4 @@ def save_m3u_only(channels):
 if __name__ == "__main__":
     incoming = scrape_live_sites() + fetch_external_feeds()
     channels = build_channel_list(incoming)
-    save_m3u_only(channels)
+    save_m3u_only(channels)   eer ei code ektiproblem hocce 
