@@ -1,7 +1,9 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import json
 import os
 import re
 import threading
+from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 import requests
 
@@ -10,11 +12,13 @@ AYNA_PAGES = [
     "https://web.aynaott.com/",
     "https://web.aynaott.com/live-tvs",
     "https://web.aynaott.com/live-tvs/willow-tv",
+    "https://web.aynaott.com/live-tvs/sony-aath",
     "https://web.aynaott.com/home/blocks/019f0e23-752f-71ba-a0c7-ec33901e27aa",
 ]
 
 PLAYLIST_PATH = "playlist.m3u"
 AYNA_M3U_OUT = "ayna_folder/aynaott.m3u"
+CATALOG_CACHE_PATH = "ayna_folder/ayna_catalog.json"
 
 HEADERS = {
     "User-Agent": (
@@ -94,11 +98,13 @@ KNOWN_CHANNELS = [
     ("btv-ctg", "BTV CTG", "BANGLA"),
     ("btv-news", "BTV News", "BANGLA"),
     # Indian Bangla
+    ("sony-aath", "Sony AATH", "INDIAN BANGLA"),
     ("sangeet-bangla", "Sangeet Bangla", "INDIAN BANGLA"),
     ("colors-bangla", "Colors Bangla", "INDIAN BANGLA"),
     ("zee-24-ghanta", "Zee 24 Ghanta", "INDIAN BANGLA"),
     ("kolkata-tv", "kolkata TV", "INDIAN BANGLA"),
     ("zee-bangla-sonar", "Zee Bangla Sonar", "INDIAN BANGLA"),
+    ("rupshi-bangla", "Rupshi Bangla", "INDIAN BANGLA"),
     ("rongon", "Rongon", "INDIAN BANGLA"),
     ("star-news", "Star News", "INDIAN BANGLA"),
     ("thikana", "Thikana", "INDIAN BANGLA"),
@@ -178,6 +184,7 @@ KNOWN_CHANNELS = [
 ]
 
 CHANNEL_ALIASES = {
+    "sony aath": ["sony aath", "sonyaath", "sony 8"],
     "espn": ["espn"],
     "willow tv": ["willow tv", "willow", "willow hd"],
     "willow sports 2": ["willow sports 2", "willow 2"],
@@ -246,6 +253,7 @@ CHANNEL_ALIASES = {
     "zee 24 ghanta": ["zee 24 ghanta"],
     "kolkata tv": ["kolkata tv"],
     "zee bangla sonar": ["zee bangla sonar"],
+    "rupshi bangla": ["rupshi bangla", "rupsi bangla"],
     "rongon": ["rongon", "rongeon"],
     "republic bangla": ["republic bangla"],
     "tv9 bangla": ["tv9 bangla"],
@@ -368,8 +376,11 @@ def guess_group(name: str, slug: str) -> str:
   if any(
       k in low
       for k in [
+          "sony aath",
           "kolkata",
           "sonar",
+          "rupshi",
+          "rupsi",
           "ghanta",
           "sangeet",
           "khushboo",
@@ -448,37 +459,81 @@ def guess_group(name: str, slug: str) -> str:
   return "ENGLISH (MOVIES & ENTERTAINMENT)"
 
 
+def load_cached_catalog() -> dict:
+  if not os.path.exists(CATALOG_CACHE_PATH):
+    return {}
+  try:
+    with open(CATALOG_CACHE_PATH, "r", encoding="utf-8") as f:
+      data = json.load(f)
+      if isinstance(data, dict):
+        return data
+  except Exception:
+    pass
+  return {}
+
+
+def save_cached_catalog(entries: list):
+  os.makedirs(os.path.dirname(CATALOG_CACHE_PATH) or ".", exist_ok=True)
+  with open(CATALOG_CACHE_PATH, "w", encoding="utf-8") as f:
+    json.dump(entries, f, ensure_ascii=False, indent=2)
+
+
 def scrape_catalog() -> list:
-  catalog = []
-  seen_slugs = set()
+  merged_map = {}
+
+  for cached in load_cached_catalog():
+    s = (cached.get("slug") or "").strip().lower()
+    if s:
+      merged_map[s] = {
+          "slug": s,
+          "name": cached.get("name") or s.replace("-", " ").title(),
+          "group": cached.get("group") or guess_group(cached.get("name", ""), s),
+          "stream_url": cached.get("stream_url") or "",
+      }
 
   for slug, name, grp in KNOWN_CHANNELS:
-    seen_slugs.add(slug)
-    catalog.append({"slug": slug, "name": name, "group": grp})
+    prev = merged_map.get(slug, {})
+    merged_map[slug] = {
+        "slug": slug,
+        "name": name,
+        "group": grp,
+        "stream_url": prev.get("stream_url") or "",
+    }
 
-  new_discovered = 0
+  new_count = 0
   for page_url in AYNA_PAGES:
     html = fetch_text(page_url, timeout=6)
     if not html:
       continue
     soup = BeautifulSoup(html, "html.parser")
     for a in soup.find_all("a", href=True):
-      m = re.search(r"/live-tvs/([a-zA-Z0-9_-]+)", a["href"].strip())
+      href = urljoin(AYNA_BASE, a["href"].strip())
+      m = re.search(r"/live-tvs/([a-zA-Z0-9_-]+)", href)
       if not m:
         continue
       slug = m.group(1).lower()
-      if slug in seen_slugs:
-        continue
-      seen_slugs.add(slug)
       label = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).strip()
       if not label:
         label = slug.replace("-", " ").title()
-      grp = guess_group(label, slug)
-      catalog.append({"slug": slug, "name": label, "group": grp})
-      new_discovered += 1
-      print(f"[NEW] Discovered channel -> [{grp}] {label} ({slug})", flush=True)
+      if slug not in merged_map:
+        grp = guess_group(label, slug)
+        merged_map[slug] = {
+            "slug": slug,
+            "name": label,
+            "group": grp,
+            "stream_url": "",
+        }
+        new_count += 1
+        print(f"[NEW] Added channel -> [{grp}] {label} ({slug})", flush=True)
+      elif label and merged_map[slug]["name"] == slug.replace("-", " ").title():
+        merged_map[slug]["name"] = label
 
-  print(f"[INFO] Newly discovered slugs: {new_discovered}", flush=True)
+  catalog = list(merged_map.values())
+  save_cached_catalog(catalog)
+  print(
+      f"[INFO] Catalog ready: {len(catalog)} total channels ({new_count} newly discovered)",
+      flush=True,
+  )
   return catalog
 
 
@@ -496,6 +551,7 @@ def fetch_stream_for_channel(ch: dict):
   for raw_u in stream_rx.findall(html.replace("\\/", "/")):
     u = raw_u.strip()
     if is_alive_stream(u):
+      ch["stream_url"] = u
       return {
           "slug": ch["slug"],
           "name": ch["name"],
@@ -514,7 +570,7 @@ def save_ayna_m3u(items: list, out_path: str):
     lines.append(it["url"])
   with open(out_path, "w", encoding="utf-8") as f:
     f.write("\n".join(lines).strip() + "\n")
-  print(f"[OK] Saved {len(items)} live channel(s) to {out_path}", flush=True)
+  print(f"[OK] Saved {len(items)} live stream(s) to {out_path}", flush=True)
 
 
 def match_target_key(target_name: str, item: dict) -> bool:
@@ -589,9 +645,6 @@ def merge_into_playlist(items: list, playlist_path: str):
 
 if __name__ == "__main__":
   catalog = scrape_catalog()
-  print(
-      f"[INFO] Total catalog channels discovered: {len(catalog)}", flush=True
-  )
 
   live_items = []
   with ThreadPoolExecutor(max_workers=20) as ex:
@@ -608,6 +661,7 @@ if __name__ == "__main__":
       except Exception:
         pass
 
+  save_cached_catalog(catalog)
   order_map = {c["slug"]: idx for idx, c in enumerate(catalog)}
   live_items.sort(key=lambda x: order_map.get(x["slug"], 9999))
 
