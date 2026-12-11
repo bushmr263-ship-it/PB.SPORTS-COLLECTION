@@ -81,10 +81,10 @@ https://5dd3981940faa.streamlock.net:443/thikanatv/thikanatv/playlist.m3u8
 https://tvsen6.aynaott.com/mzwbzfZ4/index.m3u8
 #EXTINF:-1 group-title="INDIAN BANGLA",TV9 Bangla
 https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9banaen8yq/liveabr/playlist.m3u8
+#EXTINF:-1 group-title="HINDI",Bharat Samachar
+https://tvsen3.aynaott.com/m94BZDYb/index.m3u8
 #EXTINF:-1 group-title="HINDI",Network 10
 https://tvsen6.aynaott.com/3Cb2WLFz/index.m3u8
-#EXTINF:-1 group-title="HINDI",Republic TV Bharat
-https://tvsen6.aynaott.com/faGd3tuq/index.m3u8
 #EXTINF:-1 group-title="HINDI",India Today
 https://feeds.intoday.in/hltapps/api/master.m3u8
 #EXTINF:-1 group-title="HINDI",9X Tashan
@@ -103,6 +103,8 @@ https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8
 https://tvsen3.aynaott.com/P2hjvFHV/index.m3u8
 #EXTINF:-1 group-title="HINDI",B4U Kadak
 https://tvsen3.aynaott.com/X9E6bxg3/index.m3u8
+#EXTINF:-1 group-title="HINDI",Taaza TV
+https://tvsen3.aynaott.com/yRMLky2j/index.m3u8
 #EXTINF:-1 group-title="DOCUMENTARY",Discovery HD
 https://tvsen3.aynaott.com/Zht5VqBb/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",YTV
@@ -187,6 +189,8 @@ https://vods2.aynaott.com/gseriesDrama/index.m3u8
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/eea68b79-bfe2-451e-a227-d637a5b9548a/manifest.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Animal Planet HD
 https://tvsen3.aynaott.com/wpa56Uk3/index.m3u8
+#EXTINF:-1 group-title="SPORTS",Bahrain Sports 1
+https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8
 #EXTINF:-1 group-title="SPORTS",beIN SPORTS
 https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",MADANI TV
