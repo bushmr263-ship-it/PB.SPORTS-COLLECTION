@@ -5,6 +5,7 @@
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
     "url": "https://tvsen3.aynaott.com/z24qLsqV/index.m3u8",
     "urls": [
+      "https://tvsen3.aynaott.com/z24qLsqV/index.m3u8",
       "https://vods2.aynaott.com/vod/bangla/drama/gseries/2026/Barir_Choto_Chele_(2026).mp4/index.m3u8",
       "https://vods2.aynaott.com/vod/bangla/drama/gseries/2026/Digital_Hablu_(2026).mp4/index.m3u8",
       "https://vods2.aynaott.com/vod/bangla/drama/gseries/exclusive/Amader_Pasher_Barita/Amader_Pasher_Barita_(2026).mp4/index.m3u8",
@@ -99,8 +100,7 @@
       "https://tvsen3.aynaott.com/wpa56Uk3/index.m3u8",
       "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
       "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8",
-      "https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8",
-      "https://tvsen3.aynaott.com/z24qLsqV/index.m3u8"
+      "https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8"
     ]
   },
   {
@@ -587,6 +587,15 @@
     "url": "https://tvsen3.aynaott.com/yRMLky2j/index.m3u8",
     "urls": [
       "https://tvsen3.aynaott.com/yRMLky2j/index.m3u8"
+    ]
+  },
+  {
+    "slug": "manoranjan-tv",
+    "name": "Manoranjan TV",
+    "group": "HINDI",
+    "url": "https://tvsen6.aynaott.com/vhu6qz5Nsd/index.m3u8",
+    "urls": [
+      "https://tvsen6.aynaott.com/vhu6qz5Nsd/index.m3u8"
     ]
   },
   {
