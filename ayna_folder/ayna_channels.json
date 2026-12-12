@@ -3,7 +3,7 @@
     "slug": "tsn-1",
     "name": "TSN 1",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen3.aynaott.com/z24qLsqV/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8",
     "urls": [
       "https://tvsen3.aynaott.com/z24qLsqV/index.m3u8",
       "https://vods2.aynaott.com/vod/bangla/drama/gseries/2026/Barir_Choto_Chele_(2026).mp4/index.m3u8",
@@ -383,6 +383,15 @@
     ]
   },
   {
+    "slug": "mohona-tv",
+    "name": "Mohona TV",
+    "group": "BANGLA",
+    "url": "https://tvsen6.aynaott.com/tnuxfnunffynyunudn/index.m3u8",
+    "urls": [
+      "https://tvsen6.aynaott.com/tnuxfnunffynyunudn/index.m3u8"
+    ]
+  },
+  {
     "slug": "nexus-tv",
     "name": "NEXUS TV",
     "group": "BANGLA",
@@ -437,6 +446,15 @@
     ]
   },
   {
+    "slug": "sangeet-bangla",
+    "name": "Sangeet Bangla",
+    "group": "INDIAN BANGLA",
+    "url": "https://tvsen6.aynaott.com/hT5jHczt/index.m3u8",
+    "urls": [
+      "https://tvsen6.aynaott.com/hT5jHczt/index.m3u8"
+    ]
+  },
+  {
     "slug": "kolkata-tv",
     "name": "kolkata TV",
     "group": "INDIAN BANGLA",
@@ -488,6 +506,15 @@
     "url": "https://tvsen6.aynaott.com/3Cb2WLFz/index.m3u8",
     "urls": [
       "https://tvsen6.aynaott.com/3Cb2WLFz/index.m3u8"
+    ]
+  },
+  {
+    "slug": "republic-tv-bharat",
+    "name": "Republic TV Bharat",
+    "group": "HINDI",
+    "url": "https://tvsen6.aynaott.com/faGd3tuq/index.m3u8",
+    "urls": [
+      "https://tvsen6.aynaott.com/faGd3tuq/index.m3u8"
     ]
   },
   {
@@ -560,6 +587,15 @@
     "url": "https://tvsen3.aynaott.com/qPNg4LJK/index.m3u8",
     "urls": [
       "https://tvsen3.aynaott.com/qPNg4LJK/index.m3u8"
+    ]
+  },
+  {
+    "slug": "news-1-india",
+    "name": "News 1 India",
+    "group": "HINDI",
+    "url": "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8",
+    "urls": [
+      "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8"
     ]
   },
   {
