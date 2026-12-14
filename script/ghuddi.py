@@ -9,13 +9,7 @@ OUTPUT_DIR = "ottplus_folder"
 M3U_FILE = os.path.join(OUTPUT_DIR, "ottplus.m3u")
 
 LIVE_SITE_URLS = [
-    "https://ottplus.bd/",
-    "https://ottplus.bd/live-tv",
-    "https://ottplus.bd/live-tvs",
-    "https://ottplus.bd/channels",
-    "https://ottplus.bd/live-tvs/tv-categories/music-movies",
     "https://ghuddi.tv/Live-TVs",
-    "https://ghuddi.tv/live-tvs/genres/bangla-tv",
 ]
 
 SOURCE_FEEDS = []
