@@ -95,7 +95,6 @@ ALIAS_MAP = {
     "yrf music": "YRF Music",
 }
 
-# ভুল চ্যানেলে লিংক যাওয়া আটকাতে নির্দিষ্ট চ্যানেল মালিকানা
 EXACT_URL_OWNER = {}
 
 
@@ -417,17 +416,40 @@ def save_m3u_only(channels):
         name = ch.get("name", "TV Channel")
         logo = ch.get("logo", "")
         group = ch.get("group") or "General"
-        links = [u for u in (ch.get("links") or []) if is_link_allowed_for_channel(name, u)]
+        links = [
+            u for u in (ch.get("links") or [])
+            if is_link_allowed_for_channel(name, u)
+        ]
 
         if links:
             detected_names += 1
+
         added_for_this_ch = 0
         for link in reversed(links):
             if link in seen_urls:
                 continue
             seen_urls.add(link)
-            m3u_lines.append(f'#EXTINF:-1 tvg-logo="{logo}" group-title="{group}",{name}')
+            m3u_lines.append(
+                f'#EXTINF:-1 tvg-logo="{logo}" group-title="{group}",{name}'
+            )
             m3u_lines.append(link)
             added_for_this_ch += 1
 
         if added_for_this_ch > 0:
+            included_channels += 1
+
+    with open(M3U_FILE, "w", encoding="utf-8") as f:
+        f.write("\n".join(m3u_lines) + "\n")
+
+    print(
+        f"ZiboPlay M3U Ready | Active Streams: {len(seen_urls)} | "
+        f"Channels with Streams: {included_channels} | "
+        f"Detected Stream Channels: {detected_names} | "
+        f"Total Tracked Channels: {len(channels)}"
+    )
+
+
+if __name__ == "__main__":
+    incoming = scrape_live_sites() + fetch_external_feeds()
+    channels = build_channel_list(incoming)
+    save_m3u_only(channels)
