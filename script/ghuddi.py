@@ -5,42 +5,54 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
-OUTPUT_DIR = "ziboplay_folder"
-M3U_FILE = os.path.join(OUTPUT_DIR, "ziboplay.m3u")
+OUTPUT_DIR = "ghuddi_folder"
+M3U_FILE = os.path.join(OUTPUT_DIR, "ghuddi.m3u")
 
 LIVE_SITE_URLS = [
-    "https://www.ziboplay.co/livetv?cat_id=10",
-    "https://www.ziboplay.co/livetv?cat_id=10&page=2",
-    "https://www.ziboplay.co/livetv?cat_id=10&page=3",
-    "https://www.ziboplay.co/livetv?cat_id=10&page=4",
-    "https://www.ziboplay.co/livetv?cat_id=10&page=5",
-    "https://www.ziboplay.co/livetv?cat_id=10&page=6",
-    "https://www.ziboplay.co/livetv?cat_id=10&page=7",
+    "https://ghuddi.tv/Live-TVs",
+    "https://ghuddi.tv/",
 ]
 
 SOURCE_FEEDS = []
 
-ZIBOPLAY_CHANNELS = [
-    # Sports
-    {"name": "T Sports HD", "group": "Sports", "logo": "", "url": ""},
-    {"name": "Euro Sports HD", "group": "Sports", "logo": "", "url": ""},
-    {"name": "Ten Sports", "group": "Sports", "logo": "", "url": ""},
-    {"name": "Fox Cricket 501", "group": "Sports", "logo": "", "url": ""},
+GHUDDI_CHANNELS = [
+    # Bangla & General Entertainment
+    {"name": "SATV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "BTV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "BTV World", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Asian TV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Bijoy TV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Nexus Television", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Global TV HD", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "ATN Bangla", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Bangla Vision", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "NTV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Channel 9", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Mohona TV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "MyTV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Ananda TV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Desh TV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Ekushey TV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Bangla TV", "group": "Bangla", "logo": "", "url": ""},
+    {"name": "Bangla TV Europe", "group": "Bangla", "logo": "", "url": ""},
 
-    # Bangla
-    {"name": "UTFLA LIVE", "group": "Bangla", "logo": "", "url": ""},
-    {"name": "Prime TV", "group": "Bangla", "logo": "", "url": ""},
-    {"name": "Rajdhani TV", "group": "Bangla", "logo": "", "url": ""},
-    {"name": "B PRIME BANGLA", "group": "Bangla", "logo": "", "url": ""},
-    {"name": "Travel Xp Bangla", "group": "Bangla", "logo": "", "url": ""},
-    {"name": "Massranga TV", "group": "Bangla", "logo": "", "url": ""},
+    # News
+    {"name": "Channel 24", "group": "News", "logo": "", "url": ""},
+    {"name": "Ekhon", "group": "News", "logo": "", "url": ""},
+    {"name": "News24", "group": "News", "logo": "", "url": ""},
+    {"name": "Ekattor TV", "group": "News", "logo": "", "url": ""},
+    {"name": "DBC News", "group": "News", "logo": "", "url": ""},
+    {"name": "Somoy TV", "group": "News", "logo": "", "url": ""},
+    {"name": "Jamuna TV", "group": "News", "logo": "", "url": ""},
+    {"name": "ATN News", "group": "News", "logo": "", "url": ""},
+    {"name": "BTV News", "group": "News", "logo": "", "url": ""},
+    {"name": "CNN", "group": "News", "logo": "", "url": ""},
+    {"name": "Al Jazeera", "group": "News", "logo": "", "url": ""},
 
-    # Hindi, Music & Kids
-    {"name": "ZEE TV HD", "group": "Hindi", "logo": "", "url": ""},
-    {"name": "Korian TV", "group": "Entertainment", "logo": "", "url": ""},
-    {"name": "Mr Bean", "group": "Kids", "logo": "", "url": ""},
-    {"name": "Mr Bean Animated", "group": "Kids", "logo": "", "url": ""},
-    {"name": "YRF Music", "group": "Music", "logo": "", "url": ""},
+    # Kids & Infotainment
+    {"name": "Cartoon Network", "group": "Kids", "logo": "", "url": ""},
+    {"name": "Discovery", "group": "Infotainment", "logo": "", "url": ""},
+    {"name": "TLC", "group": "Infotainment", "logo": "", "url": ""},
 ]
 
 HEADERS = {
@@ -49,7 +61,7 @@ HEADERS = {
         "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     ),
     "Accept": "application/json,text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Referer": "https://www.ziboplay.co/",
+    "Referer": "https://ghuddi.tv/",
 }
 
 STREAM_REGEX = re.compile(
@@ -64,8 +76,11 @@ M3U_PLAYLIST_REGEX = re.compile(
 
 JUNK_NAME_KEYWORDS = [
     "subtitles", ".vtt", "playstore", "app store", "android tv",
-    "buy plan", "watch now", "login", "logout", "zibo play",
-    "category", "newest", "oldest", "random", "about us", "dmca", "faq"
+    "watch now", "view more", "login", "logout", "subscribe",
+    "ghuddi", "live tv", "live tvs", "home", "originals", "films",
+    "series", "drama", "tv shows", "documentary", "about us",
+    "contact us", "terms of use", "privacy policy", "faq", "refund policy",
+    "previous slide", "next slide", "help", "copyright"
 ]
 
 JUNK_URL_KEYWORDS = [
@@ -73,26 +88,49 @@ JUNK_URL_KEYWORDS = [
 ]
 
 ALIAS_MAP = {
-    "t sports hd": "T Sports HD",
-    "tsports hd": "T Sports HD",
-    "t sports": "T Sports HD",
-    "euro sport hd": "Euro Sports HD",
-    "euro sports hd": "Euro Sports HD",
-    "ten sports": "Ten Sports",
-    "fox cricket 501": "Fox Cricket 501",
-    "utfla live": "UTFLA LIVE",
-    "prime tv": "Prime TV",
-    "rajdhani tv": "Rajdhani TV",
-    "b prime bangla": "B PRIME BANGLA",
-    "travel xp bangla": "Travel Xp Bangla",
-    "massranga tv": "Massranga TV",
-    "maasranga tv": "Massranga TV",
-    "zee tv hd": "ZEE TV HD",
-    "zee tv": "ZEE TV HD",
-    "korian tv": "Korian TV",
-    "mr bean": "Mr Bean",
-    "mr bean animated": "Mr Bean Animated",
-    "yrf music": "YRF Music",
+    "satv": "SATV",
+    "sat tv": "SATV",
+    "btv": "BTV",
+    "btv world": "BTV World",
+    "btv news": "BTV News",
+    "asian tv": "Asian TV",
+    "bijoy tv": "Bijoy TV",
+    "nexus television": "Nexus Television",
+    "nexus tv": "Nexus Television",
+    "channel 24": "Channel 24",
+    "ekhon": "Ekhon",
+    "global tv hd": "Global TV HD",
+    "global hd": "Global TV HD",
+    "news24": "News24",
+    "news 24": "News24",
+    "atn bangla": "ATN Bangla",
+    "ekattor tv": "Ekattor TV",
+    "ekattor": "Ekattor TV",
+    "bangla vision": "Bangla Vision",
+    "ntv": "NTV",
+    "dbc news": "DBC News",
+    "dbc": "DBC News",
+    "channel 9": "Channel 9",
+    "somoy tv": "Somoy TV",
+    "somoy": "Somoy TV",
+    "jamuna tv": "Jamuna TV",
+    "jamuna": "Jamuna TV",
+    "mohona tv": "Mohona TV",
+    "mytv": "MyTV",
+    "my tv": "MyTV",
+    "ananda tv": "Ananda TV",
+    "desh tv": "Desh TV",
+    "atn news": "ATN News",
+    "ekushey tv": "Ekushey TV",
+    "etv": "Ekushey TV",
+    "bangla tv": "Bangla TV",
+    "bangla tv europe": "Bangla TV Europe",
+    "cnn": "CNN",
+    "al jazeera": "Al Jazeera",
+    "cn": "Cartoon Network",
+    "cartoon network": "Cartoon Network",
+    "discovery": "Discovery",
+    "tlc": "TLC",
 }
 
 EXACT_URL_OWNER = {}
@@ -129,11 +167,11 @@ def canonical_channel_name(raw_name: str) -> str:
         return ""
     if nk in ALIAS_MAP:
         return ALIAS_MAP[nk]
-    for item in ZIBOPLAY_CHANNELS:
+    for item in GHUDDI_CHANNELS:
         c_name = item["name"]
         if nk == normalize_key(c_name):
             return c_name
-    return (raw_name or "").strip()
+    return ""
 
 
 def guess_name_from_stream(url: str) -> str:
@@ -146,7 +184,7 @@ def guess_name_from_stream(url: str) -> str:
 
 def get_preferred_group(ch_name: str, current_group: str = "General") -> str:
     nk = normalize_key(ch_name)
-    for item in ZIBOPLAY_CHANNELS:
+    for item in GHUDDI_CHANNELS:
         if normalize_key(item["name"]) == nk:
             return item["group"]
     return current_group or "General"
@@ -361,7 +399,7 @@ def build_channel_list(incoming_list):
     channel_map = {}
     order_keys = []
 
-    for base_ch in ZIBOPLAY_CHANNELS:
+    for base_ch in GHUDDI_CHANNELS:
         c_name = canonical_channel_name(base_ch["name"])
         if not c_name or is_junk_channel(c_name, ""):
             continue
@@ -442,7 +480,7 @@ def save_m3u_only(channels):
         f.write("\n".join(m3u_lines) + "\n")
 
     print(
-        f"ZiboPlay M3U Ready | Active Streams: {len(seen_urls)} | "
+        f"Ghuddi M3U Ready | Active Streams: {len(seen_urls)} | "
         f"Channels with Streams: {included_channels} | "
         f"Detected Stream Channels: {detected_names} | "
         f"Total Tracked Channels: {len(channels)}"
