@@ -1,0 +1,50 @@
+name: Update Playlists
+
+on:
+  schedule:
+    - cron: "*/30 * * * *" # প্রতি ৩০ মিনিট পরপর (UTC)
+  workflow_dispatch: # GitHub Actions থেকে ম্যানুয়ালি চালানোর জন্য
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4
+
+      - name: Run Akash Go Playlist Script
+        env:
+          AKASH_COOKIE: ${{ secrets.AKASH_COOKIE }}
+        run: |
+          python script/akash_sm.py
+
+      - name: Run OTTPlus & Ghuddi Script
+        run: |
+          python script/ottplus_sm.py
+
+      - name: Commit and Push Playlists
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Auto-update playlists ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
