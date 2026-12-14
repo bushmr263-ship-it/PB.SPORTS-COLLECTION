@@ -28,7 +28,7 @@ jobs:
 
       - name: Run ZiboPlay extractor script
         run: |
-          python ziboplay.py
+          python script/ziboplay.py
 
       - name: Commit and push updated ziboplay.m3u
         run: |
