@@ -26,15 +26,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests beautifulsoup4
 
-      - name: Run Akash Go Playlist Script
-        env:
-          AKASH_COOKIE: ${{ secrets.AKASH_COOKIE }}
+      - name: Run Ghuddi Playlist Script
         run: |
-          python script/akash_sm.py
-
-      - name: Run OTTPlus & Ghuddi Script
-        run: |
-          python script/ottplus_sm.py
+          python script/ghuddi.py
 
       - name: Commit and Push Playlists
         run: |
