@@ -1,4 +1,4 @@
-name: Auto Update ZiboPlay M3U
+name: Auto Update Ghuddi M3U
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  update-ziboplay:
+  update-ghuddi:
     runs-on: ubuntu-latest
 
     steps:
@@ -26,18 +26,18 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests beautifulsoup4
 
-      - name: Run ZiboPlay extractor script
+      - name: Run Ghuddi extractor script
         run: |
-          python script/ziboplay.py
+          python script/ghuddi.py
 
-      - name: Commit and push updated ziboplay.m3u
+      - name: Commit and push updated ghuddi.m3u
         run: |
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ziboplay_folder/ziboplay.m3u
+          git add ghuddi_folder/ghuddi.m3u
           if git diff --staged --quiet; then
-            echo "No changes to ziboplay.m3u"
+            echo "No changes to ghuddi.m3u"
           else
-            git commit -m "Update ziboplay.m3u"
+            git commit -m "Update ghuddi.m3u"
             git push
           fi
