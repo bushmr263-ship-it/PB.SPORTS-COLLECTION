@@ -2,8 +2,8 @@ name: Update Playlists
 
 on:
   schedule:
-    - cron: "*/30 * * * *" # প্রতি ৩০ মিনিট পরপর (UTC)
-  workflow_dispatch: # GitHub Actions থেকে ম্যানুয়ালি চালানোর জন্য
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -20,7 +20,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: "pip"
 
       - name: Install Dependencies
         run: |
