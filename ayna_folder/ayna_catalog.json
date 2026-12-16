@@ -207,7 +207,7 @@
     "slug": "iqra-bangla",
     "name": "IQRA Bangla",
     "group": "BANGLA",
-    "stream_url": "https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8"
+    "stream_url": "https://tvsen5.aynaott.com/iqrabangla/index.m3u8"
   },
   {
     "slug": "channel-i",
@@ -741,7 +741,7 @@
     "slug": "ytv",
     "name": "YTV",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen3.aynaott.com/uYpFg3RV/index.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/ytv/index.m3u8"
   },
   {
     "slug": "world-war-tv",
@@ -753,7 +753,7 @@
     "slug": "bbc-news",
     "name": "BBC News",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen1.aynaott.com/shn6jGTk/index.m3u8"
+    "stream_url": "https://tvsen7.aynaott.com/BBCNews/index.m3u8"
   },
   {
     "slug": "dw-news",
@@ -987,7 +987,7 @@
     "slug": "usa-tv",
     "name": "USA TV",
     "group": "BANGLA",
-    "stream_url": "https://tvsen3.aynaott.com/dbbcY6NG/index.m3u8"
+    "stream_url": "https://tvsen7.aynaott.com/USA/index.m3u8"
   },
   {
     "slug": "fx-tv",
