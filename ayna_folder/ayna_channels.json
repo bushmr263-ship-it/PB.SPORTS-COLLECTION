@@ -3,7 +3,7 @@
     "slug": "tsn-1",
     "name": "TSN 1",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
+    "url": "https://tvsen3.aynaott.com/wpa56Uk3/index.m3u8",
     "urls": [
       "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
       "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8",
@@ -200,8 +200,8 @@
     "group": "BANGLA",
     "url": "https://tvsen5.aynaott.com/iqrabangla/index.m3u8",
     "urls": [
-      "https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8",
-      "https://tvsen5.aynaott.com/iqrabangla/index.m3u8"
+      "https://tvsen5.aynaott.com/iqrabangla/index.m3u8",
+      "https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8"
     ]
   },
   {
@@ -660,8 +660,8 @@
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
     "url": "https://tvsen6.aynaott.com/ytv/index.m3u8",
     "urls": [
-      "https://tvsen3.aynaott.com/uYpFg3RV/index.m3u8",
-      "https://tvsen6.aynaott.com/ytv/index.m3u8"
+      "https://tvsen6.aynaott.com/ytv/index.m3u8",
+      "https://tvsen3.aynaott.com/uYpFg3RV/index.m3u8"
     ]
   },
   {
@@ -679,8 +679,8 @@
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
     "url": "https://tvsen7.aynaott.com/BBCNews/index.m3u8",
     "urls": [
-      "https://tvsen1.aynaott.com/shn6jGTk/index.m3u8",
-      "https://tvsen7.aynaott.com/BBCNews/index.m3u8"
+      "https://tvsen7.aynaott.com/BBCNews/index.m3u8",
+      "https://tvsen1.aynaott.com/shn6jGTk/index.m3u8"
     ]
   },
   {
@@ -932,8 +932,8 @@
     "group": "BANGLA",
     "url": "https://tvsen7.aynaott.com/USA/index.m3u8",
     "urls": [
-      "https://tvsen3.aynaott.com/dbbcY6NG/index.m3u8",
-      "https://tvsen7.aynaott.com/USA/index.m3u8"
+      "https://tvsen7.aynaott.com/USA/index.m3u8",
+      "https://tvsen3.aynaott.com/dbbcY6NG/index.m3u8"
     ]
   },
   {

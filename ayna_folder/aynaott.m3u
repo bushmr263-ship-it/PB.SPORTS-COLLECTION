@@ -22,7 +22,7 @@ https://tvsen5.aynaott.com/xftyxmxymnmyumytu/index.m3u8
 #EXTINF:-1 group-title="BANGLA",Ekhon TV
 https://tvsen6.aynaott.com/fbgZdfyjudjdj/index.m3u8
 #EXTINF:-1 group-title="BANGLA",IQRA Bangla
-https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8  https://tvsen5.aynaott.com/iqrabangla/index.m3u8
+https://tvsen5.aynaott.com/iqrabangla/index.m3u8  https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8
 #EXTINF:-1 group-title="BANGLA",Channel I
 https://tvsen6.aynaott.com/FNHpYdrthsdrthshhh/index.m3u8
 #EXTINF:-1 group-title="BANGLA",NTV
@@ -124,11 +124,11 @@ https://tvsen6.aynaott.com/vhu6qz5Nsd/index.m3u8
 #EXTINF:-1 group-title="DOCUMENTARY",Discovery HD
 https://tvsen3.aynaott.com/Zht5VqBb/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",YTV
-https://tvsen3.aynaott.com/uYpFg3RV/index.m3u8  https://tvsen6.aynaott.com/ytv/index.m3u8
+https://tvsen6.aynaott.com/ytv/index.m3u8  https://tvsen3.aynaott.com/uYpFg3RV/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",World War TV
 https://aenetworks-worldwartv-rakuten.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",BBC News
-https://tvsen1.aynaott.com/shn6jGTk/index.m3u8  https://tvsen7.aynaott.com/BBCNews/index.m3u8
+https://tvsen7.aynaott.com/BBCNews/index.m3u8  https://tvsen1.aynaott.com/shn6jGTk/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",DW News
 https://tvsen6.aynaott.com/Qq3s5WR2/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",CNN
@@ -184,7 +184,7 @@ https://tvsen6.aynaott.com/fox5/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",CBS TV
 https://tvsen3.aynaott.com/34fJSjZP/index.m3u8
 #EXTINF:-1 group-title="BANGLA",USA TV
-https://tvsen3.aynaott.com/dbbcY6NG/index.m3u8  https://tvsen7.aynaott.com/USA/index.m3u8
+https://tvsen7.aynaott.com/USA/index.m3u8  https://tvsen3.aynaott.com/dbbcY6NG/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",FX TV
 https://tvsen3.aynaott.com/jTqkTE8W/index.m3u8
 #EXTINF:-1 group-title="SPORTS",FIFA+
