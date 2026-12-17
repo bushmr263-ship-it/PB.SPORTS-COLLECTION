@@ -5,6 +5,7 @@
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
     "url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/eea68b79-bfe2-451e-a227-d637a5b9548a/manifest.m3u8",
     "urls": [
+      "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/eea68b79-bfe2-451e-a227-d637a5b9548a/manifest.m3u8",
       "https://tvsen3.aynaott.com/wpa56Uk3/index.m3u8",
       "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
       "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8",
@@ -99,8 +100,7 @@
       "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8",
       "https://tvsen3.aynaott.com/u3NjUrny/index.m3u8",
       "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8",
-      "https://vods2.aynaott.com/gseriesDrama/index.m3u8",
-      "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/eea68b79-bfe2-451e-a227-d637a5b9548a/manifest.m3u8"
+      "https://vods2.aynaott.com/gseriesDrama/index.m3u8"
     ]
   },
   {
@@ -116,19 +116,21 @@
     "slug": "t-sports-hd",
     "name": "T Sports HD",
     "group": "SPORTS",
-    "url": "https://tvsen5.aynaott.com/Tndtrtnudrnur/index.m3u8",
+    "url": "https://tvsen5.aynaott.com/TndtrtnuAfsdg/index.m3u8",
     "urls": [
       "https://tvsen5.aynaott.com/Tndtrtnudrnurtmu/index.m3u8",
-      "https://tvsen5.aynaott.com/Tndtrtnudrnur/index.m3u8"
+      "https://tvsen5.aynaott.com/Tndtrtnudrnur/index.m3u8",
+      "https://tvsen5.aynaott.com/TndtrtnuAfsdg/index.m3u8"
     ]
   },
   {
     "slug": "ptv-sports",
     "name": "PTV Sports",
     "group": "SPORTS",
-    "url": "https://tvsen5.aynaott.com/kP9vX2mZ7qL5wN3t/index.m3u8",
+    "url": "https://tvsen5.aynaott.com/kP9vX2mZ7qL5/index.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/kP9vX2mZ7qL5wN3t/index.m3u8"
+      "https://tvsen5.aynaott.com/kP9vX2mZ7qL5wN3t/index.m3u8",
+      "https://tvsen5.aynaott.com/kP9vX2mZ7qL5/index.m3u8"
     ]
   },
   {
@@ -180,9 +182,10 @@
     "slug": "atn-bangla",
     "name": "ATN Bangla",
     "group": "BANGLA",
-    "url": "https://tvsen5.aynaott.com/xftyxmxymnmyumytu/index.m3u8",
+    "url": "https://tvsen5.aynaott.com/xftyxmxymnmAF/index.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/xftyxmxymnmyumytu/index.m3u8"
+      "https://tvsen5.aynaott.com/xftyxmxymnmyumytu/index.m3u8",
+      "https://tvsen5.aynaott.com/xftyxmxymnmAF/index.m3u8"
     ]
   },
   {
@@ -208,45 +211,50 @@
     "slug": "channel-i",
     "name": "Channel I",
     "group": "BANGLA",
-    "url": "https://tvsen6.aynaott.com/FNHpYdrthsdrthshhh/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/FNHpYdAfsdrhgAdfsw/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/FNHpYdrthsdrthshhh/index.m3u8"
+      "https://tvsen6.aynaott.com/FNHpYdrthsdrthshhh/index.m3u8",
+      "https://tvsen6.aynaott.com/FNHpYdAfsdrhgAdfsw/index.m3u8"
     ]
   },
   {
     "slug": "ntv",
     "name": "NTV",
     "group": "BANGLA",
-    "url": "https://tvsen5.aynaott.com/xV4jEfdbtundrhurntd/index.m3u8",
+    "url": "https://tvsen5.aynaott.com/xV4jEfdbtundrdfty/index.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/xV4jEfdbtundrhurntd/index.m3u8"
+      "https://tvsen5.aynaott.com/xV4jEfdbtundrhurntd/index.m3u8",
+      "https://tvsen5.aynaott.com/xV4jEfdbtundrdfty/index.m3u8"
     ]
   },
   {
     "slug": "bangla-vision",
     "name": "Bangla Vision",
     "group": "BANGLA",
-    "url": "https://tvsen5.aynaott.com/tgUzrtunsdrhnsn/index.m3u8",
+    "url": "https://tvsen5.aynaott.com/tgUzrtunAFgd/index.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/tgUzrtunsdrhnsn/index.m3u8"
+      "https://tvsen5.aynaott.com/tgUzrtunsdrhnsn/index.m3u8",
+      "https://tvsen5.aynaott.com/tgUzrtunAFgd/index.m3u8"
     ]
   },
   {
     "slug": "rtv",
     "name": "RTV",
     "group": "BANGLA",
-    "url": "https://tvsen5.aynaott.com/drtnsxursudrttnmnmftjtjk/index.m3u8",
+    "url": "https://tvsen5.aynaott.com/ba47dHpDk3Sesdy/index.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/drtnsxursudrttnmnmftjtjk/index.m3u8"
+      "https://tvsen5.aynaott.com/drtnsxursudrttnmnmftjtjk/index.m3u8",
+      "https://tvsen5.aynaott.com/ba47dHpDk3Sesdy/index.m3u8"
     ]
   },
   {
     "slug": "etv",
     "name": "ETV",
     "group": "BANGLA",
-    "url": "https://tvsen6.aynaott.com/y4mEVZNAbxfgjfj/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/y4mEVZNAAGbbZX/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/y4mEVZNAbxfgjfj/index.m3u8"
+      "https://tvsen6.aynaott.com/y4mEVZNAbxfgjfj/index.m3u8",
+      "https://tvsen6.aynaott.com/y4mEVZNAAGbbZX/index.m3u8"
     ]
   },
   {
@@ -271,27 +279,30 @@
     "slug": "ekattor-tv",
     "name": "Ekattor TV",
     "group": "BANGLA",
-    "url": "https://tvsen6.aynaott.com/EWDrV5Qskaeryhajhjhjh/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/EWDrV5QskaAdf/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/EWDrV5Qskaeryhajhjhjh/index.m3u8"
+      "https://tvsen6.aynaott.com/EWDrV5Qskaeryhajhjhjh/index.m3u8",
+      "https://tvsen6.aynaott.com/EWDrV5QskaAdf/index.m3u8"
     ]
   },
   {
     "slug": "jamuna-tv",
     "name": "Jamuna TV",
     "group": "BANGLA",
-    "url": "https://tvsen6.aynaott.com/KGdZEdA7qzsdtjusdrjhadjhdh/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/KGdZEdA7qzsdtjAd/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/KGdZEdA7qzsdtjusdrjhadjhdh/index.m3u8"
+      "https://tvsen6.aynaott.com/KGdZEdA7qzsdtjusdrjhadjhdh/index.m3u8",
+      "https://tvsen6.aynaott.com/KGdZEdA7qzsdtjAd/index.m3u8"
     ]
   },
   {
     "slug": "news-24-bd",
     "name": "News 24 BD",
     "group": "BANGLA",
-    "url": "https://tvsen6.aynaott.com/dsrhshRnsfmjsfj/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/dsrhshRAfAvfsde/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/dsrhshRnsfmjsfj/index.m3u8"
+      "https://tvsen6.aynaott.com/dsrhshRnsfmjsfj/index.m3u8",
+      "https://tvsen6.aynaott.com/dsrhshRAfAvfsde/index.m3u8"
     ]
   },
   {
@@ -307,18 +318,20 @@
     "slug": "dbc-news",
     "name": "DBC News",
     "group": "BANGLA",
-    "url": "https://tvsen6.aynaott.com/pF66Tkzxfnunutnusu/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/pF66TkzxfnunSFSdS/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/pF66Tkzxfnunutnusu/index.m3u8"
+      "https://tvsen6.aynaott.com/pF66Tkzxfnunutnusu/index.m3u8",
+      "https://tvsen6.aynaott.com/pF66TkzxfnunSFSdS/index.m3u8"
     ]
   },
   {
     "slug": "atn-news",
     "name": "ATN News",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/da6WMXAksrtyhsysry/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/da6WMXAksrtyhFg/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/da6WMXAksrtyhsysry/index.m3u8"
+      "https://tvsen6.aynaott.com/da6WMXAksrtyhsysry/index.m3u8",
+      "https://tvsen6.aynaott.com/da6WMXAksrtyhFg/index.m3u8"
     ]
   },
   {
@@ -343,9 +356,10 @@
     "slug": "asian-tv",
     "name": "Asian TV",
     "group": "BANGLA",
-    "url": "https://tvsen6.aynaott.com/pKb5kxftjhdfhxdfh/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/pKb5kxftjhdfhAf/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/pKb5kxftjhdfhxdfh/index.m3u8"
+      "https://tvsen6.aynaott.com/pKb5kxftjhdfhxdfh/index.m3u8",
+      "https://tvsen6.aynaott.com/pKb5kxftjhdfhAf/index.m3u8"
     ]
   },
   {
@@ -370,18 +384,20 @@
     "slug": "desh-tv",
     "name": "Desh TV",
     "group": "BANGLA",
-    "url": "https://tvsen6.aynaott.com/ryFkXfhmcgjfhfhfnf/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/ryFkXfhmSFDfggA/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/ryFkXfhmcgjfhfhfnf/index.m3u8"
+      "https://tvsen6.aynaott.com/ryFkXfhmcgjfhfhfnf/index.m3u8",
+      "https://tvsen6.aynaott.com/ryFkXfhmSFDfggA/index.m3u8"
     ]
   },
   {
     "slug": "boishakhi-tv",
     "name": "Boishakhi TV",
     "group": "BANGLA",
-    "url": "https://tvsen6.aynaott.com/cvnhkyoetRtWZM57/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/AfafgAdoetRtWZM57/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/cvnhkyoetRtWZM57/index.m3u8"
+      "https://tvsen6.aynaott.com/cvnhkyoetRtWZM57/index.m3u8",
+      "https://tvsen6.aynaott.com/AfafgAdoetRtWZM57/index.m3u8"
     ]
   },
   {
@@ -397,18 +413,20 @@
     "slug": "nexus-tv",
     "name": "NEXUS TV",
     "group": "BANGLA",
-    "url": "https://tvsen6.aynaott.com/xdfhdjhfjjxxdxfjfgj/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/xdfhdjhfjjAAAFGSDGG/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/xdfhdjhfjjxxdxfjfgj/index.m3u8"
+      "https://tvsen6.aynaott.com/xdfhdjhfjjxxdxfjfgj/index.m3u8",
+      "https://tvsen6.aynaott.com/xdfhdjhfjjAAAFGSDGG/index.m3u8"
     ]
   },
   {
     "slug": "bijoy-tv",
     "name": "Bijoy TV",
     "group": "BANGLA",
-    "url": "https://tvsen6.aynaott.com/N8Xfbsdhsdhsdhb/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/N8XfbsdhsdhAD/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/N8Xfbsdhsdhsdhb/index.m3u8"
+      "https://tvsen6.aynaott.com/N8Xfbsdhsdhsdhb/index.m3u8",
+      "https://tvsen6.aynaott.com/N8XfbsdhsdhAD/index.m3u8"
     ]
   },
   {
@@ -424,18 +442,20 @@
     "slug": "my-tv",
     "name": "My TV",
     "group": "BANGLA",
-    "url": "https://tvsen6.aynaott.com/XMpHxfjhxdhxjh/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/XMpHxfjAShSDg/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/XMpHxfjhxdhxjh/index.m3u8"
+      "https://tvsen6.aynaott.com/XMpHxfjhxdhxjh/index.m3u8",
+      "https://tvsen6.aynaott.com/XMpHxfjAShSDg/index.m3u8"
     ]
   },
   {
     "slug": "ananda-tv",
     "name": "Ananda TV",
     "group": "BANGLA",
-    "url": "https://tvsen6.aynaott.com/LeUAsthsyhhsrerytik/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/LeUAsthsyhAsdfdBf/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/LeUAsthsyhhsrerytik/index.m3u8"
+      "https://tvsen6.aynaott.com/LeUAsthsyhhsrerytik/index.m3u8",
+      "https://tvsen6.aynaott.com/LeUAsthsyhAsdfdBf/index.m3u8"
     ]
   },
   {
@@ -786,9 +806,10 @@
     "slug": "amc",
     "name": "Amc",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/sdgavberybaeby/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/sdgavberybaebyASDDFsgf/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/sdgavberybaeby/index.m3u8"
+      "https://tvsen6.aynaott.com/sdgavberybaeby/index.m3u8",
+      "https://tvsen6.aynaott.com/sdgavberybaebyASDDFsgf/index.m3u8"
     ]
   },
   {
@@ -858,18 +879,20 @@
     "slug": "golf-channel",
     "name": "Golf Channel",
     "group": "SPORTS",
-    "url": "https://tvsen6.aynaott.com/golfchannelxdfthsryh/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/golfchanAFvgsgADf/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/golfchannelxdfthsryh/index.m3u8"
+      "https://tvsen6.aynaott.com/golfchannelxdfthsryh/index.m3u8",
+      "https://tvsen6.aynaott.com/golfchanAFvgsgADf/index.m3u8"
     ]
   },
   {
     "slug": "somoy-tv",
     "name": "Somoy TV",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/4Xcqdofghuighhufge/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/4XcqdofghuAsdsdfS/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/4Xcqdofghuighhufge/index.m3u8"
+      "https://tvsen6.aynaott.com/4Xcqdofghuighhufge/index.m3u8",
+      "https://tvsen6.aynaott.com/4XcqdofghuAsdsdfS/index.m3u8"
     ]
   },
   {
@@ -912,9 +935,10 @@
     "slug": "fox-5",
     "name": "Fox 5",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/fox5/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/fox5dfjusdruj/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/fox5/index.m3u8"
+      "https://tvsen6.aynaott.com/fox5/index.m3u8",
+      "https://tvsen6.aynaott.com/fox5dfjusdruj/index.m3u8"
     ]
   },
   {
@@ -967,9 +991,10 @@
     "slug": "talk-sport",
     "name": "Talk Sport",
     "group": "SPORTS",
-    "url": "https://tvsen6.aynaott.com/talkSPORT/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/talkSPORTAdsdgsdfg/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/talkSPORT/index.m3u8"
+      "https://tvsen6.aynaott.com/talkSPORT/index.m3u8",
+      "https://tvsen6.aynaott.com/talkSPORTAdsdgsdfg/index.m3u8"
     ]
   },
   {
