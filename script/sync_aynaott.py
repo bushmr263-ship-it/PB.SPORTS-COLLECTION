@@ -3,7 +3,7 @@ import json
 import os
 import re
 import threading
-from urllib.parse import urljoin, urlparse, urlunparse
+from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 import requests
 
@@ -14,13 +14,6 @@ AYNA_PAGES = [
     "https://web.aynaott.com/live-tvs/channel-i",
     "https://web.aynaott.com/live-tvs",
     "https://web.aynaott.com/home/blocks/019f0e23-752f-71ba-a0c7-ec33901e27aa",
-]
-
-AYNA_MIRRORS = [
-    "tvsen7.aynaott.com",
-    "tvsen6.aynaott.com",
-    "tvsen5.aynaott.com",
-    "tvsen3.aynaott.com",
 ]
 
 _CANDIDATE_PLAYLISTS = [
@@ -37,7 +30,6 @@ PLAYLIST_PATH = next(
 AYNA_M3U_OUT = "ayna_folder/aynaott.m3u"
 CATALOG_CACHE_PATH = "ayna_folder/ayna_catalog.json"
 M3U_EXPORT_JSON_PATH = "ayna_folder/ayna_channels.json"
-LIVE_REPORT_PATH = "ayna_folder/ayna_live_report.json"
 
 HEADERS = {
     "User-Agent": (
@@ -58,13 +50,13 @@ INITIAL_SPORTS_CATALOG = [
         "slug": "willow-tv",
         "name": "Willow TV",
         "group": "SPORTS",
-        "stream_url": "https://tvsen7.aynaott.com/sdnrbyyyysdf/index.m3u8",
+        "stream_url": "",
     },
     {
         "slug": "willow-sports-2",
         "name": "Willow Sports 2",
         "group": "SPORTS",
-        "stream_url": "https://tvsen7.aynaott.com/sdruntsAFfgg/index.m3u8",
+        "stream_url": "",
     },
     {
         "slug": "tnt-sport-1",
@@ -226,7 +218,6 @@ KNOWN_CHANNELS = [
     ("national-geographic-channel", "National Geographic Channel", "DOCUMENTARY"),
     ("travelxp", "Travelxp", "DOCUMENTARY"),
     ("hbo", "HBO", "ENGLISH (MOVIES & ENTERTAINMENT)"),
-    ("hbo-2", "HBO 2", "ENGLISH (MOVIES & ENTERTAINMENT)"),
     (
         "sky-cinema-animation",
         "Sky Cinema Animation",
@@ -247,8 +238,8 @@ CHANNEL_ALIASES = {
     "tsn 2": ["tsn 2", "tsn2"],
     "tsn 3": ["tsn 3", "tsn3"],
     "espn": ["espn"],
-    "willow tv": ["willow tv", "willow", "willow hd", "sdnrbyyyysdf"],
-    "willow sports 2": ["willow sports 2", "willow 2", "sdruntsaffgg"],
+    "willow tv": ["willow tv", "willow", "willow hd"],
+    "willow sports 2": ["willow sports 2", "willow 2"],
     "tnt sport 1": ["tnt sport 1", "tnt sports 1", "asdfadsf"],
     "t sports hd": ["t sports hd", "t sports", "tsports", "tndtrtnudrnurtmu"],
     "ptv sports": ["ptv sports", "ptvsports", "kp9vx2mz7ql5wn3t"],
@@ -273,7 +264,6 @@ CHANNEL_ALIASES = {
     "dd sports": ["dd sports", "doordarshan sports"],
     "channel i": ["channel i", "channel-i", "channel 1"],
     "sony aath": ["sony aath", "sonyaath", "sony 8"],
-    "colors bangla": ["colors bangla", "u3lknq7uhhfx"],
     "zee bangla sonar": ["zee bangla sonar"],
     "rupshi bangla": ["rupshi bangla", "rupsi bangla"],
     "rongon": ["rongon", "rongeon"],
@@ -285,8 +275,6 @@ CHANNEL_ALIASES = {
     "disney xd": ["disney xd"],
     "teennick": ["teennick", "teen nick"],
     "travelxp": ["travelxp", "travel xp"],
-    "hbo": ["hbo", "/hbo/"],
-    "hbo 2": ["hbo 2", "hbo2", "/hbo2/"],
     "sky cinema animation": ["sky cinema animation", "sky cinema"],
     "life time": ["life time", "lifetime"],
 }
@@ -331,7 +319,7 @@ NOISE_SOURCE_NAMES = {
     "sort recommended",
 }
 
-_CHECK_CACHE = {}
+_URL_CACHE = {}
 _CACHE_LOCK = threading.Lock()
 _SESSION = requests.Session()
 _SESSION.headers.update(HEADERS)
@@ -359,28 +347,6 @@ def is_noise_source(name: str, slug: str) -> bool:
   }:
     return True
   return False
-
-
-def is_vod_url(url: str) -> bool:
-  low = (url or "").lower()
-  return "/vod/" in low or ".mp4/" in low or "full_drama" in low
-
-
-def expand_mirror_urls(url: str) -> list:
-  u = (url or "").strip()
-  if not u:
-    return []
-  parsed = urlparse(u)
-  host = (parsed.netloc or "").lower()
-  if not host.endswith(".aynaott.com") or host.startswith("vods"):
-    return [u]
-
-  out = [u]
-  for m_host in AYNA_MIRRORS:
-    cand = urlunparse(parsed._replace(netloc=m_host))
-    if cand not in out:
-      out.append(cand)
-  return out
 
 
 def extract_name_tokens(text: str) -> set:
@@ -622,66 +588,35 @@ def fetch_text(url: str, timeout: int = 5) -> str:
     return ""
 
 
-def check_stream_live(url: str, timeout: int = 5) -> dict:
-  with _CACHE_LOCK:
-    if url in _CHECK_CACHE:
-      return _CHECK_CACHE[url]
-
-  result = {"alive": False, "status": 0, "reason": "unknown"}
-  try:
-    r = _SESSION.get(
-        url, timeout=timeout, allow_redirects=True, stream=True
-    )
-    status = r.status_code
-    if not (200 <= status < 400):
-      r.close()
-      result = {"alive": False, "status": status, "reason": "http_error"}
-    else:
-      body = b""
-      for part in r.iter_content(chunk_size=2048):
-        if part:
-          body += part
-        if len(body) >= 4096:
-          break
-      r.close()
-
-      text = body.decode("utf-8", errors="ignore")
-      is_hls = (
-          ("#EXTM3U" in text)
-          or ("#EXTINF" in text)
-          or ("#EXT-X-STREAM-INF" in text)
-      )
-      is_dash = ("<MPD" in text) or ("<Period" in text)
-
-      if not (is_hls or is_dash):
-        result = {"alive": False, "status": status, "reason": "not_manifest"}
-      else:
-        variant_ok = True
-        if is_hls and "#EXT-X-STREAM-INF" in text:
-          variants = [
-              ln.strip()
-              for ln in text.splitlines()
-              if ln.strip() and not ln.startswith("#")
-          ]
-          if variants:
-            v_url = urljoin(r.url, variants[0])
-            vr = _SESSION.get(v_url, timeout=timeout, stream=True)
-            variant_ok = 200 <= vr.status_code < 400
-            vr.close()
-        if not variant_ok:
-          result = {"alive": False, "status": status, "reason": "variant_dead"}
-        else:
-          result = {"alive": True, "status": status, "reason": "ok"}
-  except Exception as e:
-    result = {"alive": False, "status": 0, "reason": type(e).__name__}
-
-  with _CACHE_LOCK:
-    _CHECK_CACHE[url] = result
-  return result
-
-
 def is_alive_stream(url: str) -> bool:
-  return check_stream_live(url)["alive"]
+  with _CACHE_LOCK:
+    if url in _URL_CACHE:
+      return _URL_CACHE[url]
+
+  alive = False
+  try:
+    r = _SESSION.get(url, timeout=4, stream=True)
+    if 200 <= r.status_code < 400:
+      chunk = b""
+      for part in r.iter_content(chunk_size=1024):
+        if part:
+          chunk += part
+        if len(chunk) >= 1024:
+          break
+      txt = chunk.decode("utf-8", errors="ignore")
+      alive = (
+          ("#EXTM3U" in txt)
+          or ("#EXTINF" in txt)
+          or ("#EXT-X-STREAM-INF" in txt)
+          or ("<MPD" in txt)
+      )
+    r.close()
+  except Exception:
+    alive = False
+
+  with _CACHE_LOCK:
+    _URL_CACHE[url] = alive
+  return alive
 
 
 def load_cached_catalog() -> list:
@@ -739,7 +674,7 @@ def build_base_catalog_and_streams() -> tuple:
       if u and not by_slug[s]["stream_url"]:
         by_slug[s]["stream_url"] = u
 
-    if u and not is_vod_url(u) and u not in urls_by_slug[s]:
+    if u and u not in urls_by_slug[s]:
       urls_by_slug[s].append(u)
 
   for item in INITIAL_SPORTS_CATALOG:
@@ -797,7 +732,7 @@ def build_base_catalog_and_streams() -> tuple:
     if page_slug and not is_noise_source(page_name, page_slug):
       for raw_u in stream_rx.findall(html.replace("\\/", "/")):
         u = raw_u.strip()
-        if u and not is_vod_url(u) and u not in seen_urls:
+        if u and u not in seen_urls and is_alive_stream(u):
           seen_urls.add(u)
           discovered_streams.append({
               "name": page_name,
@@ -813,35 +748,35 @@ def build_base_catalog_and_streams() -> tuple:
   return by_slug, urls_by_slug, discovered_streams
 
 
-def fetch_stream_for_channel(ch: dict) -> list:
+def fetch_stream_for_channel(ch: dict):
   page_url = f"{AYNA_BASE}/live-tvs/{ch['slug']}"
   html = fetch_text(page_url, timeout=5)
   if not html:
-    return []
+    return None
 
   stream_rx = re.compile(
       r'https?://[^\s"\'<>\\]+\.(?:m3u8|mpd)(?:\?[^\s"\'<>\\]*)?',
       re.IGNORECASE,
   )
-  found = []
+
   for raw_u in stream_rx.findall(html.replace("\\/", "/")):
     u = raw_u.strip()
-    if u and not is_vod_url(u):
-      found.append({
+    if is_alive_stream(u):
+      return {
           "slug": ch["slug"],
           "name": ch["name"],
           "group": ch["group"],
           "url": u,
-      })
-  return found
+      }
+
+  return None
 
 
 def parse_existing_m3u(m3u_path: str) -> list:
   if not os.path.exists(m3u_path):
     return []
   with open(m3u_path, "r", encoding="utf-8", errors="ignore") as f:
-    raw_text = re.sub(r"\s+(#EXTINF:)", r"\n\1", f.read())
-    lines = raw_text.splitlines()
+    lines = f.read().splitlines()
 
   parsed = []
   cur_name = ""
@@ -860,8 +795,6 @@ def parse_existing_m3u(m3u_path: str) -> list:
       urls = [u.strip() for u in re.split(r"\s{2,}", line) if u.strip()]
       slug = re.sub(r"[^a-z0-9]+", "-", normalize_name(cur_name)).strip("-")
       for u in urls:
-        if is_vod_url(u):
-          continue
         parsed.append({
             "slug": slug or "channel",
             "name": cur_name or "Channel",
@@ -873,18 +806,15 @@ def parse_existing_m3u(m3u_path: str) -> list:
 
 
 def attach_new_links_to_catalog(
-    incoming_links: list, by_slug: dict, urls_by_slug: dict, live_map: dict
+    incoming_links: list, by_slug: dict, urls_by_slug: dict
 ) -> list:
   attached = 0
   created = 0
 
   for item in incoming_links:
     u = (item.get("url") or item.get("stream_url") or "").strip()
-    if not u or is_vod_url(u):
+    if not u:
       continue
-    if not live_map.get(u, {}).get("alive", False):
-      continue
-
     name = (item.get("name") or "").strip()
     slug = (item.get("slug") or "").strip().lower()
     grp = (item.get("group") or "").strip()
@@ -907,7 +837,6 @@ def attach_new_links_to_catalog(
 
     if best_slug and best_score >= 60:
       target = by_slug[best_slug]
-      urls_by_slug.setdefault(best_slug, [])
       if u not in urls_by_slug[best_slug]:
         urls_by_slug[best_slug].append(u)
         attached += 1
@@ -944,32 +873,29 @@ def attach_new_links_to_catalog(
       )
 
   print(
-      f"[AUTO-SUMMARY] Attached live: {attached} | New live channels: {created}",
+      f"[AUTO-SUMMARY] Attached to existing: {attached} | New channels added: {created}",
       flush=True,
   )
   return list(by_slug.values())
 
 
-def write_outputs(
-    catalog_entries: list, urls_by_slug: dict, live_map: dict, report: list
-) -> list:
+def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
   save_catalog_json(catalog_entries)
 
   m3u_items = []
   for e in catalog_entries:
     s = e["slug"]
-    live_urls = [
-        u
-        for u in (urls_by_slug.get(s) or [])
-        if live_map.get(u, {}).get("alive", False)
-    ]
-    if live_urls:
+    all_u = list(urls_by_slug.get(s) or [])
+    primary_u = (e.get("stream_url") or "").strip()
+    if primary_u and primary_u not in all_u:
+      all_u.append(primary_u)
+    if all_u:
       m3u_items.append({
           "slug": s,
           "name": e["name"],
           "group": e["group"],
-          "url": live_urls[0],
-          "urls": live_urls,
+          "url": primary_u or all_u[0],
+          "urls": all_u,
       })
 
   os.makedirs(os.path.dirname(M3U_EXPORT_JSON_PATH) or ".", exist_ok=True)
@@ -984,17 +910,14 @@ def write_outputs(
   with open(AYNA_M3U_OUT, "w", encoding="utf-8") as f:
     f.write("\n".join(m3u_lines).strip() + "\n")
 
-  with open(LIVE_REPORT_PATH, "w", encoding="utf-8") as f:
-    json.dump(report, f, ensure_ascii=False, indent=2)
-
   print(
-      f"[SYNC OK] Catalog JSON: {len(catalog_entries)} | Live M3U & JSON: {len(m3u_items)}",
+      f"[SYNC OK] Catalog JSON: {len(catalog_entries)} | M3U & Channels JSON: {len(m3u_items)}",
       flush=True,
   )
   return m3u_items
 
 
-def merge_into_playlist(items: list, playlist_path: str, live_map: dict):
+def merge_into_playlist(items: list, playlist_path: str):
   if not os.path.exists(playlist_path):
     print(f"[WARN] {playlist_path} not found; skipping merge.", flush=True)
     return
@@ -1016,10 +939,7 @@ def merge_into_playlist(items: list, playlist_path: str, live_map: dict):
 
       if j < len(lines):
         existing_urls = [u.strip() for u in lines[j].split("  ") if u.strip()]
-        alive_existing = [
-            u for u in existing_urls if live_map.get(u, {}).get("alive", False)
-        ]
-        existing_set = set(alive_existing)
+        existing_set = set(existing_urls)
         new_for_ch = []
 
         for it in items:
@@ -1028,7 +948,6 @@ def merge_into_playlist(items: list, playlist_path: str, live_map: dict):
             u = u.strip()
             if (
                 u
-                and live_map.get(u, {}).get("alive", False)
                 and u not in existing_set
                 and smart_name_match_score(
                     it.get("name", ""), it.get("slug", ""), u, ch_name
@@ -1038,14 +957,10 @@ def merge_into_playlist(items: list, playlist_path: str, live_map: dict):
               new_for_ch.append(u)
               existing_set.add(u)
 
-        merged_urls = alive_existing + new_for_ch
-        if merged_urls and merged_urls != existing_urls:
-          lines[j] = "  ".join(merged_urls)
+        if new_for_ch:
+          lines[j] = "  ".join(existing_urls + new_for_ch)
           added_count += len(new_for_ch)
-          print(
-              f"[MERGED] {ch_name}: {len(merged_urls)} live link(s) (+{len(new_for_ch)} new)",
-              flush=True,
-          )
+          print(f"[MERGED] {ch_name}: +{len(new_for_ch)} link(s)", flush=True)
         i = j + 1
         continue
     i += 1
@@ -1053,7 +968,7 @@ def merge_into_playlist(items: list, playlist_path: str, live_map: dict):
   with open(playlist_path, "w", encoding="utf-8") as f:
     f.write("\n".join(lines).rstrip() + "\n")
   print(
-      f"[DONE] Playlist updated ({playlist_path}): +{added_count} new live link(s)",
+      f"[DONE] Total new AynaOTT links merged into {playlist_path}: {added_count}",
       flush=True,
   )
 
@@ -1064,15 +979,6 @@ if __name__ == "__main__":
   incoming = list(page_streams)
   incoming.extend(parse_existing_m3u(AYNA_M3U_OUT))
 
-  for item in INITIAL_SPORTS_CATALOG:
-    if item.get("stream_url"):
-      incoming.append({
-          "slug": item["slug"],
-          "name": item["name"],
-          "group": item["group"],
-          "url": item["stream_url"],
-      })
-
   catalog_list = list(by_slug.values())
   with ThreadPoolExecutor(max_workers=20) as ex:
     fmap = {
@@ -1080,47 +986,18 @@ if __name__ == "__main__":
     }
     for fut in as_completed(fmap):
       try:
-        res_list = fut.result() or []
-        incoming.extend(res_list)
+        res = fut.result()
+        if res:
+          incoming.append(res)
+          print(
+              f"[ALIVE] [{res['group']}] {res['name']} -> {res['url']}",
+              flush=True,
+          )
       except Exception:
         pass
 
-  # প্রতিটি URL-এর mirror candidate (tvsen7/6/5/3) তৈরি করে একসাথে live check
-  candidate_urls = set()
-  expanded_incoming = []
-  for it in incoming:
-    u = (it.get("url") or "").strip()
-    if not u or is_vod_url(u):
-      continue
-    for m_url in expand_mirror_urls(u):
-      candidate_urls.add(m_url)
-      expanded_incoming.append({**it, "url": m_url})
-
-  print(f"[INFO] Checking {len(candidate_urls)} candidate URLs...", flush=True)
-
-  live_map = {}
-  report = []
-  with ThreadPoolExecutor(max_workers=24) as ex:
-    fmap = {ex.submit(check_stream_live, u): u for u in candidate_urls}
-    for fut in as_completed(fmap):
-      u = fmap[fut]
-      chk = fut.result()
-      live_map[u] = chk
-      report.append({"url": u, **chk})
-      if chk["alive"]:
-        print(f"[ALIVE] ({chk['reason']} {chk['status']}) -> {u}", flush=True)
-
-  # পুরোনো urls_by_slug-এর ভেতরেও mirror expand করে রাখা
-  for s_key, u_list in list(urls_by_slug.items()):
-    exp = []
-    for u in u_list:
-      for m_url in expand_mirror_urls(u):
-        if m_url not in exp:
-          exp.append(m_url)
-    urls_by_slug[s_key] = exp
-
   final_catalog = attach_new_links_to_catalog(
-      expanded_incoming, by_slug, urls_by_slug, live_map
+      incoming, by_slug, urls_by_slug
   )
-  final_m3u_items = write_outputs(final_catalog, urls_by_slug, live_map, report)
-  merge_into_playlist(final_m3u_items, PLAYLIST_PATH, live_map)
+  final_m3u_items = write_outputs(final_catalog, urls_by_slug)
+  merge_into_playlist(final_m3u_items, PLAYLIST_PATH)
