@@ -4,7 +4,7 @@ import os
 import re
 import subprocess
 import threading
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 from bs4 import BeautifulSoup
 import requests
 
@@ -45,6 +45,81 @@ SEED_CHANNELS = [
     },
 ]
 
+URL_OVERRIDES = {
+    "gseriesdrama": ("G-Series Drama", "BANGLA"),
+    "wpa56uk3": ("Sports Channel", "SPORTS"),
+    "sportsone_all": ("Sports One", "SPORTS"),
+    "wisem3u8_1": ("Wise TV", "SPORTS"),
+    "beinsportssftjsfhh": ("beIN Sports", "SPORTS"),
+    "z24qlsqv": ("Sports Live", "SPORTS"),
+    "drtnsxursudrttnmnmftjtjk": ("Sports HD", "SPORTS"),
+    "dzxhhhbsdgtuiolui": ("Live Sports", "SPORTS"),
+    "tk2bndfsdfsdf": ("Live TV", "BANGLA"),
+    "fbgzdfyjudjdj": ("Live TV", "BANGLA"),
+    "ebbynsyhdbxcfgxfgj": ("Live TV", "BANGLA"),
+    "wef2vaevlignobggyul": ("Live TV", "BANGLA"),
+    "relxjlyufgulikbhbkdu": ("Live TV", "BANGLA"),
+    "serrhsrhnhnmm5lsyd4t": ("Live TV", "BANGLA"),
+    "y0q9efauquafgjxdfhdhh": ("Live TV", "BANGLA"),
+    "tjgr1cgnhxfhxfgnfgnj": ("Live TV", "BANGLA"),
+    "thikanatv": ("Thikana TV", "BANGLA"),
+    "pub-iotv9banaen8yq": ("IO TV Bangla", "BANGLA"),
+    "kolkatatv": ("Kolkata TV", "Kolkata"),
+    "rongeentv": ("Rongeen TV", "BANGLA"),
+    "index_3": ("Live Stream", "BANGLA"),
+    "live-bangla": ("Bangla Live", "BANGLA"),
+    "3cb2wlfz": ("Live TV", "BANGLA"),
+    "master": ("India Today / Live", "NEWS"),
+    "cipt1vtg8bvekeaziibd": ("Live TV", "BANGLA"),
+    "5cgfpvgp": ("Live TV", "BANGLA"),
+    "a2ckgqtb": ("Live TV", "BANGLA"),
+    "hindimovies": ("Hindi Movies", "HINDI"),
+    "cnndrhzdrhdhhbg": ("CNN", "NEWS"),
+    "aje": ("Al Jazeera", "NEWS"),
+    "qq3s5wr2": ("Live News", "NEWS"),
+    "cp24zsdertdjuzsderjzj": ("CP24", "NEWS"),
+    "bloombergtv": ("Bloomberg TV", "NEWS"),
+    "abcxzdsdnews": ("ABC News", "NEWS"),
+    "xdhsjujhxdjujzsrtu": ("Live News", "NEWS"),
+    "skynews": ("Sky News", "NEWS"),
+    "foxnewszsderh": ("Fox News", "NEWS"),
+    "msnbcxfdsthsdth": ("MSNBC", "NEWS"),
+    "mtv": ("MTV", "ENGLISH (MOVIES & ENTERTAINMENT)"),
+    "index_7": ("Live Feed", "ENGLISH (MOVIES & ENTERTAINMENT)"),
+    "foxbusinesszdhhdhd": ("Fox Business", "NEWS"),
+    "asdfadsf": ("TNT Sport 1", "SPORTS"),
+    "nflftrjxjkfykjk": ("NFL Network", "SPORTS"),
+    "m2w2ur49dmeKbZnmdRzN".lower(): ("Cricket Gold", "SPORTS"),
+    "abnurdu": ("ABN Urdu", "NEWS"),
+    "amg00684-accuweather-accuweather-plex": ("AccuWeather", "NEWS"),
+    "foxweather": ("Fox Weather", "NEWS"),
+    "weatherspy": ("WeatherSpy", "NEWS"),
+    "jtqkte8w": ("Live TV", "ENGLISH (MOVIES & ENTERTAINMENT)"),
+    "7mm4pwcy": ("Live TV", "ENGLISH (MOVIES & ENTERTAINMENT)"),
+    "ntvuk00332211": ("NTV UK", "BANGLA"),
+    "deeptotv": ("Deepto TV", "BANGLA"),
+}
+
+NAME_GROUP_FIX = {
+    "somoy tv": "BANGLA",
+    "atn news": "BANGLA",
+    "bbc news": "NEWS",
+    "aljazeera news": "NEWS",
+    "usa tv": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "fox 5": "NEWS",
+    "talk sport": "SPORTS",
+    "t sports hd": "SPORTS",
+    "ptv sports": "SPORTS",
+    "golf channel": "SPORTS",
+    "xtrem sports": "SPORTS",
+    "sports first tv": "SPORTS",
+    "willow tv": "Sports",
+    "willow sports 2": "Sports",
+    "colors bangla": "Kolkata",
+    "hbo": "Movies",
+    "hbo 2": "Movies",
+}
+
 AYNA_M3U_OUT = "ayna_folder/aynaott.m3u"
 M3U_EXPORT_JSON_PATH = "ayna_folder/ayna_channels.json"
 LIVE_REPORT_PATH = "ayna_folder/ayna_live_report.json"
@@ -63,6 +138,43 @@ _URL_CACHE = {}
 _CACHE_LOCK = threading.Lock()
 _SESSION = requests.Session()
 _SESSION.headers.update(HEADERS)
+
+
+def is_vod_url(url: str) -> bool:
+  low = url.lower()
+  return "/vod/" in low or ".mp4/" in low or "full_drama" in low
+
+
+def infer_name_and_group(name: str, group: str, url: str) -> tuple[str, str]:
+  clean_name = (name or "Live TV").strip()
+  clean_group = (group or "BANGLA").strip()
+  path_parts = [p for p in urlparse(url).path.split("/") if p]
+
+  token = ""
+  if len(path_parts) >= 2 and path_parts[-1].lower() in {
+      "index.m3u8",
+      "playlist.m3u8",
+      "master.m3u8",
+      "mono.m3u8",
+  }:
+    token = path_parts[-2].lower()
+  elif path_parts:
+    token = path_parts[-1].lower()
+
+  if clean_name.lower() in {"tsn 1", "live tv", "channel"}:
+    for key, (ov_name, ov_group) in URL_OVERRIDES.items():
+      if key in url.lower() or token == key:
+        clean_name, clean_group = ov_name, ov_group
+        break
+    else:
+      if token:
+        clean_name = token.replace("-", " ").replace("_", " ").title()
+
+  mapped_group = NAME_GROUP_FIX.get(clean_name.lower())
+  if mapped_group:
+    clean_group = mapped_group
+
+  return clean_name, clean_group
 
 
 def check_stream_live(url: str, timeout: int = 5) -> dict:
@@ -159,11 +271,10 @@ def parse_existing_m3u(m3u_path: str) -> list:
     elif not line.startswith("#"):
       urls = [u.strip() for u in re.split(r"\s{2,}", line) if u.strip()]
       for u in urls:
-        parsed.append({
-            "name": cur_name or "Channel",
-            "group": cur_group or "BANGLA",
-            "url": u,
-        })
+        if is_vod_url(u):
+          continue
+        name, grp = infer_name_and_group(cur_name or "Live TV", cur_group, u)
+        parsed.append({"name": name, "group": grp, "url": u})
       cur_name = ""
   return parsed
 
@@ -190,22 +301,26 @@ def discover_from_pages() -> list:
       continue
     page_m = re.search(r"/live-tvs/([a-zA-Z0-9_-]+)", page_url)
     slug = page_m.group(1).lower() if page_m else "live-tv"
-    name = slug.replace("-", " ").title()
+    default_name = slug.replace("-", " ").title()
     soup = BeautifulSoup(html, "html.parser")
     for a in soup.find_all("a", href=True):
       m = re.search(r"/live-tvs/([a-zA-Z0-9_-]+)", a["href"])
       if m:
         s = m.group(1).lower()
         lbl = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).strip()
-        discovered.append(
-            {"name": lbl or s.replace("-", " ").title(), "group": "BANGLA", "url": ""}
-        )
+        discovered.append({
+            "name": lbl or s.replace("-", " ").title(),
+            "group": "BANGLA",
+            "url": "",
+        })
 
     for raw_u in stream_rx.findall(html.replace("\\/", "/")):
       u = raw_u.strip()
-      if u and u not in seen:
-        seen.add(u)
-        discovered.append({"name": name, "group": "BANGLA", "url": u})
+      if not u or u in seen or is_vod_url(u):
+        continue
+      seen.add(u)
+      name, grp = infer_name_and_group(default_name, "BANGLA", u)
+      discovered.append({"name": name, "group": grp, "url": u})
   return discovered
 
 
@@ -253,14 +368,13 @@ if __name__ == "__main__":
 
   for item in candidates:
     u = (item.get("url") or "").strip()
-    if not u:
+    if not u or is_vod_url(u):
       continue
+    name, grp = infer_name_and_group(
+        item.get("name") or "Live TV", item.get("group") or "BANGLA", u
+    )
     if u not in unique_by_url:
-      unique_by_url[u] = {
-          "name": (item.get("name") or "Channel").strip(),
-          "group": (item.get("group") or "BANGLA").strip(),
-          "url": u,
-      }
+      unique_by_url[u] = {"name": name, "group": grp, "url": u}
     elif u in seed_urls:
       seed_item = next(x for x in SEED_CHANNELS if x["url"].strip() == u)
       unique_by_url[u]["name"] = seed_item["name"]
@@ -281,19 +395,24 @@ if __name__ == "__main__":
   for u, it in unique_by_url.items():
     chk = results_map.get(u, {"alive": False, "status": 0, "reason": "missing"})
     is_seed = u in seed_urls
-    report.append(
-        {"name": it["name"], "url": u, "seed": is_seed, **chk}
-    )
+    report.append({"name": it["name"], "url": u, "seed": is_seed, **chk})
 
     if chk["alive"] or is_seed:
       output_items.append({**it, "alive": chk["alive"], "status": chk["status"]})
       tag = "ALIVE" if chk["alive"] else "SEED-KEPT"
-      print(f"[{tag}] {it['name']} ({chk['reason']} {chk['status']}) -> {u}", flush=True)
+      print(
+          f"[{tag}] {it['name']} ({chk['reason']} {chk['status']}) -> {u}",
+          flush=True,
+      )
     else:
-      print(f"[DEAD]  {it['name']} ({chk['reason']} {chk['status']}) -> {u}", flush=True)
+      print(
+          f"[DEAD]  {it['name']} ({chk['reason']} {chk['status']}) -> {u}",
+          flush=True,
+      )
 
-  # Seed 5টি চ্যানেল সবার উপরে রাখুন
-  output_items.sort(key=lambda x: (0 if x["url"] in seed_urls else 1, x["name"].lower()))
+  output_items.sort(
+      key=lambda x: (0 if x["url"] in seed_urls else 1, x["name"].lower())
+  )
 
   write_outputs(output_items, report)
   print_git_status()
