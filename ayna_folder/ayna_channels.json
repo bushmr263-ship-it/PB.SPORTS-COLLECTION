@@ -5,6 +5,7 @@
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
     "url": "https://vods2.aynaott.com/gseriesDrama/index.m3u8",
     "urls": [
+      "https://vods2.aynaott.com/gseriesDrama/index.m3u8",
       "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/eea68b79-bfe2-451e-a227-d637a5b9548a/manifest.m3u8",
       "https://tvsen3.aynaott.com/wpa56Uk3/index.m3u8",
       "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
@@ -99,8 +100,7 @@
       "https://tvsen6.aynaott.com/talkSPORT/index.m3u8",
       "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8",
       "https://tvsen3.aynaott.com/u3NjUrny/index.m3u8",
-      "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8",
-      "https://vods2.aynaott.com/gseriesDrama/index.m3u8"
+      "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8"
     ]
   },
   {
@@ -727,8 +727,8 @@
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
     "url": "https://tvsen5.aynaott.com/euNaV2R5/index.m3u8",
     "urls": [
-      "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
-      "https://tvsen5.aynaott.com/euNaV2R5/index.m3u8"
+      "https://tvsen5.aynaott.com/euNaV2R5/index.m3u8",
+      "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8"
     ]
   },
   {
