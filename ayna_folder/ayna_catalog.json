@@ -2,8 +2,8 @@
   {
     "slug": "tsn-1",
     "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8"
+    "group": "SPORTS",
+    "stream_url": "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8"
   },
   {
     "slug": "tsn-2",
@@ -27,13 +27,13 @@
     "slug": "willow-tv",
     "name": "Willow TV",
     "group": "SPORTS",
-    "stream_url": ""
+    "stream_url": "https://tvsen7.aynaott.com/sdnrbyyyysdf/index.m3u8"
   },
   {
     "slug": "willow-sports-2",
     "name": "Willow Sports 2",
     "group": "SPORTS",
-    "stream_url": ""
+    "stream_url": "https://tvsen7.aynaott.com/sdruntsAFfgg/index.m3u8"
   },
   {
     "slug": "tnt-sport-1",
@@ -399,7 +399,7 @@
     "slug": "colors-bangla",
     "name": "Colors Bangla",
     "group": "INDIAN BANGLA",
-    "stream_url": ""
+    "stream_url": "https://tvsen5.aynaott.com/u3LkNQ7UHhFX/index.m3u8"
   },
   {
     "slug": "zee-24-ghanta",
@@ -729,7 +729,7 @@
     "slug": "hbo",
     "name": "HBO",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": ""
+    "stream_url": "https://tvsen7.aynaott.com/hbo/index.m3u8"
   },
   {
     "slug": "sky-cinema-animation",
@@ -1047,7 +1047,7 @@
     "slug": "hbo-2",
     "name": "HBO 2",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen3.aynaott.com/u3NjUrny/index.m3u8"
+    "stream_url": "https://tvsen7.aynaott.com/hbo2/index.m3u8"
   },
   {
     "slug": "test-live-tv",
