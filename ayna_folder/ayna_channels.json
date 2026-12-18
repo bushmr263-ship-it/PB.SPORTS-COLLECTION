@@ -35,8 +35,50 @@
     "status": 403
   },
   {
+    "name": "55Xnrldf",
+    "group": "BANGLA",
+    "url": "https://tvsen6.aynaott.com/55xNrLdf/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "8Kfzvbys",
+    "group": "BANGLA",
+    "url": "https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "ABC News",
+    "group": "NEWS",
+    "url": "https://tvsen6.aynaott.com/ABCxzdsdNews/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "ABN Urdu",
+    "group": "NEWS",
+    "url": "https://mediaserver.abnvideos.com/streams/abnurdu.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "AccuWeather",
+    "group": "NEWS",
+    "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Al Jazeera",
+    "group": "NEWS",
+    "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
     "name": "Aljazeera News",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "group": "NEWS",
     "url": "https://tvsen5.aynaott.com/euNaV2R5/index.m3u8",
     "alive": true,
     "status": 200
@@ -71,8 +113,15 @@
   },
   {
     "name": "ATN News",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "group": "BANGLA",
     "url": "https://tvsen6.aynaott.com/da6WMXAksrtyhFg/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Bangla Live",
+    "group": "BANGLA",
+    "url": "https://live-bangla.akamaized.net/liveabr/playlist.m3u8",
     "alive": true,
     "status": 200
   },
@@ -84,9 +133,9 @@
     "status": 200
   },
   {
-    "name": "BBC News",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen7.aynaott.com/BBCNews/index.m3u8",
+    "name": "beIN Sports",
+    "group": "SPORTS",
+    "url": "https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8",
     "alive": true,
     "status": 200
   },
@@ -94,6 +143,13 @@
     "name": "Bijoy TV",
     "group": "BANGLA",
     "url": "https://tvsen6.aynaott.com/N8XfbsdhsdhAD/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Bloomberg TV",
+    "group": "NEWS",
+    "url": "https://tvsen6.aynaott.com/bloombergtv/index.m3u8",
     "alive": true,
     "status": 200
   },
@@ -112,9 +168,37 @@
     "status": 200
   },
   {
+    "name": "CNN",
+    "group": "NEWS",
+    "url": "https://tvsen6.aynaott.com/cnndrhzdrhdhhbg/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "CP24",
+    "group": "NEWS",
+    "url": "https://tvsen6.aynaott.com/cp24zsdertdjuzsderjzj/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Cricket Gold",
+    "group": "SPORTS",
+    "url": "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
     "name": "DBC News",
     "group": "BANGLA",
     "url": "https://tvsen6.aynaott.com/pF66TkzxfnunSFSdS/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Deepto TV",
+    "group": "BANGLA",
+    "url": "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8",
     "alive": true,
     "status": 200
   },
@@ -141,8 +225,36 @@
   },
   {
     "name": "Fox 5",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "group": "NEWS",
     "url": "https://tvsen6.aynaott.com/fox5dfjusdruj/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Fox Business",
+    "group": "NEWS",
+    "url": "https://tvsen6.aynaott.com/foxbusinesszdhhdhd/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Fox News",
+    "group": "NEWS",
+    "url": "https://tvsen6.aynaott.com/foxnewszsderh/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Fox Weather",
+    "group": "NEWS",
+    "url": "https://247wlive.foxweather.com/stream/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "G-Series Drama",
+    "group": "BANGLA",
+    "url": "https://vods2.aynaott.com/gseriesDrama/index.m3u8",
     "alive": true,
     "status": 200
   },
@@ -150,6 +262,41 @@
     "name": "Golf Channel",
     "group": "SPORTS",
     "url": "https://tvsen6.aynaott.com/golfchanAFvgsgADf/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Hindi Movies",
+    "group": "HINDI",
+    "url": "https://vods2.aynaott.com/hindimovies/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "India Today / Live",
+    "group": "NEWS",
+    "url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/eea68b79-bfe2-451e-a227-d637a5b9548a/manifest.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "India Today / Live",
+    "group": "NEWS",
+    "url": "https://feeds.intoday.in/hltapps/api/master.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "India Today / Live",
+    "group": "NEWS",
+    "url": "https://4397879b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWRlX0ZJRkFQbHVzR2VybWFuX0hMUw/playlist.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "IO TV Bangla",
+    "group": "BANGLA",
+    "url": "https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9banaen8yq/liveabr/playlist.m3u8",
     "alive": true,
     "status": 200
   },
@@ -168,9 +315,149 @@
     "status": 200
   },
   {
-    "name": "Khushboo",
-    "group": "INDIAN BANGLA",
-    "url": "https://tvsen6.aynaott.com/mzwbzfZ4/index.m3u8",
+    "name": "Kolkata TV",
+    "group": "Kolkata",
+    "url": "https://tvsen6.aynaott.com/kolkatatv/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live Feed",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "url": "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live News",
+    "group": "NEWS",
+    "url": "https://tvsen6.aynaott.com/Qq3s5WR2/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live News",
+    "group": "NEWS",
+    "url": "https://tvsen6.aynaott.com/xdhsjujhxdjujzsrtu/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live Sports",
+    "group": "SPORTS",
+    "url": "https://tvsen6.aynaott.com/dzxhhhbsdgtuiolui/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live Stream",
+    "group": "BANGLA",
+    "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live TV",
+    "group": "BANGLA",
+    "url": "https://tvsen5.aynaott.com/tK2BNdfsdfsdf/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live TV",
+    "group": "BANGLA",
+    "url": "https://tvsen6.aynaott.com/fbgZdfyjudjdj/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live TV",
+    "group": "BANGLA",
+    "url": "https://tvsen6.aynaott.com/ebbynsyhdbxcfgxfgj/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live TV",
+    "group": "BANGLA",
+    "url": "https://tvsen6.aynaott.com/Wef2Vaevlignobggyul/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live TV",
+    "group": "BANGLA",
+    "url": "https://tvsen6.aynaott.com/rELXJLYUFGULIKBHBkdu/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live TV",
+    "group": "BANGLA",
+    "url": "https://tvsen6.aynaott.com/serrhsrhnhnmm5LsyD4t/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live TV",
+    "group": "BANGLA",
+    "url": "https://tvsen6.aynaott.com/y0q9eFAuquAfgjxdfhdhh/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live TV",
+    "group": "BANGLA",
+    "url": "https://tvsen6.aynaott.com/TjGR1cgnhxfhxfgnfgnj/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live TV",
+    "group": "BANGLA",
+    "url": "https://tvsen6.aynaott.com/3Cb2WLFz/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live TV",
+    "group": "BANGLA",
+    "url": "https://tvsen6.aynaott.com/CiPT1VTG8bVekeAZiibd/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live TV",
+    "group": "BANGLA",
+    "url": "https://tvsen3.aynaott.com/5CGfPvGp/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live TV",
+    "group": "BANGLA",
+    "url": "https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live TV",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "url": "https://tvsen3.aynaott.com/jTqkTE8W/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Live TV",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "url": "https://tvsen3.aynaott.com/7mm4pwCy/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "M94Bzdyb",
+    "group": "BANGLA",
+    "url": "https://tvsen3.aynaott.com/m94BZDYb/index.m3u8",
     "alive": true,
     "status": 200
   },
@@ -185,6 +472,20 @@
     "name": "Mohona TV",
     "group": "BANGLA",
     "url": "https://tvsen6.aynaott.com/tnuxfnunffynyunudn/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "MSNBC",
+    "group": "NEWS",
+    "url": "https://tvsen6.aynaott.com/msnbcxfdsthsdth/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "MTV",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "url": "https://tvsen6.aynaott.com/mtv/index.m3u8",
     "alive": true,
     "status": 200
   },
@@ -210,9 +511,23 @@
     "status": 200
   },
   {
+    "name": "NFL Network",
+    "group": "SPORTS",
+    "url": "https://tvsen6.aynaott.com/nflftrjxjkfykjk/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
     "name": "NTV",
     "group": "BANGLA",
     "url": "https://tvsen5.aynaott.com/xV4jEfdbtundrdfty/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "NTV UK",
+    "group": "BANGLA",
+    "url": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8",
     "alive": true,
     "status": 200
   },
@@ -224,6 +539,20 @@
     "status": 200
   },
   {
+    "name": "Qpng4Ljk",
+    "group": "BANGLA",
+    "url": "https://tvsen3.aynaott.com/qPNg4LJK/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Rongeen TV",
+    "group": "BANGLA",
+    "url": "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
     "name": "RTV",
     "group": "BANGLA",
     "url": "https://tvsen5.aynaott.com/ba47dHpDk3Sesdy/index.m3u8",
@@ -231,16 +560,23 @@
     "status": 200
   },
   {
-    "name": "Shemaroo TV",
-    "group": "HINDI",
-    "url": "https://tvsen3.aynaott.com/27jCLCUX/index.m3u8",
+    "name": "Sky News",
+    "group": "NEWS",
+    "url": "https://tvsen5.aynaott.com/skynews/index.m3u8",
     "alive": true,
     "status": 200
   },
   {
     "name": "Somoy TV",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "group": "BANGLA",
     "url": "https://tvsen6.aynaott.com/4XcqdofghuAsdsdfS/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Sports Channel",
+    "group": "SPORTS",
+    "url": "https://tvsen3.aynaott.com/wpa56Uk3/index.m3u8",
     "alive": true,
     "status": 200
   },
@@ -248,6 +584,27 @@
     "name": "Sports First TV",
     "group": "SPORTS",
     "url": "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Sports HD",
+    "group": "SPORTS",
+    "url": "https://tvsen5.aynaott.com/drtnsxursudrttnmnmftjtjk/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Sports Live",
+    "group": "SPORTS",
+    "url": "https://tvsen3.aynaott.com/z24qLsqV/index.m3u8",
+    "alive": true,
+    "status": 200
+  },
+  {
+    "name": "Sports One",
+    "group": "SPORTS",
+    "url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
     "alive": true,
     "status": 200
   },
@@ -273,436 +630,37 @@
     "status": 200
   },
   {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://vods2.aynaott.com/gseriesDrama/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/eea68b79-bfe2-451e-a227-d637a5b9548a/manifest.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen3.aynaott.com/wpa56Uk3/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen3.aynaott.com/z24qLsqV/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://vods2.aynaott.com/vod/bangla/drama/gseries/2026/Barir_Choto_Chele_(2026).mp4/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://vods2.aynaott.com/vod/bangla/drama/gseries/2026/Digital_Hablu_(2026).mp4/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://vods2.aynaott.com/vod/bangla/drama/gseries/exclusive/Amader_Pasher_Barita/Amader_Pasher_Barita_(2026).mp4/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://vods2.aynaott.com/vod/bangla/drama/gseries/2026/Vul_Naki_Prem_(2026).mp4/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://vods2.aynaott.com/vod/bangla/drama/gseries/exclusive/Punorabritti/Punorabritti_(2026).mp4/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://vods2.aynaott.com/vod/bangla/drama/gseries/exclusive/dakpion/Dakpion_(2026).mp4/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://vods2.aynaott.com/vod/bangla/drama/gseries/2026/Tomaroi_Thakbo_(2026).mp4/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen5.aynaott.com/drtnsxursudrttnmnmftjtjk/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/dzxhhhbsdgtuiolui/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen5.aynaott.com/tK2BNdfsdfsdf/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/fbgZdfyjudjdj/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/ebbynsyhdbxcfgxfgj/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/Wef2Vaevlignobggyul/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/rELXJLYUFGULIKBHBkdu/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/serrhsrhnhnmm5LsyD4t/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/y0q9eFAuquAfgjxdfhdhh/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/TjGR1cgnhxfhxfgnfgnj/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "name": "Thikana TV",
+    "group": "BANGLA",
     "url": "https://5dd3981940faa.streamlock.net:443/thikanatv/thikanatv/playlist.m3u8",
     "alive": true,
     "status": 200
   },
   {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9banaen8yq/liveabr/playlist.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/kolkatatv/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://live-bangla.akamaized.net/liveabr/playlist.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/3Cb2WLFz/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://feeds.intoday.in/hltapps/api/master.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/CiPT1VTG8bVekeAZiibd/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen3.aynaott.com/5CGfPvGp/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://vods2.aynaott.com/hindimovies/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/cnndrhzdrhdhhbg/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/Qq3s5WR2/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/cp24zsdertdjuzsderjzj/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/bloombergtv/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/ABCxzdsdNews/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/xdhsjujhxdjujzsrtu/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen5.aynaott.com/skynews/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/foxnewszsderh/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/msnbcxfdsthsdth/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/mtv/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/foxbusinesszdhhdhd/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "name": "TNT Sport 1",
+    "group": "SPORTS",
     "url": "https://tvsen5.aynaott.com/asdfadsf/index.m3u8",
     "alive": true,
     "status": 200
   },
   {
-    "name": "TSN 1",
+    "name": "USA TV",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/nflftrjxjkfykjk/index.m3u8",
+    "url": "https://tvsen7.aynaott.com/USA/index.m3u8",
     "alive": true,
     "status": 200
   },
   {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://mediaserver.abnvideos.com/streams/abnurdu.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://247wlive.foxweather.com/stream/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "name": "WeatherSpy",
+    "group": "NEWS",
     "url": "https://jukin-weatherspy-2-in.samsung.wurl.tv/playlist.m3u8",
     "alive": true,
     "status": 200
   },
   {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen3.aynaott.com/jTqkTE8W/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://4397879b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWRlX0ZJRkFQbHVzR2VybWFuX0hMUw/playlist.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen3.aynaott.com/7mm4pwCy/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "TSN 1",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8",
-    "alive": true,
-    "status": 200
-  },
-  {
-    "name": "USA TV",
-    "group": "BANGLA",
-    "url": "https://tvsen7.aynaott.com/USA/index.m3u8",
+    "name": "Wise TV",
+    "group": "SPORTS",
+    "url": "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8",
     "alive": true,
     "status": 200
   },

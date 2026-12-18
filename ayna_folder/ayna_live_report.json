@@ -40,1094 +40,6 @@
     "reason": "http_error"
   },
   {
-    "name": "TSN 1",
-    "url": "https://vods2.aynaott.com/gseriesDrama/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/eea68b79-bfe2-451e-a227-d637a5b9548a/manifest.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen3.aynaott.com/wpa56Uk3/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen3.aynaott.com/z24qLsqV/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://vods2.aynaott.com/vod/bangla/drama/gseries/2026/Barir_Choto_Chele_(2026).mp4/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://vods2.aynaott.com/vod/bangla/drama/gseries/2026/Digital_Hablu_(2026).mp4/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://vods2.aynaott.com/vod/bangla/drama/gseries/exclusive/Amader_Pasher_Barita/Amader_Pasher_Barita_(2026).mp4/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://vods2.aynaott.com/vod/bangla/drama/gseries/2026/Vul_Naki_Prem_(2026).mp4/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://vods2.aynaott.com/vod/bangla/drama/gseries/exclusive/Punorabritti/Punorabritti_(2026).mp4/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://vods2.aynaott.com/vod/bangla/drama/gseries/exclusive/dakpion/Dakpion_(2026).mp4/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://vods2.aynaott.com/vod/bangla/drama/gseries/2026/Tomaroi_Thakbo_(2026).mp4/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/FNHpYdrthsdrthshhh/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen5.aynaott.com/xV4jEfdbtundrhurntd/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen5.aynaott.com/tgUzrtunsdrhnsn/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen5.aynaott.com/drtnsxursudrttnmnmftjtjk/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen5.aynaott.com/xftyxmxymnmyumytu/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/y4mEVZNAbxfgjfj/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/dzxhhhbsdgtuiolui/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen5.aynaott.com/tK2BNdfsdfsdf/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/fbgZdfyjudjdj/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/EWDrV5Qskaeryhajhjhjh/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/KGdZEdA7qzsdtjusdrjhadjhdh/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/dsrhshRnsfmjsfj/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/ebbynsyhdbxcfgxfgj/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/pF66Tkzxfnunutnusu/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/da6WMXAksrtyhsysry/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/Wef2Vaevlignobggyul/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/rELXJLYUFGULIKBHBkdu/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/pKb5kxftjhdfhxdfh/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/kajlsd57jnzxyo/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/serrhsrhnhnmm5LsyD4t/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/ryFkXfhmcgjfhfhfnf/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/cvnhkyoetRtWZM57/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/xdfhdjhfjjxxdxfjfgj/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/N8Xfbsdhsdhsdhb/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/y0q9eFAuquAfgjxdfhdhh/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/XMpHxfjhxdhxjh/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/LeUAsthsyhhsrerytik/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/TjGR1cgnhxfhxfgnfgnj/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://5dd3981940faa.streamlock.net:443/thikanatv/thikanatv/playlist.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9banaen8yq/liveabr/playlist.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/kolkatatv/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://live-bangla.akamaized.net/liveabr/playlist.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/3Cb2WLFz/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://feeds.intoday.in/hltapps/api/master.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/CiPT1VTG8bVekeAZiibd/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen3.aynaott.com/5CGfPvGp/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/55xNrLdf/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen3.aynaott.com/qPNg4LJK/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen3.aynaott.com/P2hjvFHV/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen3.aynaott.com/X9E6bxg3/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://vods2.aynaott.com/hindimovies/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen1.aynaott.com/shn6jGTk/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/cnndrhzdrhdhhbg/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/Qq3s5WR2/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/cp24zsdertdjuzsderjzj/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/bloombergtv/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/ABCxzdsdNews/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/xdhsjujhxdjujzsrtu/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen5.aynaott.com/skynews/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/foxnewszsderh/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/msnbcxfdsthsdth/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/mtv/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/sdgavberybaeby/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/foxbusinesszdhhdhd/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen5.aynaott.com/asdfadsf/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen5.aynaott.com/Tndtrtnudrnurtmu/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen5.aynaott.com/kP9vX2mZ7qL5wN3t/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/nflftrjxjkfykjk/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/golfchannelxdfthsryh/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/4Xcqdofghuighhufge/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://mediaserver.abnvideos.com/streams/abnurdu.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen3.aynaott.com/m94BZDYb/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://247wlive.foxweather.com/stream/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://jukin-weatherspy-2-in.samsung.wurl.tv/playlist.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/fox5/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen3.aynaott.com/34fJSjZP/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen3.aynaott.com/dbbcY6NG/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen3.aynaott.com/jTqkTE8W/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://4397879b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWRlX0ZJRkFQbHVzR2VybWFuX0hMUw/playlist.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen3.aynaott.com/Zht5VqBb/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen3.aynaott.com/7mm4pwCy/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen6.aynaott.com/talkSPORT/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://tvsen3.aynaott.com/u3NjUrny/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "TSN 1",
-    "url": "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "T Sports HD",
-    "url": "https://tvsen5.aynaott.com/TndtrtnuAfsdg/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "T Sports HD",
-    "url": "https://tvsen5.aynaott.com/Tndtrtnudrnur/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "PTV Sports",
-    "url": "https://tvsen5.aynaott.com/kP9vX2mZ7qL5/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "Xtrem Sports",
-    "url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "Sports First TV",
-    "url": "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "ATN Bangla",
-    "url": "https://tvsen5.aynaott.com/xftyxmxymnmAF/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "IQRA Bangla",
-    "url": "https://tvsen5.aynaott.com/iqrabangla/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "IQRA Bangla",
-    "url": "https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "Channel I",
-    "url": "https://tvsen6.aynaott.com/FNHpYdAfsdrhgAdfsw/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "NTV",
-    "url": "https://tvsen5.aynaott.com/xV4jEfdbtundrdfty/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "Bangla Vision",
-    "url": "https://tvsen5.aynaott.com/tgUzrtunAFgd/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "RTV",
-    "url": "https://tvsen5.aynaott.com/ba47dHpDk3Sesdy/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "ETV",
-    "url": "https://tvsen6.aynaott.com/y4mEVZNAAGbbZX/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "Ekattor TV",
-    "url": "https://tvsen6.aynaott.com/EWDrV5QskaAdf/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "Jamuna TV",
-    "url": "https://tvsen6.aynaott.com/KGdZEdA7qzsdtjAd/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "News 24 BD",
-    "url": "https://tvsen6.aynaott.com/dsrhshRAfAvfsde/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "DBC News",
-    "url": "https://tvsen6.aynaott.com/pF66TkzxfnunSFSdS/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "ATN News",
-    "url": "https://tvsen6.aynaott.com/da6WMXAksrtyhFg/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "Asian TV",
-    "url": "https://tvsen6.aynaott.com/pKb5kxftjhdfhAf/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "Desh TV",
-    "url": "https://tvsen6.aynaott.com/ryFkXfhmSFDfggA/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "Boishakhi TV",
-    "url": "https://tvsen6.aynaott.com/AfafgAdoetRtWZM57/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "Mohona TV",
-    "url": "https://tvsen6.aynaott.com/tnuxfnunffynyunudn/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "NEXUS TV",
-    "url": "https://tvsen6.aynaott.com/xdfhdjhfjjAAAFGSDGG/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "Bijoy TV",
-    "url": "https://tvsen6.aynaott.com/N8XfbsdhsdhAD/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "My TV",
-    "url": "https://tvsen6.aynaott.com/XMpHxfjAShSDg/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "Ananda TV",
-    "url": "https://tvsen6.aynaott.com/LeUAsthsyhAsdfdBf/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "Sangeet Bangla",
-    "url": "https://tvsen6.aynaott.com/hT5jHczt/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "Khushboo",
-    "url": "https://tvsen6.aynaott.com/mzwbzfZ4/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "Republic TV Bharat",
-    "url": "https://tvsen6.aynaott.com/faGd3tuq/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "9X Tashan",
-    "url": "https://tvsen6.aynaott.com/sMqhLN6n/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "Goldmines",
-    "url": "https://tvsen3.aynaott.com/VamXuQH8/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "Dangal 2",
-    "url": "https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "Shemaroo TV",
-    "url": "https://tvsen3.aynaott.com/27jCLCUX/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "News 1 India",
-    "url": "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "Taaza TV",
-    "url": "https://tvsen3.aynaott.com/yRMLky2j/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "Manoranjan TV",
-    "url": "https://tvsen6.aynaott.com/vhu6qz5Nsd/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "YTV",
-    "url": "https://tvsen6.aynaott.com/ytv/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "YTV",
-    "url": "https://tvsen3.aynaott.com/uYpFg3RV/index.m3u8",
-    "seed": false,
-    "alive": false,
-    "status": 404,
-    "reason": "http_error"
-  },
-  {
-    "name": "World War TV",
-    "url": "https://aenetworks-worldwartv-rakuten.amagi.tv/playlist.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
-    "name": "BBC News",
-    "url": "https://tvsen7.aynaott.com/BBCNews/index.m3u8",
-    "seed": false,
-    "alive": true,
-    "status": 200,
-    "reason": "ok"
-  },
-  {
     "name": "Aljazeera News",
     "url": "https://tvsen5.aynaott.com/euNaV2R5/index.m3u8",
     "seed": false,
@@ -1144,16 +56,104 @@
     "reason": "ok"
   },
   {
-    "name": "Golf Channel",
-    "url": "https://tvsen6.aynaott.com/golfchanAFvgsgADf/index.m3u8",
+    "name": "Ananda TV",
+    "url": "https://tvsen6.aynaott.com/LeUAsthsyhAsdfdBf/index.m3u8",
     "seed": false,
     "alive": true,
     "status": 200,
     "reason": "ok"
   },
   {
-    "name": "Somoy TV",
-    "url": "https://tvsen6.aynaott.com/4XcqdofghuAsdsdfS/index.m3u8",
+    "name": "Asian TV",
+    "url": "https://tvsen6.aynaott.com/pKb5kxftjhdfhAf/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "ATN Bangla",
+    "url": "https://tvsen5.aynaott.com/xftyxmxymnmAF/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "ATN News",
+    "url": "https://tvsen6.aynaott.com/da6WMXAksrtyhFg/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Bangla Vision",
+    "url": "https://tvsen5.aynaott.com/tgUzrtunAFgd/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "BBC News",
+    "url": "https://tvsen7.aynaott.com/BBCNews/index.m3u8",
+    "seed": false,
+    "alive": false,
+    "status": 404,
+    "reason": "http_error"
+  },
+  {
+    "name": "Bijoy TV",
+    "url": "https://tvsen6.aynaott.com/N8XfbsdhsdhAD/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Boishakhi TV",
+    "url": "https://tvsen6.aynaott.com/AfafgAdoetRtWZM57/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Channel I",
+    "url": "https://tvsen6.aynaott.com/FNHpYdAfsdrhgAdfsw/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "DBC News",
+    "url": "https://tvsen6.aynaott.com/pF66TkzxfnunSFSdS/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Desh TV",
+    "url": "https://tvsen6.aynaott.com/ryFkXfhmSFDfggA/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Ekattor TV",
+    "url": "https://tvsen6.aynaott.com/EWDrV5QskaAdf/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "ETV",
+    "url": "https://tvsen6.aynaott.com/y4mEVZNAAGbbZX/index.m3u8",
     "seed": false,
     "alive": true,
     "status": 200,
@@ -1168,8 +168,136 @@
     "reason": "ok"
   },
   {
-    "name": "USA TV",
-    "url": "https://tvsen7.aynaott.com/USA/index.m3u8",
+    "name": "Golf Channel",
+    "url": "https://tvsen6.aynaott.com/golfchanAFvgsgADf/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "IQRA Bangla",
+    "url": "https://tvsen5.aynaott.com/iqrabangla/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Jamuna TV",
+    "url": "https://tvsen6.aynaott.com/KGdZEdA7qzsdtjAd/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Khushboo",
+    "url": "https://tvsen6.aynaott.com/mzwbzfZ4/index.m3u8",
+    "seed": false,
+    "alive": false,
+    "status": 404,
+    "reason": "http_error"
+  },
+  {
+    "name": "Manoranjan TV",
+    "url": "https://tvsen6.aynaott.com/vhu6qz5Nsd/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Mohona TV",
+    "url": "https://tvsen6.aynaott.com/tnuxfnunffynyunudn/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "My TV",
+    "url": "https://tvsen6.aynaott.com/XMpHxfjAShSDg/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "News 24 BD",
+    "url": "https://tvsen6.aynaott.com/dsrhshRAfAvfsde/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "NEXUS TV",
+    "url": "https://tvsen6.aynaott.com/xdfhdjhfjjAAAFGSDGG/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "NTV",
+    "url": "https://tvsen5.aynaott.com/xV4jEfdbtundrdfty/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "PTV Sports",
+    "url": "https://tvsen5.aynaott.com/kP9vX2mZ7qL5/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "RTV",
+    "url": "https://tvsen5.aynaott.com/ba47dHpDk3Sesdy/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Shemaroo TV",
+    "url": "https://tvsen3.aynaott.com/27jCLCUX/index.m3u8",
+    "seed": false,
+    "alive": false,
+    "status": 404,
+    "reason": "http_error"
+  },
+  {
+    "name": "Somoy TV",
+    "url": "https://tvsen6.aynaott.com/4XcqdofghuAsdsdfS/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Sports First TV",
+    "url": "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "T Sports HD",
+    "url": "https://tvsen5.aynaott.com/TndtrtnuAfsdg/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Taaza TV",
+    "url": "https://tvsen3.aynaott.com/yRMLky2j/index.m3u8",
     "seed": false,
     "alive": true,
     "status": 200,
@@ -1184,47 +312,471 @@
     "reason": "ok"
   },
   {
-    "name": "Live Tv",
-    "url": "https://vods2.aynascope.net/vod/bangla/drama/gseries/2025/Megh_Na_Chaitei_Bristi_(2025).mp4/index.m3u8",
+    "name": "G-Series Drama",
+    "url": "https://vods2.aynaott.com/gseriesDrama/index.m3u8",
     "seed": false,
-    "alive": false,
-    "status": 0,
-    "reason": "ConnectTimeout"
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
   },
   {
-    "name": "Live Tv",
-    "url": "https://vods2.aynascope.net/vod/bangla/drama/gseries/exclusive/Sweet_Crush/Sweet_Crush_full_drama.mp4/index.m3u8",
+    "name": "India Today / Live",
+    "url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/eea68b79-bfe2-451e-a227-d637a5b9548a/manifest.m3u8",
     "seed": false,
-    "alive": false,
-    "status": 0,
-    "reason": "ConnectTimeout"
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
   },
   {
-    "name": "Live Tv",
-    "url": "https://vods2.aynascope.net/vod/bangla/drama/gseries/exclusive/Poroma_Sundori/Poroma_Sundori_(2026).mp4/index.m3u8",
+    "name": "Sports Channel",
+    "url": "https://tvsen3.aynaott.com/wpa56Uk3/index.m3u8",
     "seed": false,
-    "alive": false,
-    "status": 0,
-    "reason": "ConnectTimeout"
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
   },
   {
-    "name": "Live Tv",
-    "url": "https://vods2.aynascope.net/vod/bangla/drama/gseries/2026/Chawa_Pawa_(2026).mp4/index.m3u8",
+    "name": "Sports One",
+    "url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
     "seed": false,
-    "alive": false,
-    "status": 0,
-    "reason": "ConnectTimeout"
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
   },
   {
-    "name": "Live Tv",
-    "url": "https://vods2.aynascope.net/vod/bangla/drama/gseries/exclusive/Songsar_Amar_Bhalo_Lage_Na/Ayna_Full_Drama_mini.mp4/index.m3u8",
+    "name": "Wise TV",
+    "url": "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8",
     "seed": false,
-    "alive": false,
-    "status": 0,
-    "reason": "ConnectTimeout"
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
   },
   {
-    "name": "Live Tv",
+    "name": "beIN Sports",
+    "url": "https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Sports Live",
+    "url": "https://tvsen3.aynaott.com/z24qLsqV/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Sports HD",
+    "url": "https://tvsen5.aynaott.com/drtnsxursudrttnmnmftjtjk/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live Sports",
+    "url": "https://tvsen6.aynaott.com/dzxhhhbsdgtuiolui/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live TV",
+    "url": "https://tvsen5.aynaott.com/tK2BNdfsdfsdf/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live TV",
+    "url": "https://tvsen6.aynaott.com/fbgZdfyjudjdj/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live TV",
+    "url": "https://tvsen6.aynaott.com/ebbynsyhdbxcfgxfgj/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live TV",
+    "url": "https://tvsen6.aynaott.com/Wef2Vaevlignobggyul/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live TV",
+    "url": "https://tvsen6.aynaott.com/rELXJLYUFGULIKBHBkdu/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live TV",
+    "url": "https://tvsen6.aynaott.com/serrhsrhnhnmm5LsyD4t/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live TV",
+    "url": "https://tvsen6.aynaott.com/y0q9eFAuquAfgjxdfhdhh/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live TV",
+    "url": "https://tvsen6.aynaott.com/TjGR1cgnhxfhxfgnfgnj/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Thikana TV",
+    "url": "https://5dd3981940faa.streamlock.net:443/thikanatv/thikanatv/playlist.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "IO TV Bangla",
+    "url": "https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9banaen8yq/liveabr/playlist.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Kolkata TV",
+    "url": "https://tvsen6.aynaott.com/kolkatatv/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Rongeen TV",
+    "url": "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live Stream",
+    "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Bangla Live",
+    "url": "https://live-bangla.akamaized.net/liveabr/playlist.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live TV",
+    "url": "https://tvsen6.aynaott.com/3Cb2WLFz/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "India Today / Live",
+    "url": "https://feeds.intoday.in/hltapps/api/master.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live TV",
+    "url": "https://tvsen6.aynaott.com/CiPT1VTG8bVekeAZiibd/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live TV",
+    "url": "https://tvsen3.aynaott.com/5CGfPvGp/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live TV",
+    "url": "https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Hindi Movies",
+    "url": "https://vods2.aynaott.com/hindimovies/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "CNN",
+    "url": "https://tvsen6.aynaott.com/cnndrhzdrhdhhbg/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Al Jazeera",
+    "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live News",
+    "url": "https://tvsen6.aynaott.com/Qq3s5WR2/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "CP24",
+    "url": "https://tvsen6.aynaott.com/cp24zsdertdjuzsderjzj/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Bloomberg TV",
+    "url": "https://tvsen6.aynaott.com/bloombergtv/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "ABC News",
+    "url": "https://tvsen6.aynaott.com/ABCxzdsdNews/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live News",
+    "url": "https://tvsen6.aynaott.com/xdhsjujhxdjujzsrtu/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Sky News",
+    "url": "https://tvsen5.aynaott.com/skynews/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Fox News",
+    "url": "https://tvsen6.aynaott.com/foxnewszsderh/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "MSNBC",
+    "url": "https://tvsen6.aynaott.com/msnbcxfdsthsdth/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "MTV",
+    "url": "https://tvsen6.aynaott.com/mtv/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live Feed",
+    "url": "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Fox Business",
+    "url": "https://tvsen6.aynaott.com/foxbusinesszdhhdhd/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "TNT Sport 1",
+    "url": "https://tvsen5.aynaott.com/asdfadsf/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "NFL Network",
+    "url": "https://tvsen6.aynaott.com/nflftrjxjkfykjk/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Cricket Gold",
+    "url": "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "ABN Urdu",
+    "url": "https://mediaserver.abnvideos.com/streams/abnurdu.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "AccuWeather",
+    "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Fox Weather",
+    "url": "https://247wlive.foxweather.com/stream/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "WeatherSpy",
+    "url": "https://jukin-weatherspy-2-in.samsung.wurl.tv/playlist.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live TV",
+    "url": "https://tvsen3.aynaott.com/jTqkTE8W/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "India Today / Live",
+    "url": "https://4397879b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWRlX0ZJRkFQbHVzR2VybWFuX0hMUw/playlist.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Live TV",
+    "url": "https://tvsen3.aynaott.com/7mm4pwCy/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "NTV UK",
+    "url": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Deepto TV",
+    "url": "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "USA TV",
+    "url": "https://tvsen7.aynaott.com/USA/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "World War TV",
+    "url": "https://aenetworks-worldwartv-rakuten.amagi.tv/playlist.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Xtrem Sports",
+    "url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "YTV",
+    "url": "https://tvsen6.aynaott.com/ytv/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Ravc7Gpczpxk",
     "url": "https://tvsen5.aynaott.com/Ravc7gPCZpxk/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1232,7 +784,15 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Kajlsd57Jnzxyo",
+    "url": "https://tvsen6.aynaott.com/kajlsd57jnzxyo/index.m3u8",
+    "seed": false,
+    "alive": false,
+    "status": 404,
+    "reason": "http_error"
+  },
+  {
+    "name": "Oprebxlqj2Hfypcxtjba",
     "url": "https://tvsen6.aynaott.com/opREbXLqJ2HFYPCXTJBa/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1240,7 +800,7 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Aqlytpfxtjm5X7Zj7Asm",
     "url": "https://tvsen6.aynaott.com/AQLYTPfXtjm5x7zj7AsM/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1248,7 +808,7 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Tv8Mb2Zp7Rx4Kl1W",
     "url": "https://tvsen6.aynaott.com/tV8mB2zP7rX4kL1w/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1256,7 +816,7 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "1701.M3U8",
     "url": "https://owrcovcrpy.gpcdn.net/bpk-tv/1710/output/1701.m3u8",
     "seed": false,
     "alive": false,
@@ -1264,7 +824,15 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "Ht5Jhczt",
+    "url": "https://tvsen6.aynaott.com/hT5jHczt/index.m3u8",
+    "seed": false,
+    "alive": false,
+    "status": 404,
+    "reason": "http_error"
+  },
+  {
+    "name": "Qrhda6Ax",
     "url": "https://tvsen5.aynaott.com/qRHda6ax/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1272,7 +840,7 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Dppnxp9R",
     "url": "https://tvsen6.aynaott.com/DpPnXP9r/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1280,7 +848,7 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Assamtalks",
     "url": "https://tvsen7.aynaott.com/AssamTalks/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1288,7 +856,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "Xehy3Zqz",
     "url": "https://tvsen6.aynaott.com/Xehy3ZqZ/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1296,7 +864,7 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Xjkx3Eud",
     "url": "https://tvsen6.aynaott.com/xjkX3euD/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1304,7 +872,7 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Colorshd.M3U8",
     "url": "https://d1g8wgjurz8via.cloudfront.net/bpk-tv/ColorsHD/default/ColorsHD.m3u8",
     "seed": false,
     "alive": false,
@@ -1312,7 +880,15 @@
     "reason": "ConnectionError"
   },
   {
-    "name": "Live Tv",
+    "name": "Fagd3Tuq",
+    "url": "https://tvsen6.aynaott.com/faGd3tuq/index.m3u8",
+    "seed": false,
+    "alive": false,
+    "status": 404,
+    "reason": "http_error"
+  },
+  {
+    "name": "Hindikhabar",
     "url": "https://tvsen7.aynaott.com/HindiKhabar/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1320,7 +896,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "H5Aegvsjindex.M3U8",
     "url": "https://tvsen6.aynaott.com/H5aeGVSjindex.m3u8",
     "seed": false,
     "alive": false,
@@ -1328,7 +904,15 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "Smqhln6N",
+    "url": "https://tvsen6.aynaott.com/sMqhLN6n/index.m3u8",
+    "seed": false,
+    "alive": false,
+    "status": 404,
+    "reason": "http_error"
+  },
+  {
+    "name": "Ydvf4Ppw",
     "url": "https://tvsen3.aynaott.com/Ydvf4ppw/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1336,7 +920,23 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Vamxuqh8",
+    "url": "https://tvsen3.aynaott.com/VamXuQH8/index.m3u8",
+    "seed": false,
+    "alive": false,
+    "status": 404,
+    "reason": "http_error"
+  },
+  {
+    "name": "55Xnrldf",
+    "url": "https://tvsen6.aynaott.com/55xNrLdf/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Vg7Wpj7E",
     "url": "https://tvsen3.aynaott.com/vG7Wpj7e/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1344,7 +944,23 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "8Kfzvbys",
+    "url": "https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Qpng4Ljk",
+    "url": "https://tvsen3.aynaott.com/qPNg4LJK/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "F4Z6Es8E",
     "url": "https://tvsen6.aynascope.com/F4Z6es8E/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1352,7 +968,7 @@
     "reason": "ConnectionError"
   },
   {
-    "name": "Live Tv",
+    "name": "U2Vhufwf",
     "url": "https://tvsen3.aynaott.com/u2VhUFwF/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1360,7 +976,23 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Tavfw58T",
+    "url": "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8",
+    "seed": false,
+    "alive": false,
+    "status": 404,
+    "reason": "http_error"
+  },
+  {
+    "name": "P2Hjvfhv",
+    "url": "https://tvsen3.aynaott.com/P2hjvFHV/index.m3u8",
+    "seed": false,
+    "alive": false,
+    "status": 404,
+    "reason": "http_error"
+  },
+  {
+    "name": "Jzt482Xq",
     "url": "https://tvsen3.aynaott.com/jzT482XQ/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1368,7 +1000,15 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "X9E6Bxg3",
+    "url": "https://tvsen3.aynaott.com/X9E6bxg3/index.m3u8",
+    "seed": false,
+    "alive": false,
+    "status": 404,
+    "reason": "http_error"
+  },
+  {
+    "name": "Cxpkeq8U",
     "url": "https://tvsen3.aynaott.com/cXpKEQ8U/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1376,15 +1016,15 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Zoom Playlist.M3U8",
     "url": "https://live.zoomnews.info/live/Zoom_playlist.m3u8",
     "seed": false,
     "alive": false,
-    "status": 0,
-    "reason": "ReadTimeout"
+    "status": 403,
+    "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "B4Uhitz",
     "url": "https://tvsen6.aynaott.com/B4UHitz/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1392,7 +1032,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "955Ad3298Db330B5Ee880C2C9E6F23A0.Sdp",
     "url": "https://jk3lz82elw79-hls-live.5centscdn.com/harPalGeo/955ad3298db330b5ee880c2c9e6f23a0.sdp/playlist.m3u8",
     "seed": false,
     "alive": false,
@@ -1400,7 +1040,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "Andtv",
     "url": "https://tvsen6.aynaott.com/AndTV/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1408,7 +1048,7 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Vhu6Qz5N",
     "url": "https://tvsen6.aynaott.com/vhu6qz5N/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1416,7 +1056,7 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Kgo 24X7 News.M3U8",
     "url": "https://content.uplynk.com/channel/ext/4413701bf5a1488db55b767f8ae9d4fa/kgo_24x7_news.m3u8",
     "seed": false,
     "alive": false,
@@ -1424,7 +1064,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "Trtworldhd",
     "url": "https://tvsen7.aynaott.com/TRTWorldHD/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1432,7 +1072,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "Lifetime",
     "url": "https://tvsen7.aynaott.com/lifetime/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1440,7 +1080,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "Bant1",
     "url": "https://edge.socialsmart.tv/naturaltv/bant1/playlist.m3u8",
     "seed": false,
     "alive": false,
@@ -1448,7 +1088,7 @@
     "reason": "SSLError"
   },
   {
-    "name": "Live Tv",
+    "name": "Tsn1",
     "url": "https://tvsen7.aynaott.com/tsn1/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1456,7 +1096,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "Tsn2",
     "url": "https://tvsen7.aynaott.com/tsn2/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1464,7 +1104,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "Tsn3",
     "url": "https://tvsen7.aynaott.com/tsn3/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1472,7 +1112,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "Shagor Backup",
     "url": "https://tvsen7.aynaott.com/shagor-backup/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1480,7 +1120,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "23",
     "url": "https://1nyaler.streamhostingcdn.top/stream/23/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1488,7 +1128,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "Espn",
     "url": "https://tvsen7.aynaott.com/espn/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1496,7 +1136,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "India Today / Live",
     "url": "https://linear-493.frequency.stream/dist/glewedtv/493/hls/master/playlist.m3u8",
     "seed": false,
     "alive": false,
@@ -1504,7 +1144,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "India Today / Live",
     "url": "https://cdn-6.pishow.tv/live/13/master.m3u8",
     "seed": false,
     "alive": false,
@@ -1512,7 +1152,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "Presstv 5 482",
     "url": "https://live.presstv.ir/hls/presstv_5_482/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1520,7 +1160,7 @@
     "reason": "ConnectionError"
   },
   {
-    "name": "Live Tv",
+    "name": "Chunklist.M3U8",
     "url": "https://dmieigthvllta.cdn.mgmlcdn.com/dubaitvht/smil:dubaitv.stream.smil/chunklist.m3u8",
     "seed": false,
     "alive": false,
@@ -1528,7 +1168,7 @@
     "reason": "ConnectionError"
   },
   {
-    "name": "Live Tv",
+    "name": "V9Nqpxrd",
     "url": "https://tvsen3.aynaott.com/v9NqPxRd/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1536,7 +1176,15 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "M94Bzdyb",
+    "url": "https://tvsen3.aynaott.com/m94BZDYb/index.m3u8",
+    "seed": false,
+    "alive": true,
+    "status": 200,
+    "reason": "ok"
+  },
+  {
+    "name": "Ngrp:Weather Loop.Stream All",
     "url": "https://distro001-gb-hls1-prd.delivery.skycdp.com/easel_cdn/ngrp:weather_loop.stream_all/playlist.m3u8",
     "seed": false,
     "alive": false,
@@ -1544,7 +1192,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "Cbs",
     "url": "https://tvsen7.aynaott.com/cbs/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1552,7 +1200,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "Timetv",
     "url": "https://tvsen7.aynaott.com/timetv/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1560,7 +1208,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "Vtvusa",
     "url": "https://tvsen7.aynaott.com/vtvusa/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1568,7 +1216,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "A4L7Tcqv",
     "url": "https://tvsen6.aynaott.com/a4L7Tcqv/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1576,7 +1224,7 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Giatv 209611",
     "url": "https://live20.bozztv.com/giatvplayout7/giatv-209611/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1584,7 +1232,15 @@
     "reason": "SSLError"
   },
   {
-    "name": "Live Tv",
+    "name": "Zht5Vqbb",
+    "url": "https://tvsen3.aynaott.com/Zht5VqBb/index.m3u8",
+    "seed": false,
+    "alive": false,
+    "status": 404,
+    "reason": "http_error"
+  },
+  {
+    "name": "Rxgdpyu5",
     "url": "https://tvsen3.aynaott.com/RxGdpyu5/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1592,7 +1248,7 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Andpictureshd",
     "url": "https://tvsen6.aynaott.com/andpictureshd/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1600,7 +1256,7 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Dhoom",
     "url": "https://tvsen6.aynaott.com/dhoom/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1608,7 +1264,7 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Qcrlps9V",
     "url": "https://tvsen3.aynaott.com/qCrLpS9v/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1616,7 +1272,7 @@
     "reason": "ReadTimeout"
   },
   {
-    "name": "Live Tv",
+    "name": "Disney",
     "url": "https://tvsen7.aynaott.com/disney/index.m3u8",
     "seed": false,
     "alive": false,
@@ -1624,7 +1280,7 @@
     "reason": "http_error"
   },
   {
-    "name": "Live Tv",
+    "name": "Dubaisports1",
     "url": "https://tvsen6.aynaott.com/dubaisports1/index.m3u8",
     "seed": false,
     "alive": false,
