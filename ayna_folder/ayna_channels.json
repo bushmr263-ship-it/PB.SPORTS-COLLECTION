@@ -5,9 +5,9 @@
     "group": "SPORTS",
     "url": "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8",
     "urls": [
+      "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8",
       "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8",
       "https://tvsen6.aynaott.com/55xNrLdf/index.m3u8",
-      "https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8",
       "https://mediaserver.abnvideos.com/streams/abnurdu.m3u8",
       "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8",
       "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
@@ -28,13 +28,11 @@
       "https://tvsen6.aynaott.com/serrhsrhnhnmm5LsyD4t/index.m3u8",
       "https://tvsen6.aynaott.com/y0q9eFAuquAfgjxdfhdhh/index.m3u8",
       "https://tvsen6.aynaott.com/TjGR1cgnhxfhxfgnfgnj/index.m3u8",
-      "https://tvsen6.aynaott.com/3Cb2WLFz/index.m3u8",
       "https://tvsen6.aynaott.com/CiPT1VTG8bVekeAZiibd/index.m3u8",
       "https://tvsen3.aynaott.com/5CGfPvGp/index.m3u8",
       "https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8",
       "https://tvsen3.aynaott.com/jTqkTE8W/index.m3u8",
       "https://tvsen3.aynaott.com/7mm4pwCy/index.m3u8",
-      "https://tvsen3.aynaott.com/m94BZDYb/index.m3u8",
       "https://tvsen6.aynaott.com/msnbcxfdsthsdth/index.m3u8",
       "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8",
       "https://tvsen3.aynaott.com/qPNg4LJK/index.m3u8",
@@ -43,25 +41,16 @@
       "https://tvsen3.aynaott.com/z24qLsqV/index.m3u8",
       "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
       "https://jukin-weatherspy-2-in.samsung.wurl.tv/playlist.m3u8",
-      "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8"
+      "https://tvsen5.aynaott.com/tsn1/index.m3u8"
     ]
   },
   {
-    "slug": "willow-tv",
-    "name": "Willow TV",
+    "slug": "tsn-2",
+    "name": "TSN 2",
     "group": "SPORTS",
-    "url": "https://tvsen7.aynaott.com/sdnrbyyyysdf/index.m3u8",
+    "url": "https://tvsen5.aynaott.com/tsn2/index.m3u8",
     "urls": [
-      "https://tvsen7.aynaott.com/sdnrbyyyysdf/index.m3u8"
-    ]
-  },
-  {
-    "slug": "willow-sports-2",
-    "name": "Willow Sports 2",
-    "group": "SPORTS",
-    "url": "https://tvsen7.aynaott.com/sdruntsAFfgg/index.m3u8",
-    "urls": [
-      "https://tvsen7.aynaott.com/sdruntsAFfgg/index.m3u8"
+      "https://tvsen5.aynaott.com/tsn2/index.m3u8"
     ]
   },
   {
@@ -79,7 +68,6 @@
     "group": "SPORTS",
     "url": "https://tvsen5.aynaott.com/TndtrtnuAfsdg/index.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/Tndtrtnudrnurtmu/index.m3u8",
       "https://tvsen5.aynaott.com/TndtrtnuAfsdg/index.m3u8"
     ]
   },
@@ -89,7 +77,6 @@
     "group": "SPORTS",
     "url": "https://tvsen5.aynaott.com/kP9vX2mZ7qL5/index.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/kP9vX2mZ7qL5wN3t/index.m3u8",
       "https://tvsen5.aynaott.com/kP9vX2mZ7qL5/index.m3u8"
     ]
   },
@@ -311,15 +298,6 @@
     ]
   },
   {
-    "slug": "channel-9",
-    "name": "Channel 9",
-    "group": "BANGLA",
-    "url": "https://tvsen6.aynaott.com/kajlsd57jnzxyo/index.m3u8",
-    "urls": [
-      "https://tvsen6.aynaott.com/kajlsd57jnzxyo/index.m3u8"
-    ]
-  },
-  {
     "slug": "bangla-tv",
     "name": "Bangla TV",
     "group": "BANGLA",
@@ -411,24 +389,6 @@
     ]
   },
   {
-    "slug": "sangeet-bangla",
-    "name": "Sangeet Bangla",
-    "group": "INDIAN BANGLA",
-    "url": "https://tvsen6.aynaott.com/hT5jHczt/index.m3u8",
-    "urls": [
-      "https://tvsen6.aynaott.com/hT5jHczt/index.m3u8"
-    ]
-  },
-  {
-    "slug": "colors-bangla",
-    "name": "Colors Bangla",
-    "group": "INDIAN BANGLA",
-    "url": "https://tvsen5.aynaott.com/u3LkNQ7UHhFX/index.m3u8",
-    "urls": [
-      "https://tvsen5.aynaott.com/u3LkNQ7UHhFX/index.m3u8"
-    ]
-  },
-  {
     "slug": "kolkata-tv",
     "name": "kolkata TV",
     "group": "INDIAN BANGLA",
@@ -462,33 +422,6 @@
     "url": "https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9banaen8yq/liveabr/playlist.m3u8",
     "urls": [
       "https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9banaen8yq/liveabr/playlist.m3u8"
-    ]
-  },
-  {
-    "slug": "bharat-samachar",
-    "name": "Bharat Samachar",
-    "group": "HINDI",
-    "url": "https://tvsen3.aynaott.com/m94BZDYb/index.m3u8",
-    "urls": [
-      "https://tvsen3.aynaott.com/m94BZDYb/index.m3u8"
-    ]
-  },
-  {
-    "slug": "network-10",
-    "name": "Network 10",
-    "group": "HINDI",
-    "url": "https://tvsen6.aynaott.com/3Cb2WLFz/index.m3u8",
-    "urls": [
-      "https://tvsen6.aynaott.com/3Cb2WLFz/index.m3u8"
-    ]
-  },
-  {
-    "slug": "republic-tv-bharat",
-    "name": "Republic TV Bharat",
-    "group": "HINDI",
-    "url": "https://tvsen6.aynaott.com/faGd3tuq/index.m3u8",
-    "urls": [
-      "https://tvsen6.aynaott.com/faGd3tuq/index.m3u8"
     ]
   },
   {
@@ -548,15 +481,6 @@
     ]
   },
   {
-    "slug": "dangal-2",
-    "name": "Dangal 2",
-    "group": "HINDI",
-    "url": "https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8",
-    "urls": [
-      "https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8"
-    ]
-  },
-  {
     "slug": "dangal",
     "name": "Dangal",
     "group": "HINDI",
@@ -593,48 +517,12 @@
     ]
   },
   {
-    "slug": "b4u-kadak",
-    "name": "B4U Kadak",
-    "group": "HINDI",
-    "url": "https://tvsen3.aynaott.com/X9E6bxg3/index.m3u8",
-    "urls": [
-      "https://tvsen3.aynaott.com/X9E6bxg3/index.m3u8"
-    ]
-  },
-  {
-    "slug": "taaza-tv",
-    "name": "Taaza TV",
-    "group": "HINDI",
-    "url": "https://tvsen3.aynaott.com/yRMLky2j/index.m3u8",
-    "urls": [
-      "https://tvsen3.aynaott.com/yRMLky2j/index.m3u8"
-    ]
-  },
-  {
     "slug": "manoranjan-tv",
     "name": "Manoranjan TV",
     "group": "HINDI",
     "url": "https://tvsen6.aynaott.com/vhu6qz5Nsd/index.m3u8",
     "urls": [
       "https://tvsen6.aynaott.com/vhu6qz5Nsd/index.m3u8"
-    ]
-  },
-  {
-    "slug": "discovery-hd",
-    "name": "Discovery HD",
-    "group": "DOCUMENTARY",
-    "url": "https://tvsen3.aynaott.com/Zht5VqBb/index.m3u8",
-    "urls": [
-      "https://tvsen3.aynaott.com/Zht5VqBb/index.m3u8"
-    ]
-  },
-  {
-    "slug": "hbo",
-    "name": "HBO",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen7.aynaott.com/hbo/index.m3u8",
-    "urls": [
-      "https://tvsen7.aynaott.com/hbo/index.m3u8"
     ]
   },
   {
@@ -653,15 +541,6 @@
     "url": "https://aenetworks-worldwartv-rakuten.amagi.tv/playlist.m3u8",
     "urls": [
       "https://aenetworks-worldwartv-rakuten.amagi.tv/playlist.m3u8"
-    ]
-  },
-  {
-    "slug": "bbc-news",
-    "name": "BBC News",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen7.aynaott.com/BBCNews/index.m3u8",
-    "urls": [
-      "https://tvsen7.aynaott.com/BBCNews/index.m3u8"
     ]
   },
   {
@@ -899,15 +778,6 @@
     ]
   },
   {
-    "slug": "cbs-tv",
-    "name": "CBS TV",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen3.aynaott.com/34fJSjZP/index.m3u8",
-    "urls": [
-      "https://tvsen3.aynaott.com/34fJSjZP/index.m3u8"
-    ]
-  },
-  {
     "slug": "usa-tv",
     "name": "USA TV",
     "group": "BANGLA",
@@ -962,22 +832,21 @@
     ]
   },
   {
-    "slug": "hbo-2",
-    "name": "HBO 2",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen7.aynaott.com/hbo2/index.m3u8",
-    "urls": [
-      "https://tvsen3.aynaott.com/u3NjUrny/index.m3u8",
-      "https://tvsen7.aynaott.com/hbo2/index.m3u8"
-    ]
-  },
-  {
     "slug": "test-live-tv",
     "name": "Test Live TV",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
     "url": "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8",
     "urls": [
       "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8"
+    ]
+  },
+  {
+    "slug": "disney-channel",
+    "name": "Disney Channel",
+    "group": "CARTOON",
+    "url": "https://tvsen5.aynaott.com/disney/index.m3u8",
+    "urls": [
+      "https://tvsen5.aynaott.com/disney/index.m3u8"
     ]
   },
   {
