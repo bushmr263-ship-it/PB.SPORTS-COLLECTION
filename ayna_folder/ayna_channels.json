@@ -34,6 +34,7 @@
     "group": "SPORTS",
     "url": "https://tvsen5.aynaott.com/TndtrtnuAfsdg/index.m3u8",
     "urls": [
+      "https://tvsen5.aynaott.com/Tndtrtnudrnurtmu/index.m3u8",
       "https://tvsen5.aynaott.com/TndtrtnuAfsdg/index.m3u8"
     ]
   },
@@ -43,6 +44,7 @@
     "group": "SPORTS",
     "url": "https://tvsen5.aynaott.com/kP9vX2mZ7qL5/index.m3u8",
     "urls": [
+      "https://tvsen5.aynaott.com/kP9vX2mZ7qL5wN3t/index.m3u8",
       "https://tvsen5.aynaott.com/kP9vX2mZ7qL5/index.m3u8"
     ]
   },
@@ -77,11 +79,11 @@
     "slug": "sports-first-tv",
     "name": "Sports First TV",
     "group": "SPORTS",
-    "url": "https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8",
+    "url": "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8",
     "urls": [
+      "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8",
       "https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8",
-      "https://tvsen6.aynaott.com/sportsfirsttv/index.m3u8",
-      "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8"
+      "https://tvsen6.aynaott.com/sportsfirsttv/index.m3u8"
     ]
   },
   {
@@ -443,7 +445,7 @@
     "slug": "travelxp",
     "name": "Travelxp",
     "group": "DOCUMENTARY",
-    "url": "https://tvsen6.aynaott.com/travelxp/playlist.m3u8",
+    "url": "https://tvsen6.aynaott.com/travelxp/index.m3u8",
     "urls": [
       "https://tvsen6.aynaott.com/travelxp/playlist.m3u8",
       "https://tvsen6.aynaott.com/travelxp/index.m3u8"
@@ -628,6 +630,15 @@
     "url": "https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8",
     "urls": [
       "https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8"
+    ]
+  },
+  {
+    "slug": "hindi-movie-classic-24",
+    "name": "Hindi Movie Classic 24",
+    "group": "HINDI",
+    "url": "https://vods2.aynaott.com/hindimovies/index.m3u8",
+    "urls": [
+      "https://vods2.aynaott.com/hindimovies/index.m3u8"
     ]
   },
   {
@@ -855,6 +866,15 @@
     "url": "https://tvsen5.aynaott.com/disney/index.m3u8",
     "urls": [
       "https://tvsen5.aynaott.com/disney/index.m3u8"
+    ]
+  },
+  {
+    "slug": "drama-24",
+    "name": "Drama 24",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "url": "https://vods2.aynaott.com/gseriesDrama/index.m3u8",
+    "urls": [
+      "https://vods2.aynaott.com/gseriesDrama/index.m3u8"
     ]
   },
   {

@@ -6,9 +6,9 @@ https://tvsen5.aynaott.com/tsn2/index.m3u8  https://tvsen5.aynaott.com/tsn2/play
 #EXTINF:-1 group-title="SPORTS",TNT Sport 1
 https://tvsen5.aynaott.com/asdfadsf/index.m3u8
 #EXTINF:-1 group-title="SPORTS",T Sports HD
-https://tvsen5.aynaott.com/TndtrtnuAfsdg/index.m3u8
+https://tvsen5.aynaott.com/Tndtrtnudrnurtmu/index.m3u8  https://tvsen5.aynaott.com/TndtrtnuAfsdg/index.m3u8
 #EXTINF:-1 group-title="SPORTS",PTV Sports
-https://tvsen5.aynaott.com/kP9vX2mZ7qL5/index.m3u8
+https://tvsen5.aynaott.com/kP9vX2mZ7qL5wN3t/index.m3u8  https://tvsen5.aynaott.com/kP9vX2mZ7qL5/index.m3u8
 #EXTINF:-1 group-title="SPORTS",Bein Sports 1
 https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8
 #EXTINF:-1 group-title="SPORTS",Cricket Gold
@@ -16,7 +16,7 @@ https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8
 #EXTINF:-1 group-title="SPORTS",Xtrem Sports
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8
 #EXTINF:-1 group-title="SPORTS",Sports First TV
-https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8  https://tvsen6.aynaott.com/sportsfirsttv/index.m3u8  https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8
+https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8  https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8  https://tvsen6.aynaott.com/sportsfirsttv/index.m3u8
 #EXTINF:-1 group-title="SPORTS",Goal TV
 https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8
 #EXTINF:-1 group-title="BANGLA",Channel I
@@ -137,6 +137,8 @@ https://tvsen6.aynaott.com/TaVfw58T/index.m3u8
 https://tvsen3.aynaott.com/yRMLky2j/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Dhinchaak
 https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8
+#EXTINF:-1 group-title="HINDI",Hindi Movie Classic 24
+https://vods2.aynaott.com/hindimovies/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",CP 24
 https://tvsen6.aynaott.com/cp24zsdertdjuzsderjzj/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Bloomberg TV
@@ -187,6 +189,8 @@ https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxI
 https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8
 #EXTINF:-1 group-title="CARTOON",Disney Channel
 https://tvsen5.aynaott.com/disney/index.m3u8
+#EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Drama 24
+https://vods2.aynaott.com/gseriesDrama/index.m3u8
 #EXTINF:-1 group-title="SPORTS",Sports Fishing TV
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/eea68b79-bfe2-451e-a227-d637a5b9548a/manifest.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Animal Planet HD

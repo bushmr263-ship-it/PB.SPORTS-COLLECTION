@@ -99,7 +99,7 @@
     "slug": "sports-first-tv",
     "name": "Sports First TV",
     "group": "SPORTS",
-    "stream_url": "https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8"
+    "stream_url": "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8"
   },
   {
     "slug": "goal-tv",
@@ -543,7 +543,7 @@
     "slug": "travelxp",
     "name": "Travelxp",
     "group": "DOCUMENTARY",
-    "stream_url": "https://tvsen6.aynaott.com/travelxp/playlist.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/travelxp/index.m3u8"
   },
   {
     "slug": "hbo",
@@ -759,7 +759,7 @@
     "slug": "hindi-movie-classic-24",
     "name": "Hindi Movie Classic 24",
     "group": "HINDI",
-    "stream_url": ""
+    "stream_url": "https://vods2.aynaott.com/hindimovies/index.m3u8"
   },
   {
     "slug": "b4u-hitz",
@@ -1017,7 +1017,7 @@
     "slug": "drama-24",
     "name": "Drama 24",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": ""
+    "stream_url": "https://vods2.aynaott.com/gseriesDrama/index.m3u8"
   },
   {
     "slug": "sports-fishing-tv",
