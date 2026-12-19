@@ -46,6 +46,26 @@ HEADERS = {
     "Referer": "https://web.aynaott.com/",
 }
 
+SPORTS_PATH_HINTS = {
+    "tsn-1": ["tsn1/index.m3u8", "tsn1/playlist.m3u8"],
+    "tsn-2": ["tsn2/index.m3u8", "tsn2/playlist.m3u8"],
+    "tsn-3": ["tsn3/index.m3u8", "tsn3/playlist.m3u8"],
+    "espn": ["espn/index.m3u8", "espn/playlist.m3u8"],
+    "willow-tv": ["willow/index.m3u8", "willowtv/index.m3u8", "sdnrbyyyysdf/index.m3u8"],
+    "willow-sports-2": ["willow2/index.m3u8", "willowsports2/index.m3u8", "sdruntsAFfgg/index.m3u8"],
+    "tnt-sport-1": ["asdfadsf/index.m3u8", "tnt1/index.m3u8"],
+    "t-sports-hd": ["Tndtrtnudrnurtmu/index.m3u8", "tsports/index.m3u8"],
+    "ptv-sports": ["kP9vX2mZ7qL5wN3t/index.m3u8", "ptvsports/index.m3u8"],
+    "sportv": ["sportv/index.m3u8", "sportv1/index.m3u8"],
+    "bein-sports-1": ["bein1/index.m3u8", "beinsports1/index.m3u8"],
+    "bleav-football": ["bleav/index.m3u8", "bleavfootball/index.m3u8"],
+    "cricket-gold": ["M2W2UR49dmeKbZnmdRzN/index.m3u8", "cricketgold/index.m3u8"],
+    "fox-sports-1": ["fs1/index.m3u8", "foxsports1/index.m3u8"],
+    "fox-sports-2": ["fs2/index.m3u8", "foxsports2/index.m3u8"],
+    "dubai-sports-1": ["dubaisports1/index.m3u8", "dubaisports/index.m3u8"],
+    "dd-sports": ["ddsports/index.m3u8", "ddsports/playlist.m3u8"],
+}
+
 INITIAL_SPORTS_CATALOG = [
     {"slug": "tsn-1", "name": "TSN 1", "group": "SPORTS", "stream_url": ""},
     {"slug": "tsn-2", "name": "TSN 2", "group": "SPORTS", "stream_url": ""},
@@ -323,7 +343,7 @@ def is_alive_stream(url: str) -> bool:
 
   alive = False
   try:
-    r = _SESSION.get(url, timeout=5, stream=True)
+    r = _SESSION.get(url, timeout=6, stream=True)
     if 200 <= r.status_code < 400:
       chunk = b""
       for part in r.iter_content(chunk_size=1024):
@@ -480,26 +500,49 @@ def build_base_catalog_and_streams() -> tuple:
 
 
 def fetch_streams_for_channel(ch: dict) -> list:
-  page_url = f"{AYNA_BASE}/live-tvs/{ch['slug']}"
-  html = fetch_text(page_url, timeout=5)
-  if not html:
-    return []
+  slug = ch["slug"]
+  page_url = f"{AYNA_BASE}/live-tvs/{slug}"
+  html = fetch_text(page_url, timeout=6)
 
   stream_rx = re.compile(r'https?://[^\s"\'<>\\]+\.(?:m3u8|mpd)(?:\?[^\s"\'<>\\]*)?', re.IGNORECASE)
-  rows = []
+  candidates = []
   seen = set()
 
-  for raw_u in stream_rx.findall(html.replace("\\/", "/")):
-    for cand in expand_tvsen_mirrors(raw_u.strip()):
-      if cand and cand not in seen and is_alive_stream(cand):
-        seen.add(cand)
-        rows.append({
-            "slug": ch["slug"],
-            "name": ch["name"],
-            "group": ch["group"],
-            "url": cand,
-        })
+  def add_cand(u: str):
+    u = (u or "").strip()
+    if u and u not in seen:
+      seen.add(u)
+      candidates.append(u)
 
+  if ch.get("stream_url"):
+    for m in expand_tvsen_mirrors(ch["stream_url"]):
+      add_cand(m)
+
+  if html:
+    for raw_u in stream_rx.findall(html.replace("\\/", "/")):
+      for m in expand_tvsen_mirrors(raw_u):
+        add_cand(m)
+
+  for p in SPORTS_PATH_HINTS.get(slug, []):
+    p_clean = p.lstrip("/")
+    for srv in TVSEN_SERVERS:
+      add_cand(f"{srv}/{p_clean}")
+
+  rows = []
+  with ThreadPoolExecutor(max_workers=6) as sub_ex:
+    futs = {sub_ex.submit(is_alive_stream, u): u for u in candidates}
+    for fut in as_completed(futs):
+      u = futs[fut]
+      try:
+        if fut.result():
+          rows.append({
+              "slug": slug,
+              "name": ch["name"],
+              "group": ch["group"],
+              "url": u,
+          })
+      except Exception:
+        pass
   return rows
 
 
@@ -565,7 +608,6 @@ def attach_new_links_to_catalog(incoming_links: list, by_slug: dict, urls_by_slu
       if u not in urls_by_slug[best_slug]:
         urls_by_slug[best_slug].append(u)
         attached += 1
-        print(f"[AUTO-ATTACH] {target['name']} ({best_slug}) <- '{name or infer_name_from_url(u)}' [score={best_score}]", flush=True)
       target["stream_url"] = u
       if grp:
         target["group"] = grp
@@ -578,7 +620,6 @@ def attach_new_links_to_catalog(incoming_links: list, by_slug: dict, urls_by_slu
       by_slug[new_slug] = {"slug": new_slug, "name": new_name, "group": new_grp, "stream_url": u}
       urls_by_slug[new_slug] = [u]
       created += 1
-      print(f"[AUTO-NEW] {new_name} ({new_slug}) [{new_grp}] -> {u}", flush=True)
 
   print(f"[AUTO-SUMMARY] Attached to existing: {attached} | New channels added: {created}", flush=True)
   return list(by_slug.values())
@@ -590,17 +631,30 @@ def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
   m3u_items = []
   for e in catalog_entries:
     s = e["slug"]
-    all_u = list(urls_by_slug.get(s) or [])
+    raw_u = list(urls_by_slug.get(s) or [])
     primary_u = (e.get("stream_url") or "").strip()
-    if primary_u and primary_u not in all_u:
-      all_u.append(primary_u)
-    if all_u:
+    if primary_u and primary_u not in raw_u:
+      raw_u.append(primary_u)
+
+    ordered = []
+    seen = set()
+    for srv in TVSEN_SERVERS:
+      for u in raw_u:
+        if u.startswith(srv) and u not in seen:
+          seen.add(u)
+          ordered.append(u)
+    for u in raw_u:
+      if u not in seen:
+        seen.add(u)
+        ordered.append(u)
+
+    if ordered:
       m3u_items.append({
           "slug": s,
           "name": e["name"],
           "group": e["group"],
-          "url": primary_u or all_u[0],
-          "urls": all_u,
+          "url": ordered[0],
+          "urls": ordered,
       })
 
   os.makedirs(os.path.dirname(M3U_EXPORT_JSON_PATH) or ".", exist_ok=True)
