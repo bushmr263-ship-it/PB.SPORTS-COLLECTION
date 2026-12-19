@@ -51,17 +51,28 @@ SPORTS_PATH_HINTS = {
     "tsn-2": ["tsn2/index.m3u8", "tsn2/playlist.m3u8"],
     "tsn-3": ["tsn3/index.m3u8", "tsn3/playlist.m3u8"],
     "espn": ["espn/index.m3u8", "espn/playlist.m3u8"],
-    "willow-tv": ["willow/index.m3u8", "willowtv/index.m3u8", "sdnrbyyyysdf/index.m3u8"],
-    "willow-sports-2": ["willow2/index.m3u8", "willowsports2/index.m3u8", "sdruntsAFfgg/index.m3u8"],
+    "willow-tv": [
+        "sdnrbyyyysdf/index.m3u8",
+        "willowtv/index.m3u8",
+        "willow/index.m3u8",
+        "willow/playlist.m3u8",
+    ],
+    "willow-sports-2": [
+        "sdruntsAFfgg/index.m3u8",
+        "willowsports2/index.m3u8",
+        "willow2/index.m3u8",
+        "willow2/playlist.m3u8",
+    ],
     "tnt-sport-1": ["asdfadsf/index.m3u8", "tnt1/index.m3u8"],
-    "t-sports-hd": ["Tndtrtnudrnurtmu/index.m3u8", "tsports/index.m3u8"],
-    "ptv-sports": ["kP9vX2mZ7qL5wN3t/index.m3u8", "ptvsports/index.m3u8"],
+    "t-sports-hd": ["Tndtrtnudrnurtmu/index.m3u8", "TndtrtnuAfsdg/index.m3u8", "tsports/index.m3u8"],
+    "ptv-sports": ["kP9vX2mZ7qL5wN3t/index.m3u8", "kP9vX2mZ7qL5/index.m3u8", "ptvsports/index.m3u8"],
     "sportv": ["sportv/index.m3u8", "sportv1/index.m3u8"],
-    "bein-sports-1": ["bein1/index.m3u8", "beinsports1/index.m3u8"],
+    "bein-sports-1": ["beinsportssftjsfhh/index.m3u8", "bein1/index.m3u8", "beinsports1/index.m3u8"],
     "bleav-football": ["bleav/index.m3u8", "bleavfootball/index.m3u8"],
     "cricket-gold": ["M2W2UR49dmeKbZnmdRzN/index.m3u8", "cricketgold/index.m3u8"],
     "fox-sports-1": ["fs1/index.m3u8", "foxsports1/index.m3u8"],
     "fox-sports-2": ["fs2/index.m3u8", "foxsports2/index.m3u8"],
+    "sports-first-tv": ["sportsfirsttv/index.m3u8", "sportsfirsttv/playlist.m3u8"],
     "dubai-sports-1": ["dubaisports1/index.m3u8", "dubaisports/index.m3u8"],
     "dd-sports": ["ddsports/index.m3u8", "ddsports/playlist.m3u8"],
 }
@@ -77,7 +88,7 @@ INITIAL_SPORTS_CATALOG = [
     {"slug": "t-sports-hd", "name": "T Sports HD", "group": "SPORTS", "stream_url": "https://tvsen5.aynaott.com/Tndtrtnudrnurtmu/index.m3u8"},
     {"slug": "ptv-sports", "name": "PTV Sports", "group": "SPORTS", "stream_url": "https://tvsen5.aynaott.com/kP9vX2mZ7qL5wN3t/index.m3u8"},
     {"slug": "sportv", "name": "Sportv", "group": "SPORTS", "stream_url": ""},
-    {"slug": "bein-sports-1", "name": "Bein Sports 1", "group": "SPORTS", "stream_url": ""},
+    {"slug": "bein-sports-1", "name": "Bein Sports 1", "group": "SPORTS", "stream_url": "https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8"},
     {"slug": "bleav-football", "name": "Bleav Football", "group": "SPORTS", "stream_url": ""},
     {"slug": "cricket-gold", "name": "Cricket Gold", "group": "SPORTS", "stream_url": "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8"},
     {"slug": "xtrem-sports", "name": "Xtrem Sports", "group": "SPORTS", "stream_url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8"},
@@ -88,6 +99,8 @@ INITIAL_SPORTS_CATALOG = [
     {"slug": "dubai-sports-1", "name": "Dubai Sports 1", "group": "SPORTS", "stream_url": ""},
     {"slug": "dd-sports", "name": "DD Sports", "group": "SPORTS", "stream_url": ""},
 ]
+
+SEED_URL_BY_SLUG = {item["slug"]: item["stream_url"] for item in INITIAL_SPORTS_CATALOG if item.get("stream_url")}
 
 KNOWN_CHANNELS = [
     ("channel-i", "Channel I", "BANGLA"),
@@ -184,7 +197,7 @@ CHANNEL_ALIASES = {
     "t sports hd": ["t sports hd", "t sports", "tsports", "tndtrtnudrnurtmu"],
     "ptv sports": ["ptv sports", "ptvsports", "kp9vx2mz7ql5wn3t"],
     "sportv": ["sportv"],
-    "bein sports 1": ["bein sports 1", "bein sports", "bein 1"],
+    "bein sports 1": ["bein sports 1", "bein sports", "bein 1", "beinsportssftjsfhh"],
     "bleav football": ["bleav football", "bleav"],
     "cricket gold": ["cricket gold", "m2w2ur49dmekbznmdrzn"],
     "xtrem sports": ["xtrem sports", "extreme sports", "e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9"],
@@ -632,7 +645,7 @@ def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
   for e in catalog_entries:
     s = e["slug"]
     raw_u = list(urls_by_slug.get(s) or [])
-    primary_u = (e.get("stream_url") or "").strip()
+    primary_u = (e.get("stream_url") or SEED_URL_BY_SLUG.get(s) or "").strip()
     if primary_u and primary_u not in raw_u:
       raw_u.append(primary_u)
 
@@ -664,6 +677,8 @@ def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
   os.makedirs(os.path.dirname(AYNA_M3U_OUT) or ".", exist_ok=True)
   m3u_lines = ["#EXTM3U"]
   for it in m3u_items:
+    if not it["urls"]:
+      continue
     m3u_lines.append(f'#EXTINF:-1 group-title="{it["group"]}",{it["name"]}')
     m3u_lines.append("  ".join(it["urls"]))
   with open(AYNA_M3U_OUT, "w", encoding="utf-8") as f:
