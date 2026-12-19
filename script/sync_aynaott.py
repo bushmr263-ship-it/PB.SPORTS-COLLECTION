@@ -3,7 +3,7 @@ import json
 import os
 import re
 import threading
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, urlsplit, urlunsplit
 from bs4 import BeautifulSoup
 import requests
 
@@ -47,6 +47,11 @@ HEADERS = {
 }
 
 SPORTS_PATH_HINTS = {
+    "a-sports": [
+        "asports-bkp/index.m3u8",
+        "asports/index.m3u8",
+        "asports/playlist.m3u8",
+    ],
     "tsn-1": ["tsn1/index.m3u8", "tsn1/playlist.m3u8"],
     "tsn-2": ["tsn2/index.m3u8", "tsn2/playlist.m3u8"],
     "tsn-3": ["tsn3/index.m3u8", "tsn3/playlist.m3u8"],
@@ -80,6 +85,7 @@ SPORTS_PATH_HINTS = {
 }
 
 INITIAL_SPORTS_CATALOG = [
+    {"slug": "a-sports", "name": "A Sports", "group": "SPORTS", "stream_url": "https://tvsen7.aynaott.com/asports-bkp/index.m3u8"},
     {"slug": "tsn-1", "name": "TSN 1", "group": "SPORTS", "stream_url": ""},
     {"slug": "tsn-2", "name": "TSN 2", "group": "SPORTS", "stream_url": ""},
     {"slug": "tsn-3", "name": "TSN 3", "group": "SPORTS", "stream_url": ""},
@@ -187,6 +193,7 @@ KNOWN_CHANNELS = [
 ]
 
 CHANNEL_ALIASES = {
+    "a sports": ["a sports", "a sports hd", "asports", "asports-bkp"],
     "tsn 1": ["tsn 1", "tsn1"],
     "tsn 2": ["tsn 2", "tsn2"],
     "tsn 3": ["tsn 3", "tsn3"],
@@ -241,6 +248,29 @@ _SESSION = requests.Session()
 _SESSION.headers.update(HEADERS)
 
 
+def canonical_stream_url(url: str) -> str:
+  u = (url or "").strip()
+  if not u:
+    return ""
+  parts = urlsplit(u)
+  scheme = (parts.scheme or "https").lower()
+  netloc = (parts.netloc or "").lower()
+  path = re.sub(r"/+", "/", parts.path or "")
+  return urlunsplit((scheme, netloc, path, parts.query, ""))
+
+
+def dedup_preserve_order(urls: list) -> list:
+  out = []
+  seen = set()
+  for raw in urls or []:
+    u = canonical_stream_url(raw)
+    if not u or u in seen:
+      continue
+    seen.add(u)
+    out.append(u)
+  return out
+
+
 def normalize_name(name: str) -> str:
   s = (name or "").lower()
   s = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", s)
@@ -285,7 +315,7 @@ def infer_name_from_url(url: str) -> str:
 
 def guess_group(name: str, slug: str) -> str:
   low = f"{name} {slug}".lower()
-  if any(k in low for k in ["sport", "willow", "tsn", "ptv", "bein", "tnt", "espn", "bleav", "cricket gold", "ifa", "nfl", "talksport", "bahrain", "sharjah", "golf", "arq", "goal"]):
+  if any(k in low for k in ["sport", "willow", "tsn", "ptv", "bein", "tnt", "espn", "bleav", "cricket gold", "ifa", "nfl", "talksport", "bahrain", "sharjah", "golf", "arq", "goal", "a sports", "asports"]):
     return "SPORTS"
   if any(k in low for k in ["disney", "teennick", "cartoon", "nick"]):
     return "CARTOON"
@@ -350,7 +380,7 @@ def fetch_text(url: str, timeout: int = 5) -> str:
 
 
 def is_alive_stream(url: str) -> bool:
-  u = (url or "").strip()
+  u = canonical_stream_url(url)
   if not u.startswith(("http://", "https://")):
     return False
   with _CACHE_LOCK:
@@ -384,7 +414,7 @@ def is_alive_stream(url: str) -> bool:
 
 
 def expand_tvsen_mirrors(url: str) -> list:
-  u = (url or "").strip()
+  u = canonical_stream_url(url)
   if not u:
     return []
   parsed = urlparse(u)
@@ -393,10 +423,38 @@ def expand_tvsen_mirrors(url: str) -> list:
   suffix = u[len(f"{parsed.scheme}://{parsed.netloc}") :]
   out = [u]
   for srv in TVSEN_SERVERS:
-    cand = f"{srv}{suffix}"
+    cand = canonical_stream_url(f"{srv}{suffix}")
     if cand not in out:
       out.append(cand)
   return out
+
+
+def discover_random_tvsen_paths(slug: str, name: str, html: str) -> list:
+  """HTML/স্ক্রিপ্ট/JSON-এর ভেতর থেকে লুকানো বা র‍্যান্ডম পাথ ও slug ভ্যারিয়েশন বের করে।"""
+  found = []
+  s = (slug or "").strip().lower()
+  compact = re.sub(r"[^a-z0-9]+", "", s)
+  dashed = s.replace("_", "-")
+
+  if html:
+    unescaped = html.replace("\\/", "/").replace("\\u0026", "&")
+    # পূর্ণ m3u8/mpd লিংক
+    for m in re.findall(r'https?://[^\s"\'<>\\]+\.(?:m3u8|mpd)(?:\?[^\s"\'<>\\]*)?', unescaped, re.IGNORECASE):
+      found.append(m)
+    # tvsen বা র‍্যান্ডম হ্যাশ/পাথ টোকেন (যেমন asports-bkp/index.m3u8 বা abc123XYZ/mono.m3u8)
+    for rel in re.findall(r'(?:tvsen\d+\.aynaott\.com/)?([A-Za-z0-9_-]{4,32}/(?:index|playlist|mono|master)\.(?:m3u8|mpd))', unescaped):
+      for srv in TVSEN_SERVERS:
+        found.append(f"{srv}/{rel}")
+
+  # Slug/নাম ভিত্তিক স্মার্ট পাথ ভ্যারিয়েশন (অজানা পাথের জন্য সীমিত প্রোব)
+  bases = [b for b in {s, dashed, compact, f"{compact}-bkp", f"{dashed}-bkp", f"{compact}hd", f"{compact}tv"} if b]
+  files = ["index.m3u8", "playlist.m3u8", "mono.m3u8"]
+  for b in bases[:6]:
+    for fn in files:
+      for srv in TVSEN_SERVERS:
+        found.append(f"{srv}/{b}/{fn}")
+
+  return dedup_preserve_order(found)
 
 
 def load_cached_catalog() -> list:
@@ -425,7 +483,7 @@ def save_catalog_json(entries: list):
         "slug": s,
         "name": (e.get("name") or s.replace("-", " ").title()).strip(),
         "group": (e.get("group") or guess_group(e.get("name", ""), s)).strip(),
-        "stream_url": (e.get("stream_url") or e.get("url") or "").strip(),
+        "stream_url": canonical_stream_url(e.get("stream_url") or e.get("url") or ""),
     })
   with open(CATALOG_CACHE_PATH, "w", encoding="utf-8") as f:
     json.dump(clean_list, f, ensure_ascii=False, indent=2)
@@ -441,7 +499,7 @@ def build_base_catalog_and_streams() -> tuple:
       return
     n = (name or s.replace("-", " ").title()).strip()
     g = (group or guess_group(n, s)).strip()
-    u = (stream_url or "").strip()
+    u = canonical_stream_url(stream_url)
 
     if s not in by_slug:
       by_slug[s] = {"slug": s, "name": n, "group": g, "stream_url": u}
@@ -469,7 +527,6 @@ def build_base_catalog_and_streams() -> tuple:
   for slug, name, grp in KNOWN_CHANNELS:
     register(slug, name, grp, "")
 
-  stream_rx = re.compile(r'https?://[^\s"\'<>\\]+\.(?:m3u8|mpd)(?:\?[^\s"\'<>\\]*)?', re.IGNORECASE)
   discovered_streams = []
   seen_urls = set()
 
@@ -497,8 +554,8 @@ def build_base_catalog_and_streams() -> tuple:
       register(slug, label, guess_group(label, slug), "")
 
     if page_slug and not is_noise_source(page_name, page_slug):
-      for raw_u in stream_rx.findall(html.replace("\\/", "/")):
-        for cand in expand_tvsen_mirrors(raw_u.strip()):
+      for raw_u in discover_random_tvsen_paths(page_slug, page_name, html):
+        for cand in expand_tvsen_mirrors(raw_u):
           if cand and cand not in seen_urls and is_alive_stream(cand):
             seen_urls.add(cand)
             discovered_streams.append({
@@ -517,12 +574,11 @@ def fetch_streams_for_channel(ch: dict) -> list:
   page_url = f"{AYNA_BASE}/live-tvs/{slug}"
   html = fetch_text(page_url, timeout=6)
 
-  stream_rx = re.compile(r'https?://[^\s"\'<>\\]+\.(?:m3u8|mpd)(?:\?[^\s"\'<>\\]*)?', re.IGNORECASE)
   candidates = []
   seen = set()
 
   def add_cand(u: str):
-    u = (u or "").strip()
+    u = canonical_stream_url(u)
     if u and u not in seen:
       seen.add(u)
       candidates.append(u)
@@ -531,18 +587,17 @@ def fetch_streams_for_channel(ch: dict) -> list:
     for m in expand_tvsen_mirrors(ch["stream_url"]):
       add_cand(m)
 
-  if html:
-    for raw_u in stream_rx.findall(html.replace("\\/", "/")):
-      for m in expand_tvsen_mirrors(raw_u):
-        add_cand(m)
-
   for p in SPORTS_PATH_HINTS.get(slug, []):
     p_clean = p.lstrip("/")
     for srv in TVSEN_SERVERS:
       add_cand(f"{srv}/{p_clean}")
 
+  for cand in discover_random_tvsen_paths(slug, ch["name"], html):
+    for m in expand_tvsen_mirrors(cand):
+      add_cand(m)
+
   rows = []
-  with ThreadPoolExecutor(max_workers=6) as sub_ex:
+  with ThreadPoolExecutor(max_workers=8) as sub_ex:
     futs = {sub_ex.submit(is_alive_stream, u): u for u in candidates}
     for fut in as_completed(futs):
       u = futs[fut]
@@ -560,11 +615,11 @@ def fetch_streams_for_channel(ch: dict) -> list:
 
 
 def attach_new_links_to_catalog(incoming_links: list, by_slug: dict, urls_by_slug: dict) -> list:
-  attached = 0
+  updated = 0
   created = 0
 
   for item in incoming_links:
-    u = (item.get("url") or item.get("stream_url") or "").strip()
+    u = canonical_stream_url(item.get("url") or item.get("stream_url") or "")
     if not u or not is_alive_stream(u):
       continue
     name = (item.get("name") or "").strip()
@@ -587,9 +642,10 @@ def attach_new_links_to_catalog(incoming_links: list, by_slug: dict, urls_by_slu
 
     if best_slug and best_score >= 60:
       target = by_slug[best_slug]
-      if u not in urls_by_slug[best_slug]:
-        urls_by_slug[best_slug].append(u)
-        attached += 1
+      # পুরোনো লিংক রিপ্লেস: ব্যাকআপ রাখা হবে না, শুধু নতুন/সর্বশেষ লাইভ লিংকটাই থাকবে
+      if target.get("stream_url") != u:
+        updated += 1
+      urls_by_slug[best_slug] = [u]
       target["stream_url"] = u
       if grp:
         target["group"] = grp
@@ -603,7 +659,7 @@ def attach_new_links_to_catalog(incoming_links: list, by_slug: dict, urls_by_slu
       urls_by_slug[new_slug] = [u]
       created += 1
 
-  print(f"[AUTO-SUMMARY] Attached to existing: {attached} | New channels added: {created}", flush=True)
+  print(f"[AUTO-SUMMARY] Replaced/updated existing: {updated} | New channels added: {created}", flush=True)
   return list(by_slug.values())
 
 
@@ -613,36 +669,27 @@ def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
 
   for e in catalog_entries:
     s = e["slug"]
-    raw_u = list(urls_by_slug.get(s) or [])
-    live_u = [u for u in raw_u if is_alive_stream(u)]
+    cands = dedup_preserve_order((urls_by_slug.get(s) or []) + ([e.get("stream_url")] if e.get("stream_url") else []))
+    live_u = [u for u in cands if is_alive_stream(u)]
+    if not live_u:
+      continue
 
-    ordered = []
-    seen = set()
-    for srv in TVSEN_SERVERS:
-      for u in live_u:
-        if u.startswith(srv) and u not in seen:
-          seen.add(u)
-          ordered.append(u)
-    for u in live_u:
-      if u not in seen:
-        seen.add(u)
-        ordered.append(u)
-
-    if ordered:
-      entry = {
-          "slug": s,
-          "name": e["name"],
-          "group": e["group"],
-          "stream_url": ordered[0],
-      }
-      clean_catalog.append(entry)
-      m3u_items.append({
-          "slug": s,
-          "name": e["name"],
-          "group": e["group"],
-          "url": ordered[0],
-          "urls": ordered,
-      })
+    # ব্যাকআপ ছাড়া ১টা রিপ্লেসড লিংকই রাখছি
+    latest_url = live_u[-1]
+    entry = {
+        "slug": s,
+        "name": e["name"],
+        "group": e["group"],
+        "stream_url": latest_url,
+    }
+    clean_catalog.append(entry)
+    m3u_items.append({
+        "slug": s,
+        "name": e["name"],
+        "group": e["group"],
+        "url": latest_url,
+        "urls": [latest_url],
+    })
 
   save_catalog_json(clean_catalog)
 
@@ -654,7 +701,7 @@ def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
   m3u_lines = ["#EXTM3U"]
   for it in m3u_items:
     m3u_lines.append(f'#EXTINF:-1 group-title="{it["group"]}",{it["name"]}')
-    m3u_lines.append("  ".join(it["urls"]))
+    m3u_lines.append(it["url"])
   with open(AYNA_M3U_OUT, "w", encoding="utf-8") as f:
     f.write("\n".join(m3u_lines).strip() + "\n")
 
@@ -670,7 +717,7 @@ def merge_into_playlist(items: list, playlist_path: str):
   with open(playlist_path, "r", encoding="utf-8", errors="ignore") as f:
     lines = f.read().splitlines()
 
-  added_count = 0
+  updated_count = 0
   i = 0
   while i < len(lines):
     line = lines[i].strip()
@@ -681,34 +728,28 @@ def merge_into_playlist(items: list, playlist_path: str):
         j += 1
 
       if j < len(lines):
-        existing_urls = [u.strip() for u in lines[j].split("  ") if u.strip()]
-        existing_set = set(existing_urls)
-        new_for_ch = []
-
+        best_url = ""
+        best_score = 0
         for it in items:
-          cand_urls = it.get("urls") or ([it["url"]] if it.get("url") else [])
-          for u in cand_urls:
-            u = u.strip()
-            if (
-                u
-                and u not in existing_set
-                and is_alive_stream(u)
-                and smart_name_match_score(it.get("name", ""), it.get("slug", ""), u, ch_name) >= 60
-            ):
-              new_for_ch.append(u)
-              existing_set.add(u)
+          cand_url = canonical_stream_url(it.get("url") or (it.get("urls") or [""])[-1])
+          if not cand_url or not is_alive_stream(cand_url):
+            continue
+          score = smart_name_match_score(it.get("name", ""), it.get("slug", ""), cand_url, ch_name)
+          if score >= 60 and score >= best_score:
+            best_score = score
+            best_url = cand_url
 
-        if new_for_ch:
-          lines[j] = "  ".join(existing_urls + new_for_ch)
-          added_count += len(new_for_ch)
-          print(f"[MERGED] {ch_name}: +{len(new_for_ch)} live link(s)", flush=True)
+        if best_url and lines[j].strip() != best_url:
+          lines[j] = best_url
+          updated_count += 1
+          print(f"[REPLACED] {ch_name} -> {best_url}", flush=True)
         i = j + 1
         continue
     i += 1
 
   with open(playlist_path, "w", encoding="utf-8") as f:
     f.write("\n".join(lines).rstrip() + "\n")
-  print(f"[DONE] Total new live AynaOTT links merged into {playlist_path}: {added_count}", flush=True)
+  print(f"[DONE] Total channels replaced in {playlist_path}: {updated_count}", flush=True)
 
 
 if __name__ == "__main__":
