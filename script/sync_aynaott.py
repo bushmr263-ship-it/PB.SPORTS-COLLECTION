@@ -52,8 +52,8 @@ SPORTS_PATH_HINTS = {
         "asports/index.m3u8",
         "asports/playlist.m3u8",
     ],
-    "tsn-1": ["tsn1/index.m3u8", "tsn1/playlist.m3u8"],
-    "tsn-2": ["tsn2/index.m3u8", "tsn2/playlist.m3u8"],
+    "tsn-1": ["tsn1/mono.m3u8", "tsn1/index.m3u8", "tsn1/playlist.m3u8"],
+    "tsn-2": ["tsn2/mono.m3u8", "tsn2/index.m3u8", "tsn2/playlist.m3u8"],
     "tsn-3": ["tsn3/index.m3u8", "tsn3/playlist.m3u8"],
     "espn": ["espn/index.m3u8", "espn/playlist.m3u8"],
     "willow-tv": [
@@ -71,39 +71,120 @@ SPORTS_PATH_HINTS = {
         "willow2/playlist.m3u8",
     ],
     "tnt-sport-1": ["asdfadsf/index.m3u8", "tnt1/index.m3u8"],
-    "t-sports-hd": ["Tndtrtnudrnurtmu/index.m3u8", "TndtrtnuAfsdg/index.m3u8", "tsports/index.m3u8"],
-    "ptv-sports": ["kP9vX2mZ7qL5wN3t/index.m3u8", "kP9vX2mZ7qL5/index.m3u8", "ptvsports/index.m3u8"],
+    "t-sports-hd": [
+        "TndtrtnuAfsdg/index.m3u8",
+        "Tndtrtnudrnurtmu/index.m3u8",
+        "tsports/index.m3u8",
+    ],
+    "ptv-sports": [
+        "kP9vX2mZ7qL5/index.m3u8",
+        "kP9vX2mZ7qL5wN3t/index.m3u8",
+        "ptvsports/index.m3u8",
+    ],
     "sportv": ["sportv/index.m3u8", "sportv1/index.m3u8"],
-    "bein-sports-1": ["beinsportssftjsfhh/index.m3u8", "bein1/index.m3u8", "beinsports1/index.m3u8"],
+    "bein-sports-1": [
+        "beinsportssftjsfhh/index.m3u8",
+        "bein1/index.m3u8",
+        "beinsports1/index.m3u8",
+    ],
     "bleav-football": ["bleav/index.m3u8", "bleavfootball/index.m3u8"],
     "cricket-gold": ["M2W2UR49dmeKbZnmdRzN/index.m3u8", "cricketgold/index.m3u8"],
     "fox-sports-1": ["fs1/index.m3u8", "foxsports1/index.m3u8"],
     "fox-sports-2": ["fs2/index.m3u8", "foxsports2/index.m3u8"],
-    "sports-first-tv": ["sportsfirsttv/index.m3u8", "sportsfirsttv/playlist.m3u8"],
+    "sports-first-tv": [
+        "sportsfirsttv/mono.m3u8",
+        "sportsfirsttv/index.m3u8",
+        "sportsfirsttv/playlist.m3u8",
+    ],
     "dubai-sports-1": ["dubaisports1/index.m3u8", "dubaisports/index.m3u8"],
     "dd-sports": ["ddsports/index.m3u8", "ddsports/playlist.m3u8"],
 }
 
+SPORTS_PATH_HINTS.update({
+    "tsn-1": ["tsn1/mono.m3u8", "tsn1/index.m3u8"],
+    "tsn-2": ["tsn2/mono.m3u8", "tsn2/index.m3u8"],
+    "t-sports-hd": ["TndtrtnuAfsdg/index.m3u8", "Tndtrtnudrnurtmu/index.m3u8"],
+    "ptv-sports": ["kP9vX2mZ7qL5/index.m3u8", "kP9vX2mZ7qL5wN3t/index.m3u8"],
+    "sports-first-tv": ["sportsfirsttv/mono.m3u8", "sportsfirsttv/index.m3u8"],
+    "channel-i": ["FNHpYdAfsdrhgAdfsw/index.m3u8"],
+    "kolkata-tv": ["kolkatatv/mono.m3u8", "kolkatatv/index.m3u8"],
+})
+
 INITIAL_SPORTS_CATALOG = [
-    {"slug": "a-sports", "name": "A Sports", "group": "SPORTS", "stream_url": "https://tvsen7.aynaott.com/asports-bkp/index.m3u8"},
+    {
+        "slug": "a-sports",
+        "name": "A Sports",
+        "group": "SPORTS",
+        "stream_url": "https://tvsen7.aynaott.com/asports-bkp/index.m3u8",
+    },
     {"slug": "tsn-1", "name": "TSN 1", "group": "SPORTS", "stream_url": ""},
     {"slug": "tsn-2", "name": "TSN 2", "group": "SPORTS", "stream_url": ""},
     {"slug": "tsn-3", "name": "TSN 3", "group": "SPORTS", "stream_url": ""},
     {"slug": "espn", "name": "ESPN", "group": "SPORTS", "stream_url": ""},
-    {"slug": "willow-tv", "name": "Willow TV", "group": "SPORTS", "stream_url": "https://tvsen3.aynaott.com/Sports1/mono.m3u8"},
-    {"slug": "willow-sports-2", "name": "Willow Sports 2", "group": "SPORTS", "stream_url": "https://tvsen3.aynaott.com/Sports1/mono.m3u8"},
-    {"slug": "tnt-sport-1", "name": "TNT Sport 1", "group": "SPORTS", "stream_url": "https://tvsen5.aynaott.com/asdfadsf/index.m3u8"},
-    {"slug": "t-sports-hd", "name": "T Sports HD", "group": "SPORTS", "stream_url": "https://tvsen5.aynaott.com/Tndtrtnudrnurtmu/index.m3u8"},
-    {"slug": "ptv-sports", "name": "PTV Sports", "group": "SPORTS", "stream_url": "https://tvsen5.aynaott.com/kP9vX2mZ7qL5wN3t/index.m3u8"},
+    {
+        "slug": "willow-tv",
+        "name": "Willow TV",
+        "group": "SPORTS",
+        "stream_url": "https://tvsen3.aynaott.com/Sports1/mono.m3u8",
+    },
+    {
+        "slug": "willow-sports-2",
+        "name": "Willow Sports 2",
+        "group": "SPORTS",
+        "stream_url": "https://tvsen3.aynaott.com/Sports1/mono.m3u8",
+    },
+    {
+        "slug": "tnt-sport-1",
+        "name": "TNT Sport 1",
+        "group": "SPORTS",
+        "stream_url": "https://tvsen5.aynaott.com/asdfadsf/index.m3u8",
+    },
+    {
+        "slug": "t-sports-hd",
+        "name": "T Sports HD",
+        "group": "SPORTS",
+        "stream_url": "https://tvsen5.aynaott.com/TndtrtnuAfsdg/index.m3u8",
+    },
+    {
+        "slug": "ptv-sports",
+        "name": "PTV Sports",
+        "group": "SPORTS",
+        "stream_url": "https://tvsen5.aynaott.com/kP9vX2mZ7qL5/index.m3u8",
+    },
     {"slug": "sportv", "name": "Sportv", "group": "SPORTS", "stream_url": ""},
-    {"slug": "bein-sports-1", "name": "Bein Sports 1", "group": "SPORTS", "stream_url": "https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8"},
+    {
+        "slug": "bein-sports-1",
+        "name": "Bein Sports 1",
+        "group": "SPORTS",
+        "stream_url": "https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8",
+    },
     {"slug": "bleav-football", "name": "Bleav Football", "group": "SPORTS", "stream_url": ""},
-    {"slug": "cricket-gold", "name": "Cricket Gold", "group": "SPORTS", "stream_url": "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8"},
-    {"slug": "xtrem-sports", "name": "Xtrem Sports", "group": "SPORTS", "stream_url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8"},
+    {
+        "slug": "cricket-gold",
+        "name": "Cricket Gold",
+        "group": "SPORTS",
+        "stream_url": "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8",
+    },
+    {
+        "slug": "xtrem-sports",
+        "name": "Xtrem Sports",
+        "group": "SPORTS",
+        "stream_url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8",
+    },
     {"slug": "fox-sports-1", "name": "Fox Sports 1", "group": "SPORTS", "stream_url": ""},
     {"slug": "fox-sports-2", "name": "Fox Sports 2", "group": "SPORTS", "stream_url": ""},
-    {"slug": "sports-first-tv", "name": "Sports First TV", "group": "SPORTS", "stream_url": "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8"},
-    {"slug": "goal-tv", "name": "Goal TV", "group": "SPORTS", "stream_url": "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8"},
+    {
+        "slug": "sports-first-tv",
+        "name": "Sports First TV",
+        "group": "SPORTS",
+        "stream_url": "https://tvsen6.aynaott.com/sportsfirsttv/mono.m3u8",
+    },
+    {
+        "slug": "goal-tv",
+        "name": "Goal TV",
+        "group": "SPORTS",
+        "stream_url": "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8",
+    },
     {"slug": "dubai-sports-1", "name": "Dubai Sports 1", "group": "SPORTS", "stream_url": ""},
     {"slug": "dd-sports", "name": "DD Sports", "group": "SPORTS", "stream_url": ""},
 ]
@@ -201,8 +282,8 @@ CHANNEL_ALIASES = {
     "willow tv": ["willow tv", "willow", "willow hd", "sports1"],
     "willow sports 2": ["willow sports 2", "willow 2", "sports1"],
     "tnt sport 1": ["tnt sport 1", "tnt sports 1", "asdfadsf"],
-    "t sports hd": ["t sports hd", "t sports", "tsports", "tndtrtnudrnurtmu"],
-    "ptv sports": ["ptv sports", "ptvsports", "kp9vx2mz7ql5wn3t"],
+    "t sports hd": ["t sports hd", "t sports", "tsports", "tndtrtnuafsdg", "tndtrtnudrnurtmu"],
+    "ptv sports": ["ptv sports", "ptvsports", "kp9vx2mz7ql5", "kp9vx2mz7ql5wn3t"],
     "sportv": ["sportv"],
     "bein sports 1": ["bein sports 1", "bein sports", "bein 1", "beinsportssftjsfhh"],
     "bleav football": ["bleav football", "bleav"],
@@ -210,11 +291,11 @@ CHANNEL_ALIASES = {
     "xtrem sports": ["xtrem sports", "extreme sports", "e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9"],
     "fox sports 1": ["fox sports 1", "fs1", "fox sports1"],
     "fox sports 2": ["fox sports 2", "fs2", "fox sports2"],
-    "sports first tv": ["sports first tv", "sports first", "schedulemaster/409"],
+    "sports first tv": ["sports first tv", "sports first", "sportsfirsttv", "schedulemaster/409"],
     "goal tv": ["goal tv", "wisem3u8_1"],
     "dubai sports 1": ["dubai sports 1", "dubai sports"],
     "dd sports": ["dd sports", "doordarshan sports"],
-    "channel i": ["channel i", "channel-i", "channel 1"],
+    "channel i": ["channel i", "channel-i", "channel 1", "fnhpydafsdrhgadfsw"],
     "sony aath": ["sony aath", "sonyaath", "sony 8"],
     "zee bangla sonar": ["zee bangla sonar"],
     "rupshi bangla": ["rupshi bangla", "rupsi bangla"],
@@ -430,7 +511,6 @@ def expand_tvsen_mirrors(url: str) -> list:
 
 
 def discover_random_tvsen_paths(slug: str, name: str, html: str) -> list:
-  """HTML/স্ক্রিপ্ট/JSON-এর ভেতর থেকে লুকানো বা র‍্যান্ডম পাথ ও slug ভ্যারিয়েশন বের করে।"""
   found = []
   s = (slug or "").strip().lower()
   compact = re.sub(r"[^a-z0-9]+", "", s)
@@ -438,17 +518,14 @@ def discover_random_tvsen_paths(slug: str, name: str, html: str) -> list:
 
   if html:
     unescaped = html.replace("\\/", "/").replace("\\u0026", "&")
-    # পূর্ণ m3u8/mpd লিংক
     for m in re.findall(r'https?://[^\s"\'<>\\]+\.(?:m3u8|mpd)(?:\?[^\s"\'<>\\]*)?', unescaped, re.IGNORECASE):
       found.append(m)
-    # tvsen বা র‍্যান্ডম হ্যাশ/পাথ টোকেন (যেমন asports-bkp/index.m3u8 বা abc123XYZ/mono.m3u8)
     for rel in re.findall(r'(?:tvsen\d+\.aynaott\.com/)?([A-Za-z0-9_-]{4,32}/(?:index|playlist|mono|master)\.(?:m3u8|mpd))', unescaped):
       for srv in TVSEN_SERVERS:
         found.append(f"{srv}/{rel}")
 
-  # Slug/নাম ভিত্তিক স্মার্ট পাথ ভ্যারিয়েশন (অজানা পাথের জন্য সীমিত প্রোব)
   bases = [b for b in {s, dashed, compact, f"{compact}-bkp", f"{dashed}-bkp", f"{compact}hd", f"{compact}tv"} if b]
-  files = ["index.m3u8", "playlist.m3u8", "mono.m3u8"]
+  files = ["mono.m3u8", "index.m3u8", "playlist.m3u8"]
   for b in bases[:6]:
     for fn in files:
       for srv in TVSEN_SERVERS:
@@ -521,7 +598,7 @@ def build_base_catalog_and_streams() -> tuple:
           cached.get("slug", ""),
           cached.get("name", ""),
           cached.get("group", ""),
-          "",
+          cached.get("stream_url", ""),
       )
 
   for slug, name, grp in KNOWN_CHANNELS:
@@ -642,7 +719,6 @@ def attach_new_links_to_catalog(incoming_links: list, by_slug: dict, urls_by_slu
 
     if best_slug and best_score >= 60:
       target = by_slug[best_slug]
-      # পুরোনো লিংক রিপ্লেস: ব্যাকআপ রাখা হবে না, শুধু নতুন/সর্বশেষ লাইভ লিংকটাই থাকবে
       if target.get("stream_url") != u:
         updated += 1
       urls_by_slug[best_slug] = [u]
@@ -669,26 +745,28 @@ def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
 
   for e in catalog_entries:
     s = e["slug"]
-    cands = dedup_preserve_order((urls_by_slug.get(s) or []) + ([e.get("stream_url")] if e.get("stream_url") else []))
+    fallback_url = canonical_stream_url(e.get("stream_url") or "")
+    cands = dedup_preserve_order((urls_by_slug.get(s) or []) + ([fallback_url] if fallback_url else []))
     live_u = [u for u in cands if is_alive_stream(u)]
-    if not live_u:
+
+    # সাময়িক ব্লক/টাইমআউটে পুরোনো সচল লিংক হারিয়ে না যাওয়ার সেফ-গার্ড
+    chosen_url = live_u[-1] if live_u else fallback_url
+    if not chosen_url:
       continue
 
-    # ব্যাকআপ ছাড়া ১টা রিপ্লেসড লিংকই রাখছি
-    latest_url = live_u[-1]
     entry = {
         "slug": s,
         "name": e["name"],
         "group": e["group"],
-        "stream_url": latest_url,
+        "stream_url": chosen_url,
     }
     clean_catalog.append(entry)
     m3u_items.append({
         "slug": s,
         "name": e["name"],
         "group": e["group"],
-        "url": latest_url,
-        "urls": [latest_url],
+        "url": chosen_url,
+        "urls": [chosen_url],
     })
 
   save_catalog_json(clean_catalog)
@@ -705,7 +783,7 @@ def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
   with open(AYNA_M3U_OUT, "w", encoding="utf-8") as f:
     f.write("\n".join(m3u_lines).strip() + "\n")
 
-  print(f"[SYNC OK] Live Catalog JSON: {len(clean_catalog)} | M3U & Channels JSON: {len(m3u_items)}", flush=True)
+  print(f"[SYNC OK] Catalog JSON: {len(clean_catalog)} | M3U & Channels JSON: {len(m3u_items)}", flush=True)
   return m3u_items
 
 
@@ -732,7 +810,7 @@ def merge_into_playlist(items: list, playlist_path: str):
         best_score = 0
         for it in items:
           cand_url = canonical_stream_url(it.get("url") or (it.get("urls") or [""])[-1])
-          if not cand_url or not is_alive_stream(cand_url):
+          if not cand_url:
             continue
           score = smart_name_match_score(it.get("name", ""), it.get("slug", ""), cand_url, ch_name)
           if score >= 60 and score >= best_score:
