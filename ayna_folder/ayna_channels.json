@@ -12,18 +12,18 @@
     "slug": "tsn-1",
     "name": "TSN 1",
     "group": "SPORTS",
-    "url": "https://tvsen5.aynaott.com/tsn1/playlist.m3u8",
+    "url": "https://tvsen5.aynaott.com/tsn1/index.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/tsn1/playlist.m3u8"
+      "https://tvsen5.aynaott.com/tsn1/index.m3u8"
     ]
   },
   {
     "slug": "tsn-2",
     "name": "TSN 2",
     "group": "SPORTS",
-    "url": "https://tvsen5.aynaott.com/tsn2/playlist.m3u8",
+    "url": "https://tvsen5.aynaott.com/tsn2/index.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/tsn2/playlist.m3u8"
+      "https://tvsen5.aynaott.com/tsn2/index.m3u8"
     ]
   },
   {
@@ -129,9 +129,9 @@
     "slug": "kolkata-tv",
     "name": "kolkata TV",
     "group": "INDIAN BANGLA",
-    "url": "https://tvsen6.aynaott.com/kolkatatv/playlist.m3u8",
+    "url": "https://tvsen6.aynaott.com/kolkatatv/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/kolkatatv/playlist.m3u8"
+      "https://tvsen6.aynaott.com/kolkatatv/index.m3u8"
     ]
   },
   {
@@ -165,9 +165,9 @@
     "slug": "iqra-bangla",
     "name": "IQRA Bangla",
     "group": "BANGLA",
-    "url": "https://tvsen5.aynaott.com/iqrabangla/playlist.m3u8",
+    "url": "https://tvsen5.aynaott.com/iqrabangla/mono.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/iqrabangla/playlist.m3u8"
+      "https://tvsen5.aynaott.com/iqrabangla/mono.m3u8"
     ]
   },
   {
@@ -192,9 +192,9 @@
     "slug": "rtv",
     "name": "RTV",
     "group": "BANGLA",
-    "url": "https://tvsen6.aynaott.com/rtv/playlist.m3u8",
+    "url": "https://tvsen6.aynaott.com/rtv/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/rtv/playlist.m3u8"
+      "https://tvsen6.aynaott.com/rtv/index.m3u8"
     ]
   },
   {
@@ -272,7 +272,7 @@
   {
     "slug": "atn-news",
     "name": "ATN News",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "group": "BANGLA",
     "url": "https://tvsen6.aynaott.com/da6WMXAksrtyhFg/index.m3u8",
     "urls": [
       "https://tvsen6.aynaott.com/da6WMXAksrtyhFg/index.m3u8"
@@ -462,9 +462,9 @@
     "slug": "sky-news",
     "name": "Sky News",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen5.aynaott.com/skynews/playlist.m3u8",
+    "url": "https://tvsen5.aynaott.com/skynews/mono.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/skynews/playlist.m3u8"
+      "https://tvsen5.aynaott.com/skynews/mono.m3u8"
     ]
   },
   {
@@ -551,7 +551,7 @@
   {
     "slug": "dhinchaak",
     "name": "Dhinchaak",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "group": "HINDI",
     "url": "https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8",
     "urls": [
       "https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8"
@@ -579,9 +579,9 @@
     "slug": "bloomberg-tv",
     "name": "Bloomberg TV",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/bloombergtv/playlist.m3u8",
+    "url": "https://tvsen6.aynaott.com/bloombergtv/mono.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/bloombergtv/playlist.m3u8"
+      "https://tvsen6.aynaott.com/bloombergtv/mono.m3u8"
     ]
   },
   {
@@ -615,9 +615,9 @@
     "slug": "mtv",
     "name": "MTV",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://tvsen6.aynaott.com/mtv/playlist.m3u8",
+    "url": "https://tvsen6.aynaott.com/mtv/mono.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/mtv/playlist.m3u8"
+      "https://tvsen6.aynaott.com/mtv/mono.m3u8"
     ]
   },
   {
@@ -668,7 +668,7 @@
   {
     "slug": "somoy-tv",
     "name": "Somoy TV",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "group": "BANGLA",
     "url": "https://tvsen6.aynaott.com/4XcqdofghuAsdsdfS/index.m3u8",
     "urls": [
       "https://tvsen6.aynaott.com/4XcqdofghuAsdsdfS/index.m3u8"
@@ -812,7 +812,7 @@
   {
     "slug": "animal-planet-hd",
     "name": "Animal Planet HD",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "group": "DOCUMENTARY",
     "url": "https://tvsen3.aynaott.com/wpa56Uk3/index.m3u8",
     "urls": [
       "https://tvsen3.aynaott.com/wpa56Uk3/index.m3u8"
@@ -849,9 +849,9 @@
     "slug": "travelxp",
     "name": "Travelxp",
     "group": "DOCUMENTARY",
-    "url": "https://tvsen6.aynaott.com/travelxp/playlist.m3u8",
+    "url": "https://tvsen6.aynaott.com/travelxp/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/travelxp/playlist.m3u8"
+      "https://tvsen6.aynaott.com/travelxp/index.m3u8"
     ]
   },
   {
@@ -897,6 +897,24 @@
     "url": "https://tvsen3.aynaott.com/P2hjvFHV/index.m3u8",
     "urls": [
       "https://tvsen3.aynaott.com/P2hjvFHV/index.m3u8"
+    ]
+  },
+  {
+    "slug": "sangeet-bangla",
+    "name": "Sangeet Bangla",
+    "group": "INDIAN BANGLA",
+    "url": "https://tvsen6.aynaott.com/hT5jHczt/index.m3u8",
+    "urls": [
+      "https://tvsen6.aynaott.com/hT5jHczt/index.m3u8"
+    ]
+  },
+  {
+    "slug": "news-1-india",
+    "name": "News 1 India",
+    "group": "HINDI",
+    "url": "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8",
+    "urls": [
+      "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8"
     ]
   }
 ]

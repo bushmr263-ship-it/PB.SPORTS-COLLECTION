@@ -2,9 +2,9 @@
 #EXTINF:-1 group-title="SPORTS",A Sports
 https://tvsen7.aynaott.com/asports-bkp/index.m3u8
 #EXTINF:-1 group-title="SPORTS",TSN 1
-https://tvsen5.aynaott.com/tsn1/playlist.m3u8
+https://tvsen5.aynaott.com/tsn1/index.m3u8
 #EXTINF:-1 group-title="SPORTS",TSN 2
-https://tvsen5.aynaott.com/tsn2/playlist.m3u8
+https://tvsen5.aynaott.com/tsn2/index.m3u8
 #EXTINF:-1 group-title="SPORTS",Willow TV
 https://tvsen3.aynaott.com/Sports1/mono.m3u8
 #EXTINF:-1 group-title="SPORTS",Willow Sports 2
@@ -28,7 +28,7 @@ https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8
 #EXTINF:-1 group-title="BANGLA",Channel I
 https://tvsen6.aynaott.com/FNHpYdAfsdrhgAdfsw/index.m3u8
 #EXTINF:-1 group-title="INDIAN BANGLA",kolkata TV
-https://tvsen6.aynaott.com/kolkatatv/playlist.m3u8
+https://tvsen6.aynaott.com/kolkatatv/index.m3u8
 #EXTINF:-1 group-title="BANGLA",TV9 Bangla
 https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9banaen8yq/liveabr/playlist.m3u8
 #EXTINF:-1 group-title="BANGLA",ATN Bangla
@@ -36,13 +36,13 @@ https://tvsen5.aynaott.com/xftyxmxymnmAF/index.m3u8
 #EXTINF:-1 group-title="BANGLA",Ekhon TV
 https://tvsen6.aynaott.com/fbgZdfyjudjdj/index.m3u8
 #EXTINF:-1 group-title="BANGLA",IQRA Bangla
-https://tvsen5.aynaott.com/iqrabangla/playlist.m3u8
+https://tvsen5.aynaott.com/iqrabangla/mono.m3u8
 #EXTINF:-1 group-title="BANGLA",NTV
 https://tvsen5.aynaott.com/xV4jEfdbtundrdfty/index.m3u8
 #EXTINF:-1 group-title="BANGLA",Bangla Vision
 https://tvsen5.aynaott.com/tgUzrtunAFgd/index.m3u8
 #EXTINF:-1 group-title="BANGLA",RTV
-https://tvsen6.aynaott.com/rtv/playlist.m3u8
+https://tvsen6.aynaott.com/rtv/index.m3u8
 #EXTINF:-1 group-title="BANGLA",ETV
 https://tvsen6.aynaott.com/y4mEVZNAAGbbZX/index.m3u8
 #EXTINF:-1 group-title="BANGLA",Maasranga TV
@@ -59,7 +59,7 @@ https://tvsen6.aynaott.com/dsrhshRAfAvfsde/index.m3u8
 https://tvsen6.aynaott.com/ebbynsyhdbxcfgxfgj/index.m3u8
 #EXTINF:-1 group-title="BANGLA",DBC News
 https://tvsen6.aynaott.com/pF66TkzxfnunSFSdS/index.m3u8
-#EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",ATN News
+#EXTINF:-1 group-title="BANGLA",ATN News
 https://tvsen6.aynaott.com/da6WMXAksrtyhFg/index.m3u8
 #EXTINF:-1 group-title="BANGLA",Independent TV
 https://tvsen6.aynaott.com/Wef2Vaevlignobggyul/index.m3u8
@@ -102,7 +102,7 @@ https://tvsen5.aynaott.com/euNaV2R5/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Fox News
 https://tvsen6.aynaott.com/foxnewszsderh/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Sky News
-https://tvsen5.aynaott.com/skynews/playlist.m3u8
+https://tvsen5.aynaott.com/skynews/mono.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",MSNBC News
 https://tvsen6.aynaott.com/msnbcxfdsthsdth/index.m3u8
 #EXTINF:-1 group-title="INDIAN BANGLA",Thikana
@@ -121,14 +121,14 @@ https://tvsen6.aynaott.com/CiPT1VTG8bVekeAZiibd/index.m3u8
 https://tvsen3.aynaott.com/VamXuQH8/index.m3u8
 #EXTINF:-1 group-title="HINDI",Taaza TV
 https://tvsen3.aynaott.com/yRMLky2j/index.m3u8
-#EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Dhinchaak
+#EXTINF:-1 group-title="HINDI",Dhinchaak
 https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8
 #EXTINF:-1 group-title="HINDI",Hindi Movie Classic 24
 https://vods2.aynaott.com/hindimovies/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",CP 24
 https://tvsen6.aynaott.com/cp24zsdertdjuzsderjzj/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Bloomberg TV
-https://tvsen6.aynaott.com/bloombergtv/playlist.m3u8
+https://tvsen6.aynaott.com/bloombergtv/mono.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",ABC News
 https://tvsen6.aynaott.com/ABCxzdsdNews/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",CNBC TV
@@ -136,7 +136,7 @@ https://tvsen6.aynaott.com/xdhsjujhxdjujzsrtu/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",TRT World
 https://tvsen5.aynaott.com/TRTWorldHD/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",MTV
-https://tvsen6.aynaott.com/mtv/playlist.m3u8
+https://tvsen6.aynaott.com/mtv/mono.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Amc
 https://tvsen6.aynaott.com/sdgavberybaebyASDDFsgf/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Wion
@@ -147,7 +147,7 @@ https://tvsen6.aynaott.com/foxbusinesszdhhdhd/index.m3u8
 https://tvsen6.aynaott.com/nflftrjxjkfykjk/index.m3u8
 #EXTINF:-1 group-title="SPORTS",Golf Channel
 https://tvsen6.aynaott.com/golfchanAFvgsgADf/index.m3u8
-#EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Somoy TV
+#EXTINF:-1 group-title="BANGLA",Somoy TV
 https://tvsen6.aynaott.com/4XcqdofghuAsdsdfS/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",ABN
 https://mediaserver.abnvideos.com/streams/abnurdu.m3u8
@@ -179,7 +179,7 @@ https://tvsen5.aynaott.com/disney/index.m3u8
 https://vods2.aynaott.com/gseriesDrama/index.m3u8
 #EXTINF:-1 group-title="SPORTS",Sports Fishing TV
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/eea68b79-bfe2-451e-a227-d637a5b9548a/manifest.m3u8
-#EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Animal Planet HD
+#EXTINF:-1 group-title="DOCUMENTARY",Animal Planet HD
 https://tvsen3.aynaott.com/wpa56Uk3/index.m3u8
 #EXTINF:-1 group-title="SPORTS",Bahrain Sports 1
 https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8
@@ -188,7 +188,7 @@ https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8
 #EXTINF:-1 group-title="HINDI",Network 10
 https://tvsen6.aynaott.com/3Cb2WLFz/index.m3u8
 #EXTINF:-1 group-title="DOCUMENTARY",Travelxp
-https://tvsen6.aynaott.com/travelxp/playlist.m3u8
+https://tvsen6.aynaott.com/travelxp/index.m3u8
 #EXTINF:-1 group-title="HINDI",Goldmines Movies
 https://tvsen3.aynaott.com/5CGfPvGp/index.m3u8
 #EXTINF:-1 group-title="HINDI",Goldmines Bollywood
@@ -199,3 +199,7 @@ https://tvsen6.aynaott.com/faGd3tuq/index.m3u8
 https://tvsen3.aynaott.com/X9E6bxg3/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Sadhna Prime News
 https://tvsen3.aynaott.com/P2hjvFHV/index.m3u8
+#EXTINF:-1 group-title="INDIAN BANGLA",Sangeet Bangla
+https://tvsen6.aynaott.com/hT5jHczt/index.m3u8
+#EXTINF:-1 group-title="HINDI",News 1 India
+https://tvsen6.aynaott.com/TaVfw58T/index.m3u8
