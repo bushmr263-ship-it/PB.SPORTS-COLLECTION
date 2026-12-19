@@ -1,14 +1,16 @@
 #EXTM3U
+#EXTINF:-1 group-title="SPORTS",Willow TV
+https://tvsen3.aynaott.com/Sports1/mono.m3u8
+#EXTINF:-1 group-title="SPORTS",Willow Sports 2
+https://tvsen7.aynaott.com/sdnrbyyyysdf/index.m3u8
+#EXTINF:-1 group-title="BANGLA",Somoy TV
+https://tvsen6.aynaott.com/4XcqdofghuAsdsdfS/index.m3u8
 #EXTINF:-1 group-title="SPORTS",A Sports
 https://tvsen7.aynaott.com/asports-bkp/index.m3u8
 #EXTINF:-1 group-title="SPORTS",TSN 1
 https://tvsen5.aynaott.com/tsn1/index.m3u8
 #EXTINF:-1 group-title="SPORTS",TSN 2
 https://tvsen5.aynaott.com/tsn2/mono.m3u8
-#EXTINF:-1 group-title="SPORTS",Willow TV
-https://tvsen3.aynaott.com/Sports1/mono.m3u8
-#EXTINF:-1 group-title="SPORTS",Willow Sports 2
-https://tvsen7.aynaott.com/sdnrbyyyysdf/index.m3u8
 #EXTINF:-1 group-title="SPORTS",TNT Sport 1
 https://tvsen5.aynaott.com/asdfadsf/index.m3u8
 #EXTINF:-1 group-title="SPORTS",T Sports HD
@@ -147,8 +149,6 @@ https://tvsen6.aynaott.com/foxbusinesszdhhdhd/index.m3u8
 https://tvsen6.aynaott.com/nflftrjxjkfykjk/index.m3u8
 #EXTINF:-1 group-title="SPORTS",Golf Channel
 https://tvsen6.aynaott.com/golfchanAFvgsgADf/index.m3u8
-#EXTINF:-1 group-title="BANGLA",Somoy TV
-https://tvsen6.aynaott.com/4XcqdofghuAsdsdfS/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",ABN
 https://mediaserver.abnvideos.com/streams/abnurdu.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Accu Weather
@@ -211,3 +211,5 @@ https://tvsen3.aynaott.com/qPNg4LJK/index.m3u8
 https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8
 #EXTINF:-1 group-title="INDIAN BANGLA",Khushboo
 https://tvsen6.aynaott.com/mzwbzfZ4/index.m3u8
+#EXTINF:-1 group-title="HINDI",Manoranjan TV
+https://tvsen6.aynaott.com/vhu6qz5Nsd/index.m3u8
