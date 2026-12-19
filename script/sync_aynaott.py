@@ -9,11 +9,28 @@ import requests
 
 AYNA_BASE = "https://web.aynaott.com"
 TVSEN_SERVERS = [
+    "https://tvsen7.aynaott.com",
+    "https://tvsen6.aynaott.com",
     "https://tvsen3.aynaott.com",
     "https://tvsen5.aynaott.com",
-    "https://tvsen6.aynaott.com",
-    "https://tvsen7.aynaott.com",
 ]
+SERVER_PRIORITY = {
+    "tvsen7.aynaott.com": 0,
+    "tvsen6.aynaott.com": 1,
+    "tvsen3.aynaott.com": 2,
+    "tvsen5.aynaott.com": 3,
+}
+TOKEN_QUERY_KEYS = (
+    "token",
+    "auth",
+    "hdnts",
+    "expires",
+    "sig",
+    "sign",
+    "key",
+    "session",
+)
+
 AYNA_PAGES = [
     "https://web.aynaott.com/",
     "https://web.aynaott.com/live-tvs/willow-tv",
@@ -47,22 +64,6 @@ HEADERS = {
     "Referer": "https://web.aynaott.com/",
 }
 
-WILLOW_TV_ORIGINAL_URL = "https://tvsen3.aynaott.com/Sports1/mono.m3u8"
-WILLOW_SPORTS_2_URL = "https://tvsen5.aynaott.com/sdruntsAFfgg/index.m3u8"
-
-PREFERRED_SLUG_URLS = {
-    "willow-tv": [
-        WILLOW_TV_ORIGINAL_URL,
-        "https://tvsen3.aynaott.com/sdnrbyyyysdf/index.m3u8",
-        "https://tvsen3.aynaott.com/willowtv/index.m3u8",
-    ],
-    "willow-sports-2": [
-        WILLOW_SPORTS_2_URL,
-        "https://tvsen3.aynaott.com/sdruntsAFfgg/index.m3u8",
-        "https://tvsen5.aynaott.com/willowsports2/index.m3u8",
-    ],
-}
-
 GROUP_OVERRIDES = {
     "atn news": "BANGLA",
     "somoy tv": "BANGLA",
@@ -87,17 +88,17 @@ SPORTS_PATH_HINTS = {
     "tsn-3": ["tsn3/index.m3u8", "tsn3/playlist.m3u8"],
     "espn": ["espn/index.m3u8", "espn/playlist.m3u8"],
     "willow-tv": [
-        "Sports1/mono.m3u8",
         "sdnrbyyyysdf/index.m3u8",
+        "Sports1/mono.m3u8",
         "willowtv/index.m3u8",
         "willow/index.m3u8",
         "willow/playlist.m3u8",
     ],
     "willow-sports-2": [
-        "sdruntsAFfgg/index.m3u8",
         "willowsports2/index.m3u8",
         "willow2/index.m3u8",
         "willow2/playlist.m3u8",
+        "sdruntsAFfgg/index.m3u8",
     ],
     "tnt-sport-1": ["asdfadsf/index.m3u8", "tnt1/index.m3u8"],
     "t-sports-hd": [
@@ -132,80 +133,25 @@ SPORTS_PATH_HINTS = {
 }
 
 INITIAL_SPORTS_CATALOG = [
-    {
-        "slug": "a-sports",
-        "name": "A Sports",
-        "group": "SPORTS",
-        "stream_url": "https://tvsen7.aynaott.com/asports-bkp/index.m3u8",
-    },
+    {"slug": "a-sports", "name": "A Sports", "group": "SPORTS", "stream_url": ""},
     {"slug": "tsn-1", "name": "TSN 1", "group": "SPORTS", "stream_url": ""},
     {"slug": "tsn-2", "name": "TSN 2", "group": "SPORTS", "stream_url": ""},
     {"slug": "tsn-3", "name": "TSN 3", "group": "SPORTS", "stream_url": ""},
     {"slug": "espn", "name": "ESPN", "group": "SPORTS", "stream_url": ""},
-    {
-        "slug": "willow-tv",
-        "name": "Willow TV",
-        "group": "SPORTS",
-        "stream_url": WILLOW_TV_ORIGINAL_URL,
-    },
-    {
-        "slug": "willow-sports-2",
-        "name": "Willow Sports 2",
-        "group": "SPORTS",
-        "stream_url": WILLOW_SPORTS_2_URL,
-    },
-    {
-        "slug": "tnt-sport-1",
-        "name": "TNT Sport 1",
-        "group": "SPORTS",
-        "stream_url": "https://tvsen5.aynaott.com/asdfadsf/index.m3u8",
-    },
-    {
-        "slug": "t-sports-hd",
-        "name": "T Sports HD",
-        "group": "SPORTS",
-        "stream_url": "https://tvsen5.aynaott.com/TndtrtnuAfsdg/index.m3u8",
-    },
-    {
-        "slug": "ptv-sports",
-        "name": "PTV Sports",
-        "group": "SPORTS",
-        "stream_url": "https://tvsen5.aynaott.com/kP9vX2mZ7qL5/index.m3u8",
-    },
+    {"slug": "willow-tv", "name": "Willow TV", "group": "SPORTS", "stream_url": ""},
+    {"slug": "willow-sports-2", "name": "Willow Sports 2", "group": "SPORTS", "stream_url": ""},
+    {"slug": "tnt-sport-1", "name": "TNT Sport 1", "group": "SPORTS", "stream_url": ""},
+    {"slug": "t-sports-hd", "name": "T Sports HD", "group": "SPORTS", "stream_url": ""},
+    {"slug": "ptv-sports", "name": "PTV Sports", "group": "SPORTS", "stream_url": ""},
     {"slug": "sportv", "name": "Sportv", "group": "SPORTS", "stream_url": ""},
-    {
-        "slug": "bein-sports-1",
-        "name": "Bein Sports 1",
-        "group": "SPORTS",
-        "stream_url": "https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8",
-    },
+    {"slug": "bein-sports-1", "name": "Bein Sports 1", "group": "SPORTS", "stream_url": ""},
     {"slug": "bleav-football", "name": "Bleav Football", "group": "SPORTS", "stream_url": ""},
-    {
-        "slug": "cricket-gold",
-        "name": "Cricket Gold",
-        "group": "SPORTS",
-        "stream_url": "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8",
-    },
-    {
-        "slug": "xtrem-sports",
-        "name": "Xtrem Sports",
-        "group": "SPORTS",
-        "stream_url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8",
-    },
+    {"slug": "cricket-gold", "name": "Cricket Gold", "group": "SPORTS", "stream_url": ""},
+    {"slug": "xtrem-sports", "name": "Xtrem Sports", "group": "SPORTS", "stream_url": ""},
     {"slug": "fox-sports-1", "name": "Fox Sports 1", "group": "SPORTS", "stream_url": ""},
     {"slug": "fox-sports-2", "name": "Fox Sports 2", "group": "SPORTS", "stream_url": ""},
-    {
-        "slug": "sports-first-tv",
-        "name": "Sports First TV",
-        "group": "SPORTS",
-        "stream_url": "https://tvsen6.aynaott.com/sportsfirsttv/mono.m3u8",
-    },
-    {
-        "slug": "goal-tv",
-        "name": "Goal TV",
-        "group": "SPORTS",
-        "stream_url": "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8",
-    },
+    {"slug": "sports-first-tv", "name": "Sports First TV", "group": "SPORTS", "stream_url": ""},
+    {"slug": "goal-tv", "name": "Goal TV", "group": "SPORTS", "stream_url": ""},
     {"slug": "dubai-sports-1", "name": "Dubai Sports 1", "group": "SPORTS", "stream_url": ""},
     {"slug": "dd-sports", "name": "DD Sports", "group": "SPORTS", "stream_url": ""},
 ]
@@ -350,7 +296,7 @@ _SESSION = requests.Session()
 _SESSION.headers.update(HEADERS)
 
 
-def canonical_stream_url(url: str) -> str:
+def normalize_stream_keep_token(url: str) -> str:
   u = (url or "").strip()
   if not u:
     return ""
@@ -365,12 +311,17 @@ def dedup_preserve_order(urls: list) -> list:
   out = []
   seen = set()
   for raw in urls or []:
-    u = canonical_stream_url(raw)
+    u = normalize_stream_keep_token(raw)
     if not u or u in seen:
       continue
     seen.add(u)
     out.append(u)
   return out
+
+
+def server_rank(url: str) -> int:
+  host = (urlsplit(url).netloc or "").lower()
+  return SERVER_PRIORITY.get(host, 99)
 
 
 def normalize_name(name: str) -> str:
@@ -485,7 +436,7 @@ def smart_name_match_score(source_name: str, source_slug: str, source_url: str, 
   return 0
 
 
-def fetch_text(url: str, timeout: int = 5) -> str:
+def fetch_text(url: str, timeout: int = 6) -> str:
   try:
     r = _SESSION.get(url, timeout=timeout)
     return (r.text or "") if r.status_code == 200 else ""
@@ -494,7 +445,7 @@ def fetch_text(url: str, timeout: int = 5) -> str:
 
 
 def is_alive_stream(url: str) -> bool:
-  u = canonical_stream_url(url)
+  u = normalize_stream_keep_token(url)
   if not u.startswith(("http://", "https://")):
     return False
   with _CACHE_LOCK:
@@ -528,43 +479,92 @@ def is_alive_stream(url: str) -> bool:
 
 
 def expand_tvsen_mirrors(url: str) -> list:
-  u = canonical_stream_url(url)
+  u = normalize_stream_keep_token(url)
   if not u:
     return []
   parsed = urlparse(u)
   if not parsed.netloc.endswith(".aynaott.com"):
     return [u]
-  suffix = u[len(f"{parsed.scheme}://{parsed.netloc}") :]
-  out = [u]
+  tail = f"{parsed.path}?{parsed.query}" if parsed.query else parsed.path
+  out = []
   for srv in TVSEN_SERVERS:
-    cand = canonical_stream_url(f"{srv}{suffix}")
+    cand = normalize_stream_keep_token(f"{srv}{tail}")
     if cand not in out:
       out.append(cand)
+  if u not in out:
+    out.append(u)
   return out
 
 
-def discover_random_tvsen_paths(slug: str, name: str, html: str) -> list:
+def extract_streams_and_tokens_from_blob(text: str, base_url: str = "") -> list:
+  if not text:
+    return []
+  blob = text.replace("\\/", "/").replace("\\u0026", "&").replace("&amp;", "&")
   found = []
+
+  for m in re.findall(
+      r"""https?://[^\s"'<>\\`]+\.(?:m3u8|mpd)(?:\?[^\s"'<>\\`]*)?""",
+      blob,
+      re.IGNORECASE,
+  ):
+    found.append(normalize_stream_keep_token(m))
+
+  for m in re.findall(
+      r"""(?:^|["'(\s:])(/[^"'<>\\\s]+\.(?:m3u8|mpd)(?:\?[^"'<>\\\s]*)?)""",
+      blob,
+      re.IGNORECASE,
+  ):
+    if base_url:
+      found.append(normalize_stream_keep_token(urljoin(base_url, m)))
+
+  for url_m, tok_m in re.findall(
+      r"""["']?(?:url|stream|manifest|hls|playback)["']?\s*[:=]\s*["']([^"']+\.(?:m3u8|mpd))["'][^}]{0,180}?["']?(?:token|auth|sig|hdnts)["']?\s*[:=]\s*["']([^"']+)["']""",
+      blob,
+      re.IGNORECASE,
+  ):
+    sep = "&" if "?" in url_m else "?"
+    found.append(normalize_stream_keep_token(f"{url_m}{sep}token={tok_m}"))
+
+  if "#EXTM3U" in blob and base_url:
+    for ln in blob.splitlines():
+      s = ln.strip()
+      if not s or s.startswith("#"):
+        continue
+      full = normalize_stream_keep_token(urljoin(base_url, s))
+      if ".m3u8" in full.lower() or any(k in full.lower() for k in TOKEN_QUERY_KEYS):
+        found.append(full)
+
+  return dedup_preserve_order(found)
+
+
+def discover_streams_from_page_and_chunks(page_url: str, html: str, slug: str) -> list:
+  found = extract_streams_and_tokens_from_blob(html, page_url)
+
+  chunks = []
+  for src in re.findall(r"""<script[^>]+src=["']([^"']+\.js(?:\?[^"']*)?)["']""", html or "", re.IGNORECASE):
+    full = urljoin(page_url, src)
+    if "aynaott" in full or src.startswith("/"):
+      chunks.append(full)
+
+  for chunk_url in chunks[:6]:
+    c_html = fetch_text(chunk_url, timeout=6)
+    if c_html:
+      found.extend(extract_streams_and_tokens_from_blob(c_html, chunk_url))
+
   s = (slug or "").strip().lower()
   compact = re.sub(r"[^a-z0-9]+", "", s)
   dashed = s.replace("_", "-")
-
-  if html:
-    unescaped = html.replace("\\/", "/").replace("\\u0026", "&")
-    for m in re.findall(r'https?://[^\s"\'<>\\]+\.(?:m3u8|mpd)(?:\?[^\s"\'<>\\]*)?', unescaped, re.IGNORECASE):
-      found.append(m)
-    for rel in re.findall(r'(?:tvsen\d+\.aynaott\.com/)?([A-Za-z0-9_-]{4,32}/(?:index|playlist|mono|master)\.(?:m3u8|mpd))', unescaped):
-      for srv in TVSEN_SERVERS:
-        found.append(f"{srv}/{rel}")
-
   bases = [b for b in {s, dashed, compact, f"{compact}-bkp", f"{dashed}-bkp", f"{compact}hd", f"{compact}tv"} if b]
-  files = ["mono.m3u8", "index.m3u8", "playlist.m3u8"]
-  for b in bases[:6]:
+  files = ["mono.m3u8", "index.m3u8", "playlist.m3u8", "master.m3u8"]
+  for b in bases[:5]:
     for fn in files:
       for srv in TVSEN_SERVERS:
         found.append(f"{srv}/{b}/{fn}")
 
-  return dedup_preserve_order(found)
+  expanded = []
+  for u in dedup_preserve_order(found):
+    expanded.extend(expand_tvsen_mirrors(u))
+  return dedup_preserve_order(expanded)
 
 
 def load_cached_catalog() -> list:
@@ -594,7 +594,7 @@ def save_catalog_json(entries: list):
         "slug": s,
         "name": name,
         "group": guess_group(name, s),
-        "stream_url": canonical_stream_url(e.get("stream_url") or e.get("url") or ""),
+        "stream_url": normalize_stream_keep_token(e.get("stream_url") or e.get("url") or ""),
     })
   with open(CATALOG_CACHE_PATH, "w", encoding="utf-8") as f:
     json.dump(clean_list, f, ensure_ascii=False, indent=2)
@@ -610,16 +610,18 @@ def build_base_catalog_and_streams() -> tuple:
       return
     n = (name or s.replace("-", " ").title()).strip()
     g = guess_group(n, s) or (group or "").strip()
-    u = canonical_stream_url(stream_url)
+    u = normalize_stream_keep_token(stream_url)
 
     if s not in by_slug:
       by_slug[s] = {"slug": s, "name": n, "group": g, "stream_url": u}
-      urls_by_slug[s] = []
+      urls_by_slug[s] = [u] if u else []
     else:
       if n and by_slug[s]["name"] == s.replace("-", " ").title():
         by_slug[s]["name"] = n
       if g:
         by_slug[s]["group"] = g
+      if u and u not in urls_by_slug[s]:
+        urls_by_slug[s].append(u)
       if u and not by_slug[s]["stream_url"]:
         by_slug[s]["stream_url"] = u
 
@@ -628,19 +630,20 @@ def build_base_catalog_and_streams() -> tuple:
 
   for cached in load_cached_catalog():
     if isinstance(cached, dict):
-      c_slug = (cached.get("slug") or "").strip().lower()
-      c_url = cached.get("stream_url", "")
-      if c_slug == "willow-sports-2" and canonical_stream_url(c_url) == WILLOW_TV_ORIGINAL_URL:
-        c_url = WILLOW_SPORTS_2_URL
-      register(c_slug, cached.get("name", ""), cached.get("group", ""), c_url)
+      register(
+          cached.get("slug", ""),
+          cached.get("name", ""),
+          cached.get("group", ""),
+          cached.get("stream_url", ""),
+      )
 
   for slug, name, grp in KNOWN_CHANNELS:
     register(slug, name, grp, "")
 
   discovered_streams = []
   seen_urls = set()
-
   new_slugs = 0
+
   for page_url in AYNA_PAGES:
     html = fetch_text(page_url, timeout=6)
     if not html:
@@ -664,18 +667,17 @@ def build_base_catalog_and_streams() -> tuple:
       register(slug, label, guess_group(label, slug), "")
 
     if page_slug and not is_noise_source(page_name, page_slug):
-      for raw_u in discover_random_tvsen_paths(page_slug, page_name, html):
-        for cand in expand_tvsen_mirrors(raw_u):
-          if page_slug == "willow-sports-2" and cand == WILLOW_TV_ORIGINAL_URL:
-            continue
-          if cand and cand not in seen_urls and is_alive_stream(cand):
-            seen_urls.add(cand)
-            discovered_streams.append({
-                "name": page_name,
-                "slug": page_slug,
-                "group": guess_group(page_name, page_slug),
-                "url": cand,
-            })
+      cands = discover_streams_from_page_and_chunks(page_url, html, page_slug)
+      cands.sort(key=server_rank)
+      for cand in cands:
+        if cand and cand not in seen_urls and is_alive_stream(cand):
+          seen_urls.add(cand)
+          discovered_streams.append({
+              "name": page_name,
+              "slug": page_slug,
+              "group": guess_group(page_name, page_slug),
+              "url": cand,
+          })
 
   print(f"[INFO] Catalog ready: {len(by_slug)} unique channels ({new_slugs} newly found on pages)", flush=True)
   return by_slug, urls_by_slug, discovered_streams
@@ -690,28 +692,24 @@ def fetch_streams_for_channel(ch: dict) -> list:
   seen = set()
 
   def add_cand(u: str):
-    u = canonical_stream_url(u)
-    if slug == "willow-sports-2" and u == WILLOW_TV_ORIGINAL_URL:
-      return
+    u = normalize_stream_keep_token(u)
     if u and u not in seen:
       seen.add(u)
       candidates.append(u)
 
-  for pref in PREFERRED_SLUG_URLS.get(slug, []):
-    add_cand(pref)
-
-  if ch.get("stream_url"):
-    for m in expand_tvsen_mirrors(ch["stream_url"]):
-      add_cand(m)
+  for u in discover_streams_from_page_and_chunks(page_url, html, slug):
+    add_cand(u)
 
   for p in SPORTS_PATH_HINTS.get(slug, []):
     p_clean = p.lstrip("/")
     for srv in TVSEN_SERVERS:
       add_cand(f"{srv}/{p_clean}")
 
-  for cand in discover_random_tvsen_paths(slug, ch["name"], html):
-    for m in expand_tvsen_mirrors(cand):
+  if ch.get("stream_url"):
+    for m in expand_tvsen_mirrors(ch["stream_url"]):
       add_cand(m)
+
+  candidates.sort(key=server_rank)
 
   rows = []
   with ThreadPoolExecutor(max_workers=8) as sub_ex:
@@ -728,6 +726,7 @@ def fetch_streams_for_channel(ch: dict) -> list:
           })
       except Exception:
         pass
+  rows.sort(key=lambda r: server_rank(r["url"]))
   return rows
 
 
@@ -736,16 +735,13 @@ def attach_new_links_to_catalog(incoming_links: list, by_slug: dict, urls_by_slu
   created = 0
 
   for item in incoming_links:
-    u = canonical_stream_url(item.get("url") or item.get("stream_url") or "")
-    if not u or not is_alive_stream(u):
+    u = normalize_stream_keep_token(item.get("url") or item.get("stream_url") or "")
+    if not u:
       continue
     name = (item.get("name") or "").strip()
     slug = (item.get("slug") or "").strip().lower()
     grp = (item.get("group") or "").strip()
     if is_noise_source(name, slug):
-      continue
-
-    if slug == "willow-sports-2" and u == WILLOW_TV_ORIGINAL_URL:
       continue
 
     best_slug = None
@@ -765,10 +761,7 @@ def attach_new_links_to_catalog(incoming_links: list, by_slug: dict, urls_by_slu
       bucket = urls_by_slug.setdefault(best_slug, [])
       if u not in bucket:
         bucket.append(u)
-      if target.get("stream_url") != u:
         updated += 1
-      if not target.get("stream_url"):
-        target["stream_url"] = u
       target["group"] = guess_group(target["name"], best_slug) or grp or target["group"]
     else:
       new_slug = slug or re.sub(r"[^a-z0-9]+", "-", normalize_name(name or infer_name_from_url(u))).strip("-")
@@ -780,8 +773,21 @@ def attach_new_links_to_catalog(incoming_links: list, by_slug: dict, urls_by_slu
       urls_by_slug[new_slug] = [u]
       created += 1
 
-  print(f"[AUTO-SUMMARY] Replaced/updated existing: {updated} | New channels added: {created}", flush=True)
+  print(f"[AUTO-SUMMARY] Updated/appended existing: {updated} | New channels added: {created}", flush=True)
   return list(by_slug.values())
+
+
+def pick_url_with_server_priority(candidates: list, fallback_url: str = "") -> str:
+  unique = dedup_preserve_order(candidates)
+  ordered = sorted(unique, key=server_rank)
+
+  for u in ordered:
+    if is_alive_stream(u):
+      return u
+
+  if fallback_url:
+    return normalize_stream_keep_token(fallback_url)
+  return ordered[0] if ordered else ""
 
 
 def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
@@ -790,22 +796,9 @@ def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
 
   for e in catalog_entries:
     s = e["slug"]
-    fallback_url = canonical_stream_url(e.get("stream_url") or "")
-    preferred = [canonical_stream_url(u) for u in PREFERRED_SLUG_URLS.get(s, [])]
-    cands = dedup_preserve_order(preferred + (urls_by_slug.get(s) or []) + ([fallback_url] if fallback_url else []))
-    if s == "willow-sports-2":
-      cands = [u for u in cands if u != WILLOW_TV_ORIGINAL_URL]
-
-    live_u = [u for u in cands if is_alive_stream(u)]
-    live_preferred = [u for u in preferred if u in live_u]
-
-    if live_preferred:
-      chosen_url = live_preferred[0]
-    elif s == "willow-tv" and fallback_url:
-      chosen_url = fallback_url
-    else:
-      chosen_url = live_u[0] if live_u else fallback_url
-
+    fallback_url = normalize_stream_keep_token(e.get("stream_url") or "")
+    cands = dedup_preserve_order((urls_by_slug.get(s) or []) + ([fallback_url] if fallback_url else []))
+    chosen_url = pick_url_with_server_priority(cands, fallback_url)
     if not chosen_url:
       continue
 
@@ -867,7 +860,7 @@ def merge_into_playlist(items: list, playlist_path: str):
         best_group = ""
         best_score = 0
         for it in items:
-          cand_url = canonical_stream_url(it.get("url") or (it.get("urls") or [""])[0])
+          cand_url = normalize_stream_keep_token(it.get("url") or (it.get("urls") or [""])[0])
           if not cand_url:
             continue
           score = smart_name_match_score(it.get("name", ""), it.get("slug", ""), cand_url, ch_name)
@@ -902,7 +895,6 @@ def merge_into_playlist(items: list, playlist_path: str):
 
 if __name__ == "__main__":
   by_slug, urls_by_slug, page_streams = build_base_catalog_and_streams()
-
   incoming = list(page_streams)
 
   catalog_list = list(by_slug.values())
