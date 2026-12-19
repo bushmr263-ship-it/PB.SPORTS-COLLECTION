@@ -9,8 +9,7 @@ import requests
 
 AYNA_BASE = "https://web.aynaott.com"
 
-# সব AynaOTT TV সেন্সর/এজ সার্ভার পুল
-AYNA_SERVERS = [
+TVSEN_SERVERS = [
     "https://tvsen3.aynaott.com",
     "https://tvsen5.aynaott.com",
     "https://tvsen6.aynaott.com",
@@ -23,6 +22,13 @@ AYNA_PAGES = [
     "https://web.aynaott.com/live-tvs/channel-i",
     "https://web.aynaott.com/live-tvs",
     "https://web.aynaott.com/home/blocks/019f0e23-752f-71ba-a0c7-ec33901e27aa",
+]
+
+AYNA_API_ENDPOINTS = [
+    "https://web.aynaott.com/api/live-tvs",
+    "https://web.aynaott.com/api/channels",
+    "https://web.aynaott.com/api/v1/live-tvs",
+    "https://web.aynaott.com/home/blocks/019f0e23-752f-71ba-a0c7-ec33901e27aa?format=json",
 ]
 
 _CANDIDATE_PLAYLISTS = [
@@ -40,14 +46,54 @@ AYNA_M3U_OUT = "ayna_folder/aynaott.m3u"
 CATALOG_CACHE_PATH = "ayna_folder/ayna_catalog.json"
 M3U_EXPORT_JSON_PATH = "ayna_folder/ayna_channels.json"
 
+STRICT_LIVE_ONLY = True
+USE_CACHED_STREAMS = False
+
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
         "(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
     ),
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept": "application/json,text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Origin": "https://web.aynaott.com",
     "Referer": "https://web.aynaott.com/",
+}
+
+KNOWN_STREAM_PATHS = {
+    "tsn-2": ["tsn2/index.m3u8"],
+    "tnt-sport-1": ["asdfadsf/index.m3u8"],
+    "t-sports-hd": ["Tndtrtnudrnurtmu/index.m3u8", "TndtrtnuAfsdg/index.m3u8"],
+    "ptv-sports": ["kP9vX2mZ7qL5wN3t/index.m3u8", "kP9vX2mZ7qL5/index.m3u8"],
+    "cricket-gold": ["M2W2UR49dmeKbZnmdRzN/index.m3u8"],
+    "willow-tv": ["sdnrbyyyysdf/index.m3u8"],
+    "willow-sports-2": ["sdruntsAFfgg/index.m3u8"],
+    "rtv": ["ba47dHpDk3Sesdy/index.m3u8", "rtv/playlist.m3u8", "rtv/index.m3u8"],
+    "travelxp": ["travelxp/playlist.m3u8", "travelxp/index.m3u8"],
+    "atn-bangla": ["xftyxmxymnmAF/index.m3u8"],
+    "ekhon-tv": ["fbgZdfyjudjdj/index.m3u8"],
+    "iqra-bangla": ["iqrabangla/index.m3u8"],
+    "channel-i": ["FNHpYdAfsdrhgAdfsw/index.m3u8"],
+    "ntv": ["xV4jEfdbtundrdfty/index.m3u8"],
+    "bangla-vision": ["tgUzrtunAFgd/index.m3u8"],
+    "etv": ["y4mEVZNAAGbbZX/index.m3u8"],
+    "maasranga-tv": ["dzxhhhbsdgtuiolui/index.m3u8"],
+    "deepto-tv": ["tK2BNdfsdfsdf/index.m3u8"],
+    "ekattor-tv": ["EWDrV5QskaAdf/index.m3u8"],
+    "jamuna-tv": ["KGdZEdA7qzsdtjAd/index.m3u8"],
+    "news-24-bd": ["dsrhshRAfAvfsde/index.m3u8"],
+    "channel-24": ["ebbynsyhdbxcfgxfgj/index.m3u8"],
+    "dbc-news": ["pF66TkzxfnunSFSdS/index.m3u8"],
+    "independent-tv": ["Wef2Vaevlignobggyul/index.m3u8"],
+    "sa-tv": ["rELXJLYUFGULIKBHBkdu/index.m3u8"],
+    "bangla-tv": ["serrhsrhnhnmm5LsyD4t/index.m3u8"],
+    "global-tv": ["y0q9eFAuquAfgjxdfhdhh/index.m3u8"],
+    "btv-ctg": ["TjGR1cgnhxfhxfgnfgnj/index.m3u8"],
+    "kolkata-tv": ["kolkatatv/index.m3u8"],
+    "hbo": ["hbo/index.m3u8"],
+    "bbc-news": ["BBCNews/index.m3u8"],
+    "cnn": ["cnndrhzdrhdhhbg/index.m3u8"],
+    "sky-news": ["skynews/index.m3u8"],
+    "msnbc-news": ["msnbcxfdsthsdth/index.m3u8"],
 }
 
 INITIAL_SPORTS_CATALOG = [
@@ -57,56 +103,18 @@ INITIAL_SPORTS_CATALOG = [
     {"slug": "espn", "name": "ESPN", "group": "SPORTS", "stream_url": ""},
     {"slug": "willow-tv", "name": "Willow TV", "group": "SPORTS", "stream_url": ""},
     {"slug": "willow-sports-2", "name": "Willow Sports 2", "group": "SPORTS", "stream_url": ""},
-    {
-        "slug": "tnt-sport-1",
-        "name": "TNT Sport 1",
-        "group": "SPORTS",
-        "stream_url": "https://tvsen5.aynaott.com/asdfadsf/index.m3u8",
-    },
-    {
-        "slug": "t-sports-hd",
-        "name": "T Sports HD",
-        "group": "SPORTS",
-        "stream_url": "https://tvsen5.aynaott.com/Tndtrtnudrnurtmu/index.m3u8",
-    },
-    {
-        "slug": "ptv-sports",
-        "name": "PTV Sports",
-        "group": "SPORTS",
-        "stream_url": "https://tvsen5.aynaott.com/kP9vX2mZ7qL5wN3t/index.m3u8",
-    },
+    {"slug": "tnt-sport-1", "name": "TNT Sport 1", "group": "SPORTS", "stream_url": "https://tvsen5.aynaott.com/asdfadsf/index.m3u8"},
+    {"slug": "t-sports-hd", "name": "T Sports HD", "group": "SPORTS", "stream_url": "https://tvsen5.aynaott.com/Tndtrtnudrnurtmu/index.m3u8"},
+    {"slug": "ptv-sports", "name": "PTV Sports", "group": "SPORTS", "stream_url": "https://tvsen5.aynaott.com/kP9vX2mZ7qL5wN3t/index.m3u8"},
     {"slug": "sportv", "name": "Sportv", "group": "SPORTS", "stream_url": ""},
     {"slug": "bein-sports-1", "name": "Bein Sports 1", "group": "SPORTS", "stream_url": ""},
     {"slug": "bleav-football", "name": "Bleav Football", "group": "SPORTS", "stream_url": ""},
-    {
-        "slug": "cricket-gold",
-        "name": "Cricket Gold",
-        "group": "SPORTS",
-        "stream_url": "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8",
-    },
-    {
-        "slug": "xtrem-sports",
-        "name": "Xtrem Sports",
-        "group": "SPORTS",
-        "stream_url": (
-            "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/"
-            "e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8"
-        ),
-    },
+    {"slug": "cricket-gold", "name": "Cricket Gold", "group": "SPORTS", "stream_url": "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8"},
+    {"slug": "xtrem-sports", "name": "Xtrem Sports", "group": "SPORTS", "stream_url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8"},
     {"slug": "fox-sports-1", "name": "Fox Sports 1", "group": "SPORTS", "stream_url": ""},
     {"slug": "fox-sports-2", "name": "Fox Sports 2", "group": "SPORTS", "stream_url": ""},
-    {
-        "slug": "sports-first-tv",
-        "name": "Sports First TV",
-        "group": "SPORTS",
-        "stream_url": "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8",
-    },
-    {
-        "slug": "goal-tv",
-        "name": "Goal TV",
-        "group": "SPORTS",
-        "stream_url": "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8",
-    },
+    {"slug": "sports-first-tv", "name": "Sports First TV", "group": "SPORTS", "stream_url": "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8"},
+    {"slug": "goal-tv", "name": "Goal TV", "group": "SPORTS", "stream_url": "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8"},
     {"slug": "dubai-sports-1", "name": "Dubai Sports 1", "group": "SPORTS", "stream_url": ""},
     {"slug": "dd-sports", "name": "DD Sports", "group": "SPORTS", "stream_url": ""},
 ]
@@ -297,48 +305,17 @@ def infer_name_from_url(url: str) -> str:
 
 def guess_group(name: str, slug: str) -> str:
     low = f"{name} {slug}".lower()
-    if any(
-        k in low
-        for k in [
-            "sport", "willow", "tsn", "ptv", "bein", "tnt", "espn", "bleav",
-            "cricket gold", "ifa", "nfl", "talksport", "bahrain", "sharjah",
-            "golf", "arq", "goal",
-        ]
-    ):
+    if any(k in low for k in ["sport", "willow", "tsn", "ptv", "bein", "tnt", "espn", "bleav", "cricket gold", "ifa", "nfl", "talksport", "bahrain", "sharjah", "golf", "arq", "goal"]):
         return "SPORTS"
     if any(k in low for k in ["disney", "teennick", "cartoon", "nick"]):
         return "CARTOON"
     if any(k in low for k in ["discovery", "national geographic", "nat geo", "travelxp", "history"]):
         return "DOCUMENTARY"
-    if any(
-        k in low
-        for k in [
-            "sony aath", "kolkata", "sonar", "rupshi", "rupsi", "ghanta",
-            "sangeet", "khushboo", "thikana", "rplus", "assam", "enterr10",
-            "colors", "rongon", "rongeon",
-        ]
-    ):
+    if any(k in low for k in ["sony aath", "kolkata", "sonar", "rupshi", "rupsi", "ghanta", "sangeet", "khushboo", "thikana", "rplus", "assam", "enterr10", "colors", "rongon", "rongeon"]):
         return "INDIAN BANGLA"
-    if any(
-        k in low
-        for k in [
-            "bangla", "peace tv", "dhoom", "iqra", "ntv", "rtv", "etv",
-            "maasranga", "deepto", "ekhon", "ekattor", "jamuna", "news 24",
-            "channel 24", "dbc", "independent", "sa tv", "asian tv", "gazi",
-            "channel 9", "desh", "boishakhi", "mohona", "nexus", "bijoy",
-            "global tv", "my tv", "ananda", "btv", "channel i",
-        ]
-    ):
+    if any(k in low for k in ["bangla", "peace tv", "dhoom", "iqra", "ntv", "rtv", "etv", "maasranga", "deepto", "ekhon", "ekattor", "jamuna", "news 24", "channel 24", "dbc", "independent", "sa tv", "asian tv", "gazi", "channel 9", "desh", "boishakhi", "mohona", "nexus", "bijoy", "global tv", "my tv", "ananda", "btv", "channel i"]):
         return "BANGLA"
-    if any(
-        k in low
-        for k in [
-            "hindi", "goldmines", "dangal", "shemaroo", "dhamaal", "b4u",
-            "dabangg", "zoom", "manoranjan", "pictures", "and tv", "bharat",
-            "india", "tashan", "jalwa", "taaza", "dhinchak", "9xm", "mastiii",
-            "samachar", "network 10",
-        ]
-    ):
+    if any(k in low for k in ["hindi", "goldmines", "dangal", "shemaroo", "dhamaal", "b4u", "dabangg", "zoom", "manoranjan", "pictures", "and tv", "bharat", "india", "tashan", "jalwa", "taaza", "dhinchak", "9xm", "mastiii", "samachar", "network 10"]):
         return "HINDI"
     return "ENGLISH (MOVIES & ENTERTAINMENT)"
 
@@ -346,12 +323,10 @@ def guess_group(name: str, slug: str) -> str:
 def smart_name_match_score(source_name: str, source_slug: str, source_url: str, target_name: str) -> int:
     if is_noise_source(source_name, source_slug):
         return 0
-
     t_norm = normalize_name(target_name)
     s_norm = normalize_name(source_name)
     sl_norm = normalize_name((source_slug or "").replace("-", " "))
     u_low = (source_url or "").lower()
-
     if not t_norm:
         return 0
     if s_norm and t_norm == s_norm:
@@ -362,18 +337,9 @@ def smart_name_match_score(source_name: str, source_slug: str, source_url: str, 
     for key, aliases in CHANNEL_ALIASES.items():
         key_norm = normalize_name(key)
         alias_norms = [normalize_name(a) for a in aliases] + [key_norm]
-        t_hit = (t_norm == key_norm) or any(
-            a and (a == t_norm or f" {a} " in f" {t_norm} ") for a in alias_norms
-        )
+        t_hit = (t_norm == key_norm) or any(a and (a == t_norm or f" {a} " in f" {t_norm} ") for a in alias_norms)
         s_hit = any(
-            a
-            and (
-                a == s_norm
-                or a == sl_norm
-                or (s_norm and a in s_norm)
-                or a.replace(" ", "") in u_low
-                or a.replace(" ", "_") in u_low
-            )
+            a and (a == s_norm or a == sl_norm or (s_norm and a in s_norm) or a.replace(" ", "") in u_low or a.replace(" ", "_") in u_low)
             for a in alias_norms
         )
         if t_hit and s_hit:
@@ -415,13 +381,16 @@ def _headers_for_url(url: str) -> dict:
 
 
 def is_alive_stream(url: str) -> bool:
+    u = (url or "").strip()
+    if not u.startswith(("http://", "https://")):
+        return False
     with _CACHE_LOCK:
-        if url in _URL_CACHE:
-            return _URL_CACHE[url]
+        if u in _URL_CACHE:
+            return _URL_CACHE[u]
 
     alive = False
     try:
-        r = _SESSION.get(url, headers=_headers_for_url(url), timeout=4, stream=True)
+        r = _SESSION.get(u, headers=_headers_for_url(u), timeout=4, stream=True)
         if 200 <= r.status_code < 400:
             chunk = b""
             for part in r.iter_content(chunk_size=1024):
@@ -441,12 +410,17 @@ def is_alive_stream(url: str) -> bool:
         alive = False
 
     with _CACHE_LOCK:
-        _URL_CACHE[url] = alive
+        _URL_CACHE[u] = alive
     return alive
 
 
+def extract_path_and_query(url: str) -> str:
+    parsed = urlparse(url)
+    path = parsed.path or ""
+    return f"{path}?{parsed.query}" if parsed.query else path
+
+
 def mirror_url_across_servers(url: str) -> list:
-    """একটি aynaott স্ট্রিম URL-কে tvsen3, tvsen5, tvsen6, tvsen7-এ মিরর করে।"""
     u = (url or "").strip()
     if not u:
         return []
@@ -454,11 +428,87 @@ def mirror_url_across_servers(url: str) -> list:
     parsed = urlparse(u)
     if parsed.netloc.endswith(".aynaott.com"):
         suffix = u[len(f"{parsed.scheme}://{parsed.netloc}") :]
-        for srv in AYNA_SERVERS:
+        for srv in TVSEN_SERVERS:
             cand = f"{srv}{suffix}"
             if cand not in out:
                 out.append(cand)
     return out
+
+
+def build_tvsen_candidates(slug: str, seed_urls: list[str]) -> list[str]:
+    paths: list[str] = []
+
+    def add_path(p: str) -> None:
+        p = (p or "").strip()
+        if not p.startswith("/"):
+            p = "/" + p
+        if p not in paths:
+            paths.append(p)
+
+    for kp in KNOWN_STREAM_PATHS.get(slug, []):
+        add_path(kp)
+
+    for u in seed_urls:
+        if "aynaott.com" in u:
+            add_path(extract_path_and_query(u))
+
+    clean_slug = slug.replace("-", "")
+    add_path(f"{slug}/index.m3u8")
+    add_path(f"{slug}/playlist.m3u8")
+    if clean_slug != slug:
+        add_path(f"{clean_slug}/index.m3u8")
+
+    candidates: list[str] = []
+    for srv in TVSEN_SERVERS:
+        for p in paths:
+            candidates.append(f"{srv}{p}")
+    return candidates
+
+
+def extract_json_entries(obj, out: list):
+    stream_rx = re.compile(r'https?://[^\s"\'<>\\]+\.(?:m3u8|mpd)(?:\?[^\s"\'<>\\]*)?', re.IGNORECASE)
+    if isinstance(obj, dict):
+        name = str(obj.get("name") or obj.get("title") or obj.get("channelName") or "").strip()
+        slug = str(obj.get("slug") or obj.get("id") or "").strip().lower()
+        for key in ("stream_url", "streamUrl", "url", "playbackUrl", "hls", "mpd"):
+            val = obj.get(key)
+            if isinstance(val, str) and stream_rx.search(val):
+                out.append({"name": name, "slug": slug, "url": val.strip()})
+        for v in obj.values():
+            extract_json_entries(v, out)
+    elif isinstance(obj, list):
+        for item in obj:
+            extract_json_entries(item, out)
+
+
+def fetch_dynamic_api_streams() -> list:
+    discovered = []
+    seen = set()
+    for api_url in AYNA_API_ENDPOINTS:
+        raw = fetch_text(api_url, timeout=5)
+        if not raw:
+            continue
+        try:
+            data = json.loads(raw)
+        except Exception:
+            continue
+        entries = []
+        extract_json_entries(data, entries)
+        for e in entries:
+            for cand in mirror_url_across_servers(e["url"]):
+                if cand in seen:
+                    continue
+                seen.add(cand)
+                if is_alive_stream(cand):
+                    slug = e["slug"] or re.sub(r"[^a-z0-9]+", "-", normalize_name(e["name"])).strip("-")
+                    name = e["name"] or infer_name_from_url(cand)
+                    discovered.append({
+                        "slug": slug or "channel",
+                        "name": name,
+                        "group": guess_group(name, slug),
+                        "url": cand,
+                    })
+    return discovered
 
 
 def load_cached_catalog() -> list:
@@ -495,7 +545,7 @@ def save_catalog_json(entries: list):
 
 def build_base_catalog_and_streams() -> tuple:
     by_slug = {}
-    urls_by_slug = {}
+    seed_urls_by_slug = {}
 
     def register(slug: str, name: str, group: str, stream_url: str = ""):
         s = (slug or "").strip().lower()
@@ -506,43 +556,37 @@ def build_base_catalog_and_streams() -> tuple:
         u = (stream_url or "").strip()
 
         if s not in by_slug:
-            by_slug[s] = {"slug": s, "name": n, "group": g, "stream_url": u}
-            urls_by_slug[s] = []
+            by_slug[s] = {"slug": s, "name": n, "group": g, "stream_url": ""}
+            seed_urls_by_slug[s] = []
         else:
             if n and by_slug[s]["name"] == s.replace("-", " ").title():
                 by_slug[s]["name"] = n
             if g:
                 by_slug[s]["group"] = g
-            if u and not by_slug[s]["stream_url"]:
-                by_slug[s]["stream_url"] = u
 
-        for cand in mirror_url_across_servers(u):
-            if cand not in urls_by_slug[s]:
-                urls_by_slug[s].append(cand)
+        if u and u not in seed_urls_by_slug[s]:
+            seed_urls_by_slug[s].append(u)
 
     for item in INITIAL_SPORTS_CATALOG:
         register(item["slug"], item["name"], item["group"], item.get("stream_url", ""))
 
-    for cached in load_cached_catalog():
-        if isinstance(cached, dict):
-            register(
-                cached.get("slug", ""),
-                cached.get("name", ""),
-                cached.get("group", ""),
-                cached.get("stream_url") or cached.get("url") or "",
-            )
+    if USE_CACHED_STREAMS:
+        for cached in load_cached_catalog():
+            if isinstance(cached, dict):
+                register(
+                    cached.get("slug", ""),
+                    cached.get("name", ""),
+                    cached.get("group", ""),
+                    cached.get("stream_url") or cached.get("url") or "",
+                )
 
     for slug, name, grp in KNOWN_CHANNELS:
         register(slug, name, grp, "")
 
-    stream_rx = re.compile(
-        r'https?://[^\s"\'<>\\]+\.(?:m3u8|mpd)(?:\?[^\s"\'<>\\]*)?',
-        re.IGNORECASE,
-    )
-    discovered_streams = []
-    seen_urls = set()
+    stream_rx = re.compile(r'https?://[^\s"\'<>\\]+\.(?:m3u8|mpd)(?:\?[^\s"\'<>\\]*)?', re.IGNORECASE)
+    discovered_streams = fetch_dynamic_api_streams()
+    seen_urls = {d["url"] for d in discovered_streams}
 
-    new_slugs = 0
     for page_url in AYNA_PAGES:
         html = fetch_text(page_url, timeout=6)
         if not html:
@@ -560,10 +604,29 @@ def build_base_catalog_and_streams() -> tuple:
                 continue
             slug = m.group(1).lower()
             label = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).strip() or slug.replace("-", " ").title()
-            if slug not in by_slug and not is_noise_source(label, slug):
-                new_slugs += 1
-                print(f"[NEW] Discovered slug -> [{guess_group(label, slug)}] {label} ({slug})", flush=True)
             register(slug, label, guess_group(label, slug), "")
+
+        json_entries = []
+        for script in soup.find_all("script"):
+            txt = script.string or script.get_text() or ""
+            if "m3u8" in txt or "mpd" in txt:
+                for m_json in re.findall(r"\{[^{}]*(?:m3u8|mpd)[^{}]*\}", txt):
+                    try:
+                        extract_json_entries(json.loads(m_json), json_entries)
+                    except Exception:
+                        pass
+        for je in json_entries:
+            for cand in mirror_url_across_servers(je["url"]):
+                if cand not in seen_urls and is_alive_stream(cand):
+                    seen_urls.add(cand)
+                    s_slug = je["slug"] or page_slug or "channel"
+                    s_name = je["name"] or page_name or infer_name_from_url(cand)
+                    discovered_streams.append({
+                        "name": s_name,
+                        "slug": s_slug,
+                        "group": guess_group(s_name, s_slug),
+                        "url": cand,
+                    })
 
         if page_slug and not is_noise_source(page_name, page_slug):
             for raw_u in stream_rx.findall(html.replace("\\/", "/")):
@@ -577,99 +640,58 @@ def build_base_catalog_and_streams() -> tuple:
                             "url": cand,
                         })
 
-    print(
-        f"[INFO] Catalog ready: {len(by_slug)} unique channels ({new_slugs} newly found on pages)",
-        flush=True,
-    )
-    return by_slug, urls_by_slug, discovered_streams
+    return by_slug, seed_urls_by_slug, discovered_streams
 
 
-def fetch_stream_for_channel(ch: dict, existing_urls: list = None) -> list:
-    results = []
-    seen = set()
-    page_url = f"{AYNA_BASE}/live-tvs/{ch['slug']}"
+def fetch_live_mirrors_for_channel(ch: dict, seed_urls: list[str]) -> list[dict]:
+    slug = ch["slug"]
+    page_url = f"{AYNA_BASE}/live-tvs/{slug}"
     html = fetch_text(page_url, timeout=5)
 
-    stream_rx = re.compile(
-        r'https?://[^\s"\'<>\\]+\.(?:m3u8|mpd)(?:\?[^\s"\'<>\\]*)?',
-        re.IGNORECASE,
-    )
+    stream_rx = re.compile(r'https?://[^\s"\'<>\\]+\.(?:m3u8|mpd)(?:\?[^\s"\'<>\\]*)?', re.IGNORECASE)
+    html_urls = [u.strip() for u in stream_rx.findall(html.replace("\\/", "/"))] if html else []
 
-    candidates = []
-    if html:
-        for raw_u in stream_rx.findall(html.replace("\\/", "/")):
-            candidates.extend(mirror_url_across_servers(raw_u.strip()))
+    all_seeds = list(seed_urls) + html_urls
+    candidates = build_tvsen_candidates(slug, all_seeds)
 
-    # জানা টোকেন/পাথ থাকলে সব tvsen সার্ভারে চেক
-    for u in existing_urls or []:
-        candidates.extend(mirror_url_across_servers(u))
+    external_urls = []
+    for u in all_seeds:
+        if "aynaott.com" not in u and u not in external_urls:
+            external_urls.append(u)
 
-    # slug ভিত্তিক কমন পাথ চেক
-    slug = ch["slug"]
-    for srv in AYNA_SERVERS:
-        for path in (
-            f"/{slug}/index.m3u8",
-            f"/{slug}/playlist.m3u8",
-            f"/{slug.replace('-', '')}/index.m3u8",
-        ):
-            cand = f"{srv}{path}"
-            if cand not in candidates:
-                candidates.append(cand)
+    live_urls: list[str] = []
+    seen = set()
 
-    for cand in candidates:
-        if cand in seen:
+    for u in candidates + external_urls:
+        if u in seen:
             continue
-        seen.add(cand)
-        if is_alive_stream(cand):
-            results.append({
-                "slug": ch["slug"],
-                "name": ch["name"],
-                "group": ch["group"],
-                "url": cand,
-            })
+        seen.add(u)
+        if is_alive_stream(u):
+            live_urls.append(u)
 
-    return results
+    ordered: list[str] = []
+    for srv in TVSEN_SERVERS:
+        for u in live_urls:
+            if u.startswith(srv) and u not in ordered:
+                ordered.append(u)
+    for u in live_urls:
+        if u not in ordered:
+            ordered.append(u)
 
-
-def parse_existing_m3u(m3u_path: str) -> list:
-    if not os.path.exists(m3u_path):
-        return []
-    with open(m3u_path, "r", encoding="utf-8", errors="ignore") as f:
-        lines = f.read().splitlines()
-
-    parsed = []
-    cur_name = ""
-    cur_group = "BANGLA"
-    for raw in lines:
-        line = raw.strip()
-        if not line:
-            continue
-        if line.startswith("#EXTINF:"):
-            m_grp = re.search(r'group-title=["\']([^"\']*)["\']', line, re.IGNORECASE)
-            cur_group = m_grp.group(1).strip() if m_grp else "BANGLA"
-            cur_name = line.split(",", 1)[1].strip() if "," in line else "Channel"
-        elif not line.startswith("#"):
-            urls = [u.strip() for u in re.split(r"\s{2,}", line) if u.strip()]
-            slug = re.sub(r"[^a-z0-9]+", "-", normalize_name(cur_name)).strip("-")
-            for u in urls:
-                parsed.append({
-                    "slug": slug or "channel",
-                    "name": cur_name or "Channel",
-                    "group": cur_group or guess_group(cur_name, slug),
-                    "url": u,
-                })
-            cur_name = ""
-    return parsed
+    return [
+        {"slug": slug, "name": ch["name"], "group": ch["group"], "url": u}
+        for u in ordered
+    ]
 
 
 def attach_new_links_to_catalog(incoming_links: list, by_slug: dict, urls_by_slug: dict) -> list:
-    attached = 0
-    created = 0
-
     for item in incoming_links:
         u = (item.get("url") or item.get("stream_url") or "").strip()
         if not u:
             continue
+        if STRICT_LIVE_ONLY and not is_alive_stream(u):
+            continue
+
         name = (item.get("name") or "").strip()
         slug = (item.get("slug") or "").strip().lower()
         grp = (item.get("group") or "").strip()
@@ -692,8 +714,7 @@ def attach_new_links_to_catalog(incoming_links: list, by_slug: dict, urls_by_slu
             target = by_slug[best_slug]
             if u not in urls_by_slug[best_slug]:
                 urls_by_slug[best_slug].append(u)
-                attached += 1
-            if not target["stream_url"] or any(s in u for s in AYNA_SERVERS):
+            if not target["stream_url"]:
                 target["stream_url"] = u
             if grp:
                 target["group"] = grp
@@ -707,9 +728,7 @@ def attach_new_links_to_catalog(incoming_links: list, by_slug: dict, urls_by_slu
             new_grp = grp or guess_group(new_name, new_slug)
             by_slug[new_slug] = {"slug": new_slug, "name": new_name, "group": new_grp, "stream_url": u}
             urls_by_slug[new_slug] = [u]
-            created += 1
 
-    print(f"[AUTO-SUMMARY] Attached: {attached} | New channels added: {created}", flush=True)
     return list(by_slug.values())
 
 
@@ -719,15 +738,10 @@ def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
     m3u_items = []
     for e in catalog_entries:
         s = e["slug"]
-        raw_urls = list(urls_by_slug.get(s) or [])
-        primary_u = (e.get("stream_url") or "").strip()
-        if primary_u:
-            raw_urls = [primary_u] + raw_urls
-
-        # tvsen3/5/6/7 লিংকগুলো আগে রেখে duplicate বাদ
+        raw_urls = [u for u in (urls_by_slug.get(s) or []) if (not STRICT_LIVE_ONLY or is_alive_stream(u))]
         ordered = []
         seen = set()
-        for srv in AYNA_SERVERS:
+        for srv in TVSEN_SERVERS:
             for u in raw_urls:
                 if u.startswith(srv) and u not in seen:
                     seen.add(u)
@@ -738,6 +752,7 @@ def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
                 ordered.append(u)
 
         if ordered:
+            e["stream_url"] = ordered[0]
             m3u_items.append({
                 "slug": s,
                 "name": e["name"],
@@ -758,7 +773,7 @@ def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
     with open(AYNA_M3U_OUT, "w", encoding="utf-8") as f:
         f.write("\n".join(m3u_lines).strip() + "\n")
 
-    print(f"[SYNC OK] Catalog: {len(catalog_entries)} | Active M3U items: {len(m3u_items)}", flush=True)
+    print(f"[SYNC OK] Live M3U & JSON items: {len(m3u_items)}", flush=True)
     return m3u_items
 
 
@@ -791,6 +806,7 @@ def merge_into_playlist(items: list, playlist_path: str):
                         if (
                             u
                             and u not in existing_set
+                            and (not STRICT_LIVE_ONLY or is_alive_stream(u))
                             and smart_name_match_score(it.get("name", ""), it.get("slug", ""), u, ch_name) >= 60
                         ):
                             new_for_ch.append(u)
@@ -799,34 +815,40 @@ def merge_into_playlist(items: list, playlist_path: str):
                 if new_for_ch:
                     lines[j] = "  ".join(existing_urls + new_for_ch)
                     added_count += len(new_for_ch)
-                    print(f"[MERGED] {ch_name}: +{len(new_for_ch)} link(s)", flush=True)
+                    print(f"[MERGED] {ch_name}: +{len(new_for_ch)} live link(s)", flush=True)
                 i = j + 1
                 continue
         i += 1
 
     with open(playlist_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines).rstrip() + "\n")
-    print(f"[DONE] Total new AynaOTT links merged into {playlist_path}: {added_count}", flush=True)
+    print(f"[DONE] Total new live links merged into {playlist_path}: {added_count}", flush=True)
 
 
 if __name__ == "__main__":
-    by_slug, urls_by_slug, page_streams = build_base_catalog_and_streams()
-
+    by_slug, seed_map, page_streams = build_base_catalog_and_streams()
+    urls_by_slug = {s: [] for s in by_slug}
     incoming = list(page_streams)
-    incoming.extend(parse_existing_m3u(AYNA_M3U_OUT))
 
     catalog_list = list(by_slug.values())
-    with ThreadPoolExecutor(max_workers=20) as ex:
+    with ThreadPoolExecutor(max_workers=24) as ex:
         fmap = {
-            ex.submit(fetch_stream_for_channel, ch, urls_by_slug.get(ch["slug"], [])): ch
+            ex.submit(fetch_live_mirrors_for_channel, ch, seed_map.get(ch["slug"], [])): ch
             for ch in catalog_list
         }
         for fut in as_completed(fmap):
             try:
-                res_list = fut.result() or []
-                for res in res_list:
+                rows = fut.result() or []
+                for res in rows:
                     incoming.append(res)
-                    print(f"[ALIVE] [{res['group']}] {res['name']} -> {res['url']}", flush=True)
+                if rows:
+                    servers_hit = sorted({
+                        urlparse(r["url"]).netloc for r in rows if "aynaott.com" in r["url"]
+                    })
+                    print(
+                        f"[LIVE] [{rows[0]['group']}] {rows[0]['name']} -> {len(rows)} link(s) ({', '.join(servers_hit)})",
+                        flush=True,
+                    )
             except Exception:
                 pass
 
