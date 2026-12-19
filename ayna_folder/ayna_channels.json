@@ -21,9 +21,9 @@
     "slug": "tsn-2",
     "name": "TSN 2",
     "group": "SPORTS",
-    "url": "https://tvsen5.aynaott.com/tsn2/index.m3u8",
+    "url": "https://tvsen5.aynaott.com/tsn2/mono.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/tsn2/index.m3u8"
+      "https://tvsen5.aynaott.com/tsn2/mono.m3u8"
     ]
   },
   {
@@ -39,9 +39,9 @@
     "slug": "willow-sports-2",
     "name": "Willow Sports 2",
     "group": "SPORTS",
-    "url": "https://tvsen3.aynaott.com/Sports1/mono.m3u8",
+    "url": "https://tvsen5.aynaott.com/sdruntsAFfgg/index.m3u8",
     "urls": [
-      "https://tvsen3.aynaott.com/Sports1/mono.m3u8"
+      "https://tvsen5.aynaott.com/sdruntsAFfgg/index.m3u8"
     ]
   },
   {
@@ -102,9 +102,9 @@
     "slug": "sports-first-tv",
     "name": "Sports First TV",
     "group": "SPORTS",
-    "url": "https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8",
+    "url": "https://tvsen6.aynaott.com/sportsfirsttv/mono.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8"
+      "https://tvsen6.aynaott.com/sportsfirsttv/mono.m3u8"
     ]
   },
   {
@@ -129,9 +129,9 @@
     "slug": "kolkata-tv",
     "name": "kolkata TV",
     "group": "INDIAN BANGLA",
-    "url": "https://tvsen6.aynaott.com/kolkatatv/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/kolkatatv/mono.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/kolkatatv/index.m3u8"
+      "https://tvsen6.aynaott.com/kolkatatv/mono.m3u8"
     ]
   },
   {
@@ -165,9 +165,9 @@
     "slug": "iqra-bangla",
     "name": "IQRA Bangla",
     "group": "BANGLA",
-    "url": "https://tvsen5.aynaott.com/iqrabangla/mono.m3u8",
+    "url": "https://tvsen5.aynaott.com/iqrabangla/index.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/iqrabangla/mono.m3u8"
+      "https://tvsen5.aynaott.com/iqrabangla/index.m3u8"
     ]
   },
   {
@@ -915,6 +915,33 @@
     "url": "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8",
     "urls": [
       "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8"
+    ]
+  },
+  {
+    "slug": "bharat-samachar",
+    "name": "Bharat Samachar",
+    "group": "HINDI",
+    "url": "https://tvsen3.aynaott.com/m94BZDYb/index.m3u8",
+    "urls": [
+      "https://tvsen3.aynaott.com/m94BZDYb/index.m3u8"
+    ]
+  },
+  {
+    "slug": "dangal",
+    "name": "Dangal",
+    "group": "HINDI",
+    "url": "https://tvsen3.aynaott.com/qPNg4LJK/index.m3u8",
+    "urls": [
+      "https://tvsen3.aynaott.com/qPNg4LJK/index.m3u8"
+    ]
+  },
+  {
+    "slug": "dangal-2",
+    "name": "Dangal 2",
+    "group": "HINDI",
+    "url": "https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8",
+    "urls": [
+      "https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8"
     ]
   }
 ]

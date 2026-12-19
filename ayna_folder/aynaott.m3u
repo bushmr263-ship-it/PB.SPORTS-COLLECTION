@@ -4,11 +4,11 @@ https://tvsen7.aynaott.com/asports-bkp/index.m3u8
 #EXTINF:-1 group-title="SPORTS",TSN 1
 https://tvsen5.aynaott.com/tsn1/index.m3u8
 #EXTINF:-1 group-title="SPORTS",TSN 2
-https://tvsen5.aynaott.com/tsn2/index.m3u8
+https://tvsen5.aynaott.com/tsn2/mono.m3u8
 #EXTINF:-1 group-title="SPORTS",Willow TV
 https://tvsen3.aynaott.com/Sports1/mono.m3u8
 #EXTINF:-1 group-title="SPORTS",Willow Sports 2
-https://tvsen3.aynaott.com/Sports1/mono.m3u8
+https://tvsen5.aynaott.com/sdruntsAFfgg/index.m3u8
 #EXTINF:-1 group-title="SPORTS",TNT Sport 1
 https://tvsen5.aynaott.com/asdfadsf/index.m3u8
 #EXTINF:-1 group-title="SPORTS",T Sports HD
@@ -22,13 +22,13 @@ https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8
 #EXTINF:-1 group-title="SPORTS",Xtrem Sports
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8
 #EXTINF:-1 group-title="SPORTS",Sports First TV
-https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8
+https://tvsen6.aynaott.com/sportsfirsttv/mono.m3u8
 #EXTINF:-1 group-title="SPORTS",Goal TV
 https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8
 #EXTINF:-1 group-title="BANGLA",Channel I
 https://tvsen6.aynaott.com/FNHpYdAfsdrhgAdfsw/index.m3u8
 #EXTINF:-1 group-title="INDIAN BANGLA",kolkata TV
-https://tvsen6.aynaott.com/kolkatatv/index.m3u8
+https://tvsen6.aynaott.com/kolkatatv/mono.m3u8
 #EXTINF:-1 group-title="BANGLA",TV9 Bangla
 https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9banaen8yq/liveabr/playlist.m3u8
 #EXTINF:-1 group-title="BANGLA",ATN Bangla
@@ -36,7 +36,7 @@ https://tvsen5.aynaott.com/xftyxmxymnmAF/index.m3u8
 #EXTINF:-1 group-title="BANGLA",Ekhon TV
 https://tvsen6.aynaott.com/fbgZdfyjudjdj/index.m3u8
 #EXTINF:-1 group-title="BANGLA",IQRA Bangla
-https://tvsen5.aynaott.com/iqrabangla/mono.m3u8
+https://tvsen5.aynaott.com/iqrabangla/index.m3u8
 #EXTINF:-1 group-title="BANGLA",NTV
 https://tvsen5.aynaott.com/xV4jEfdbtundrdfty/index.m3u8
 #EXTINF:-1 group-title="BANGLA",Bangla Vision
@@ -203,3 +203,9 @@ https://tvsen3.aynaott.com/P2hjvFHV/index.m3u8
 https://tvsen6.aynaott.com/hT5jHczt/index.m3u8
 #EXTINF:-1 group-title="HINDI",News 1 India
 https://tvsen6.aynaott.com/TaVfw58T/index.m3u8
+#EXTINF:-1 group-title="HINDI",Bharat Samachar
+https://tvsen3.aynaott.com/m94BZDYb/index.m3u8
+#EXTINF:-1 group-title="HINDI",Dangal
+https://tvsen3.aynaott.com/qPNg4LJK/index.m3u8
+#EXTINF:-1 group-title="HINDI",Dangal 2
+https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8

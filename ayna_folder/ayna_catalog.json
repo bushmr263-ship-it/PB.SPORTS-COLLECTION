@@ -15,7 +15,7 @@
     "slug": "tsn-2",
     "name": "TSN 2",
     "group": "SPORTS",
-    "stream_url": "https://tvsen5.aynaott.com/tsn2/index.m3u8"
+    "stream_url": "https://tvsen5.aynaott.com/tsn2/mono.m3u8"
   },
   {
     "slug": "willow-tv",
@@ -27,7 +27,7 @@
     "slug": "willow-sports-2",
     "name": "Willow Sports 2",
     "group": "SPORTS",
-    "stream_url": "https://tvsen3.aynaott.com/Sports1/mono.m3u8"
+    "stream_url": "https://tvsen5.aynaott.com/sdruntsAFfgg/index.m3u8"
   },
   {
     "slug": "tnt-sport-1",
@@ -69,7 +69,7 @@
     "slug": "sports-first-tv",
     "name": "Sports First TV",
     "group": "SPORTS",
-    "stream_url": "https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/sportsfirsttv/mono.m3u8"
   },
   {
     "slug": "goal-tv",
@@ -87,7 +87,7 @@
     "slug": "kolkata-tv",
     "name": "kolkata TV",
     "group": "INDIAN BANGLA",
-    "stream_url": "https://tvsen6.aynaott.com/kolkatatv/index.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/kolkatatv/mono.m3u8"
   },
   {
     "slug": "tv9-bangla",
@@ -111,7 +111,7 @@
     "slug": "iqra-bangla",
     "name": "IQRA Bangla",
     "group": "BANGLA",
-    "stream_url": "https://tvsen5.aynaott.com/iqrabangla/mono.m3u8"
+    "stream_url": "https://tvsen5.aynaott.com/iqrabangla/index.m3u8"
   },
   {
     "slug": "ntv",
@@ -610,5 +610,23 @@
     "name": "News 1 India",
     "group": "HINDI",
     "stream_url": "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8"
+  },
+  {
+    "slug": "bharat-samachar",
+    "name": "Bharat Samachar",
+    "group": "HINDI",
+    "stream_url": "https://tvsen3.aynaott.com/m94BZDYb/index.m3u8"
+  },
+  {
+    "slug": "dangal",
+    "name": "Dangal",
+    "group": "HINDI",
+    "stream_url": "https://tvsen3.aynaott.com/qPNg4LJK/index.m3u8"
+  },
+  {
+    "slug": "dangal-2",
+    "name": "Dangal 2",
+    "group": "HINDI",
+    "stream_url": "https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8"
   }
 ]
