@@ -640,5 +640,11 @@
     "name": "Manoranjan TV",
     "group": "HINDI",
     "stream_url": "https://tvsen6.aynaott.com/vhu6qz5Nsd/index.m3u8"
+  },
+  {
+    "slug": "shemaroo-tv",
+    "name": "Shemaroo TV",
+    "group": "HINDI",
+    "stream_url": "https://tvsen3.aynaott.com/27jCLCUX/index.m3u8"
   }
 ]
