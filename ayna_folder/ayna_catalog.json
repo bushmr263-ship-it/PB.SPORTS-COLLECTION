@@ -1,15 +1,21 @@
 [
   {
+    "slug": "a-sports",
+    "name": "A Sports",
+    "group": "SPORTS",
+    "stream_url": "https://tvsen7.aynaott.com/asports-bkp/index.m3u8"
+  },
+  {
     "slug": "tsn-1",
     "name": "TSN 1",
     "group": "SPORTS",
-    "stream_url": "https://tvsen5.aynaott.com/tsn1/mono.m3u8"
+    "stream_url": "https://tvsen5.aynaott.com/tsn1/playlist.m3u8"
   },
   {
     "slug": "tsn-2",
     "name": "TSN 2",
     "group": "SPORTS",
-    "stream_url": "https://tvsen5.aynaott.com/tsn2/mono.m3u8"
+    "stream_url": "https://tvsen5.aynaott.com/tsn2/playlist.m3u8"
   },
   {
     "slug": "willow-tv",
@@ -63,7 +69,7 @@
     "slug": "sports-first-tv",
     "name": "Sports First TV",
     "group": "SPORTS",
-    "stream_url": "https://tvsen6.aynaott.com/sportsfirsttv/mono.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8"
   },
   {
     "slug": "goal-tv",
@@ -81,7 +87,7 @@
     "slug": "kolkata-tv",
     "name": "kolkata TV",
     "group": "INDIAN BANGLA",
-    "stream_url": "https://tvsen6.aynaott.com/kolkatatv/mono.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/kolkatatv/playlist.m3u8"
   },
   {
     "slug": "tv9-bangla",
@@ -105,7 +111,7 @@
     "slug": "iqra-bangla",
     "name": "IQRA Bangla",
     "group": "BANGLA",
-    "stream_url": "https://tvsen5.aynaott.com/iqrabangla/mono.m3u8"
+    "stream_url": "https://tvsen5.aynaott.com/iqrabangla/playlist.m3u8"
   },
   {
     "slug": "ntv",
@@ -123,7 +129,7 @@
     "slug": "rtv",
     "name": "RTV",
     "group": "BANGLA",
-    "stream_url": "https://tvsen6.aynaott.com/rtv/mono.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/rtv/playlist.m3u8"
   },
   {
     "slug": "etv",
@@ -303,7 +309,7 @@
     "slug": "sky-news",
     "name": "Sky News",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen5.aynaott.com/skynews/mono.m3u8"
+    "stream_url": "https://tvsen5.aynaott.com/skynews/playlist.m3u8"
   },
   {
     "slug": "msnbc-news",
@@ -381,7 +387,7 @@
     "slug": "bloomberg-tv",
     "name": "Bloomberg TV",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen6.aynaott.com/bloombergtv/mono.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/bloombergtv/playlist.m3u8"
   },
   {
     "slug": "abc-news",
@@ -405,7 +411,7 @@
     "slug": "mtv",
     "name": "MTV",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen6.aynaott.com/mtv/mono.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/mtv/playlist.m3u8"
   },
   {
     "slug": "amc",
@@ -561,7 +567,7 @@
     "slug": "travelxp",
     "name": "Travelxp",
     "group": "DOCUMENTARY",
-    "stream_url": "https://tvsen6.aynaott.com/travelxp/mono.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/travelxp/playlist.m3u8"
   },
   {
     "slug": "goldmines-movies",
@@ -574,5 +580,23 @@
     "name": "Goldmines Bollywood",
     "group": "HINDI",
     "stream_url": "https://tvsen6.aynaott.com/55xNrLdf/index.m3u8"
+  },
+  {
+    "slug": "republic-tv-bharat",
+    "name": "Republic TV Bharat",
+    "group": "HINDI",
+    "stream_url": "https://tvsen6.aynaott.com/faGd3tuq/index.m3u8"
+  },
+  {
+    "slug": "b4u-kadak",
+    "name": "B4U Kadak",
+    "group": "HINDI",
+    "stream_url": "https://tvsen3.aynaott.com/X9E6bxg3/index.m3u8"
+  },
+  {
+    "slug": "sadhna-prime-news",
+    "name": "Sadhna Prime News",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": "https://tvsen3.aynaott.com/P2hjvFHV/index.m3u8"
   }
 ]
