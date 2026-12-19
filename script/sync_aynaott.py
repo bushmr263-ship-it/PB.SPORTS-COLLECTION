@@ -95,17 +95,16 @@ SPORTS_PATH_HINTS = {
     "espn": ["espn/index.m3u8", "espn/playlist.m3u8"],
     "willow-tv": [
         "sdnrbyyyysdf/index.m3u8",
-        "Sports1/mono.m3u8",
         "willowtv/index.m3u8",
         "willow/index.m3u8",
         "willow/playlist.m3u8",
     ],
     "willow-sports-2": [
+        "Sports1/mono.m3u8",
         "sdruntsAFfgg/index.m3u8",
         "willowsports2/index.m3u8",
         "willow2/index.m3u8",
         "willow2/playlist.m3u8",
-        "Sports1/mono.m3u8",
     ],
     "tnt-sport-1": ["asdfadsf/index.m3u8", "tnt1/index.m3u8"],
     "t-sports-hd": [
@@ -412,7 +411,6 @@ def smart_name_match_score(source_name: str, source_slug: str, source_url: str, 
   if not t_norm:
     return 0
 
-  # Willow TV ও Willow Sports 2 যেন একে অপরের সাথে না মিলে
   if "willow" in t_norm and ("2" in t_norm or "sports 2" in t_norm):
     if "willow" in f"{s_norm} {sl_norm}" and not ("2" in f"{s_norm} {sl_norm}" or "sports 2" in f"{s_norm} {sl_norm}"):
       return 0
@@ -495,7 +493,6 @@ def is_alive_stream(url: str) -> bool:
 
 
 def generate_all_mirror_candidates(urls: list, extra_paths: list = None) -> list:
-  """যেকোনো লিংক বা পাথকে সব tvsen সার্ভারে ছড়িয়ে দেয়"""
   tails = []
   seen_tails = set()
 
@@ -622,7 +619,6 @@ def load_cached_catalog() -> list:
 
 
 def load_seed_urls_from_existing_m3u() -> dict:
-  """আগের aynaott.m3u ও playlist.m3u থেকে জানা পাথগুলো seed pool হিসেবে তোলে"""
   seeds = {}
   for path in [AYNA_M3U_OUT, PLAYLIST_PATH]:
     if not path or not os.path.exists(path):
@@ -707,7 +703,6 @@ def build_base_catalog_and_streams() -> tuple:
   for slug, name, grp in KNOWN_CHANNELS:
     register(slug, name, grp, "")
 
-  # আগের M3U seed pool থেকে জানা পাথগুলো সব tvsen সার্ভারে ছড়িয়ে রাখা
   for s_key, entry in by_slug.items():
     norm = normalize_name(entry["name"])
     seed_urls = list(m3u_seeds.get(norm, []))
@@ -854,7 +849,6 @@ def attach_new_links_to_catalog(incoming_links: list, by_slug: dict, urls_by_slu
 
 
 def pick_best_stream_for_slug(slug: str, candidates: list, fallback_url: str = "") -> str:
-  """SERVER_PRIORITY অনুযায়ী প্রথম লাইভ লিংক নেয়; না পেলে fallback রাখে"""
   ordered = sorted(
       dedup_preserve_order(candidates),
       key=server_rank,
@@ -872,15 +866,39 @@ def pick_best_stream_for_slug(slug: str, candidates: list, fallback_url: str = "
 def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
   m3u_items = []
   clean_catalog = []
+  used_urls = set()
 
-  for e in catalog_entries:
-    s = e["slug"]
+  priority_order = {"willow-tv": 0, "willow-sports-2": 1, "somoy-tv": 2}
+  ordered_entries = sorted(
+      catalog_entries,
+      key=lambda e: priority_order.get((e.get("slug") or "").lower(), 99),
+  )
+
+  for e in ordered_entries:
+    s = (e.get("slug") or "").strip().lower()
+    if not s:
+      continue
+
     fallback_url = normalize_stream_keep_token(e.get("stream_url") or "")
-    cands = dedup_preserve_order((urls_by_slug.get(s) or []) + ([fallback_url] if fallback_url else []))
+    cands = dedup_preserve_order(
+        (urls_by_slug.get(s) or []) + ([fallback_url] if fallback_url else [])
+    )
+
+    if s == "somoy-tv" and not cands:
+      cands = generate_all_mirror_candidates([], SPORTS_PATH_HINTS.get("somoy-tv", []))
+
     chosen_url = pick_best_stream_for_slug(s, cands, fallback_url)
+
+    if s in {"willow-tv", "willow-sports-2"} and chosen_url in used_urls:
+      alt_cands = [u for u in dedup_preserve_order(cands) if u != chosen_url]
+      chosen_url = pick_best_stream_for_slug(s, alt_cands, "")
+      if s == "willow-sports-2" and (not chosen_url or chosen_url in used_urls):
+        continue
+
     if not chosen_url:
       continue
 
+    used_urls.add(chosen_url)
     grp = guess_group(e["name"], s) or e["group"]
     entry = {
         "slug": s,
@@ -896,6 +914,28 @@ def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
         "url": chosen_url,
         "urls": [chosen_url],
     })
+
+  if not any(it["slug"] == "somoy-tv" for it in m3u_items):
+    somoy_cands = generate_all_mirror_candidates([], SPORTS_PATH_HINTS.get("somoy-tv", []))
+    somoy_url = pick_best_stream_for_slug(
+        "somoy-tv",
+        somoy_cands,
+        "https://tvsen6.aynaott.com/4XcqdofghuAsdsdfS/index.m3u8",
+    )
+    if somoy_url:
+      m3u_items.append({
+          "slug": "somoy-tv",
+          "name": "Somoy TV",
+          "group": "BANGLA",
+          "url": somoy_url,
+          "urls": [somoy_url],
+      })
+      clean_catalog.append({
+          "slug": "somoy-tv",
+          "name": "Somoy TV",
+          "group": "BANGLA",
+          "stream_url": somoy_url,
+      })
 
   save_catalog_json(clean_catalog)
 
