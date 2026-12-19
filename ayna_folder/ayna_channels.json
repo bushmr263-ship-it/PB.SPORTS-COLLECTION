@@ -5,7 +5,8 @@
     "group": "SPORTS",
     "url": "https://tvsen5.aynaott.com/tsn1/index.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/tsn1/index.m3u8"
+      "https://tvsen5.aynaott.com/tsn1/index.m3u8",
+      "https://tvsen5.aynaott.com/tsn1/playlist.m3u8"
     ]
   },
   {
@@ -14,7 +15,8 @@
     "group": "SPORTS",
     "url": "https://tvsen5.aynaott.com/tsn2/index.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/tsn2/index.m3u8"
+      "https://tvsen5.aynaott.com/tsn2/index.m3u8",
+      "https://tvsen5.aynaott.com/tsn2/playlist.m3u8"
     ]
   },
   {
@@ -45,6 +47,15 @@
     ]
   },
   {
+    "slug": "bein-sports-1",
+    "name": "Bein Sports 1",
+    "group": "SPORTS",
+    "url": "https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8",
+    "urls": [
+      "https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8"
+    ]
+  },
+  {
     "slug": "cricket-gold",
     "name": "Cricket Gold",
     "group": "SPORTS",
@@ -66,8 +77,9 @@
     "slug": "sports-first-tv",
     "name": "Sports First TV",
     "group": "SPORTS",
-    "url": "https://tvsen6.aynaott.com/sportsfirsttv/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8",
     "urls": [
+      "https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8",
       "https://tvsen6.aynaott.com/sportsfirsttv/index.m3u8",
       "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8"
     ]
@@ -96,7 +108,8 @@
     "group": "INDIAN BANGLA",
     "url": "https://tvsen6.aynaott.com/kolkatatv/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/kolkatatv/index.m3u8"
+      "https://tvsen6.aynaott.com/kolkatatv/index.m3u8",
+      "https://tvsen6.aynaott.com/kolkatatv/playlist.m3u8"
     ]
   },
   {
@@ -132,7 +145,8 @@
     "group": "BANGLA",
     "url": "https://tvsen5.aynaott.com/iqrabangla/index.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/iqrabangla/index.m3u8"
+      "https://tvsen5.aynaott.com/iqrabangla/index.m3u8",
+      "https://tvsen5.aynaott.com/iqrabangla/playlist.m3u8"
     ]
   },
   {
@@ -160,8 +174,8 @@
     "url": "https://tvsen5.aynaott.com/ba47dHpDk3Sesdy/index.m3u8",
     "urls": [
       "https://tvsen5.aynaott.com/ba47dHpDk3Sesdy/index.m3u8",
-      "https://tvsen6.aynaott.com/rtv/index.m3u8",
-      "https://tvsen6.aynaott.com/rtv/playlist.m3u8"
+      "https://tvsen6.aynaott.com/rtv/playlist.m3u8",
+      "https://tvsen6.aynaott.com/rtv/index.m3u8"
     ]
   },
   {
@@ -417,13 +431,22 @@
     ]
   },
   {
+    "slug": "disney-xd",
+    "name": "Disney XD",
+    "group": "CARTOON",
+    "url": "https://tvsen5.aynaott.com/disney/index.m3u8",
+    "urls": [
+      "https://tvsen5.aynaott.com/disney/index.m3u8"
+    ]
+  },
+  {
     "slug": "travelxp",
     "name": "Travelxp",
     "group": "DOCUMENTARY",
-    "url": "https://tvsen6.aynaott.com/travelxp/index.m3u8",
+    "url": "https://tvsen6.aynaott.com/travelxp/playlist.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/travelxp/index.m3u8",
-      "https://tvsen6.aynaott.com/travelxp/playlist.m3u8"
+      "https://tvsen6.aynaott.com/travelxp/playlist.m3u8",
+      "https://tvsen6.aynaott.com/travelxp/index.m3u8"
     ]
   },
   {
@@ -477,7 +500,8 @@
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
     "url": "https://tvsen5.aynaott.com/skynews/index.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/skynews/index.m3u8"
+      "https://tvsen5.aynaott.com/skynews/index.m3u8",
+      "https://tvsen5.aynaott.com/skynews/playlist.m3u8"
     ]
   },
   {
@@ -544,6 +568,15 @@
     ]
   },
   {
+    "slug": "goldmines",
+    "name": "Goldmines",
+    "group": "HINDI",
+    "url": "https://tvsen3.aynaott.com/VamXuQH8/index.m3u8",
+    "urls": [
+      "https://tvsen3.aynaott.com/VamXuQH8/index.m3u8"
+    ]
+  },
+  {
     "slug": "goldmines-movies",
     "name": "Goldmines Movies",
     "group": "HINDI",
@@ -589,12 +622,12 @@
     ]
   },
   {
-    "slug": "hindi-movie-classic-24",
-    "name": "Hindi Movie Classic 24",
-    "group": "HINDI",
-    "url": "https://vods2.aynaott.com/hindimovies/index.m3u8",
+    "slug": "dhinchaak",
+    "name": "Dhinchaak",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "url": "https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8",
     "urls": [
-      "https://vods2.aynaott.com/hindimovies/index.m3u8"
+      "https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8"
     ]
   },
   {
@@ -612,7 +645,8 @@
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
     "url": "https://tvsen6.aynaott.com/bloombergtv/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/bloombergtv/index.m3u8"
+      "https://tvsen6.aynaott.com/bloombergtv/index.m3u8",
+      "https://tvsen6.aynaott.com/bloombergtv/playlist.m3u8"
     ]
   },
   {
@@ -821,15 +855,6 @@
     "url": "https://tvsen5.aynaott.com/disney/index.m3u8",
     "urls": [
       "https://tvsen5.aynaott.com/disney/index.m3u8"
-    ]
-  },
-  {
-    "slug": "drama-24",
-    "name": "Drama 24",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "url": "https://vods2.aynaott.com/gseriesDrama/index.m3u8",
-    "urls": [
-      "https://vods2.aynaott.com/gseriesDrama/index.m3u8"
     ]
   },
   {
