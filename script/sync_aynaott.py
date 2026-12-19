@@ -46,6 +46,19 @@ HEADERS = {
     "Referer": "https://web.aynaott.com/",
 }
 
+GROUP_OVERRIDES = {
+    "atn news": "BANGLA",
+    "somoy tv": "BANGLA",
+    "rongeen tv": "INDIAN BANGLA",
+    "dhinchaak": "HINDI",
+    "dhinchak": "HINDI",
+    "usa tv": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "animal planet hd": "DOCUMENTARY",
+    "a sports": "SPORTS",
+    "bein sports 1": "SPORTS",
+    "bein sports": "SPORTS",
+}
+
 SPORTS_PATH_HINTS = {
     "a-sports": [
         "asports-bkp/index.m3u8",
@@ -98,17 +111,9 @@ SPORTS_PATH_HINTS = {
     ],
     "dubai-sports-1": ["dubaisports1/index.m3u8", "dubaisports/index.m3u8"],
     "dd-sports": ["ddsports/index.m3u8", "ddsports/playlist.m3u8"],
-}
-
-SPORTS_PATH_HINTS.update({
-    "tsn-1": ["tsn1/mono.m3u8", "tsn1/index.m3u8"],
-    "tsn-2": ["tsn2/mono.m3u8", "tsn2/index.m3u8"],
-    "t-sports-hd": ["TndtrtnuAfsdg/index.m3u8", "Tndtrtnudrnurtmu/index.m3u8"],
-    "ptv-sports": ["kP9vX2mZ7qL5/index.m3u8", "kP9vX2mZ7qL5wN3t/index.m3u8"],
-    "sports-first-tv": ["sportsfirsttv/mono.m3u8", "sportsfirsttv/index.m3u8"],
     "channel-i": ["FNHpYdAfsdrhgAdfsw/index.m3u8"],
     "kolkata-tv": ["kolkatatv/mono.m3u8", "kolkatatv/index.m3u8"],
-})
+}
 
 INITIAL_SPORTS_CATALOG = [
     {
@@ -395,16 +400,19 @@ def infer_name_from_url(url: str) -> str:
 
 
 def guess_group(name: str, slug: str) -> str:
+  norm = normalize_name(name)
+  if norm in GROUP_OVERRIDES:
+    return GROUP_OVERRIDES[norm]
   low = f"{name} {slug}".lower()
   if any(k in low for k in ["sport", "willow", "tsn", "ptv", "bein", "tnt", "espn", "bleav", "cricket gold", "ifa", "nfl", "talksport", "bahrain", "sharjah", "golf", "arq", "goal", "a sports", "asports"]):
     return "SPORTS"
   if any(k in low for k in ["disney", "teennick", "cartoon", "nick"]):
     return "CARTOON"
-  if any(k in low for k in ["discovery", "national geographic", "nat geo", "travelxp", "history"]):
+  if any(k in low for k in ["discovery", "national geographic", "nat geo", "travelxp", "history", "animal planet"]):
     return "DOCUMENTARY"
   if any(k in low for k in ["sony aath", "kolkata", "sonar", "rupshi", "rupsi", "ghanta", "sangeet", "khushboo", "thikana", "rplus", "assam", "enterr10", "colors", "rongon", "rongeon"]):
     return "INDIAN BANGLA"
-  if any(k in low for k in ["bangla", "peace tv", "dhoom", "iqra", "ntv", "rtv", "etv", "maasranga", "deepto", "ekhon", "ekattor", "jamuna", "news 24", "channel 24", "dbc", "independent", "sa tv", "asian tv", "gazi", "channel 9", "desh", "boishakhi", "mohona", "nexus", "bijoy", "global tv", "my tv", "ananda", "btv", "channel i"]):
+  if any(k in low for k in ["bangla", "peace tv", "dhoom", "iqra", "ntv", "rtv", "etv", "maasranga", "deepto", "ekhon", "ekattor", "jamuna", "news 24", "channel 24", "dbc", "independent", "sa tv", "asian tv", "gazi", "channel 9", "desh", "boishakhi", "mohona", "nexus", "bijoy", "global tv", "my tv", "ananda", "btv", "channel i", "atn news", "somoy tv"]):
     return "BANGLA"
   if any(k in low for k in ["hindi", "goldmines", "dangal", "shemaroo", "dhamaal", "b4u", "dabangg", "zoom", "manoranjan", "pictures", "and tv", "bharat", "india", "tashan", "jalwa", "taaza", "dhinchak", "9xm", "mastiii", "samachar", "network 10"]):
     return "HINDI"
@@ -556,10 +564,11 @@ def save_catalog_json(entries: list):
     s = (e.get("slug") or "").strip().lower()
     if not s:
       continue
+    name = (e.get("name") or s.replace("-", " ").title()).strip()
     clean_list.append({
         "slug": s,
-        "name": (e.get("name") or s.replace("-", " ").title()).strip(),
-        "group": (e.get("group") or guess_group(e.get("name", ""), s)).strip(),
+        "name": name,
+        "group": guess_group(name, s),
         "stream_url": canonical_stream_url(e.get("stream_url") or e.get("url") or ""),
     })
   with open(CATALOG_CACHE_PATH, "w", encoding="utf-8") as f:
@@ -575,7 +584,7 @@ def build_base_catalog_and_streams() -> tuple:
     if not s or is_noise_source(name, s):
       return
     n = (name or s.replace("-", " ").title()).strip()
-    g = (group or guess_group(n, s)).strip()
+    g = guess_group(n, s) or (group or "").strip()
     u = canonical_stream_url(stream_url)
 
     if s not in by_slug:
@@ -723,14 +732,13 @@ def attach_new_links_to_catalog(incoming_links: list, by_slug: dict, urls_by_slu
         updated += 1
       urls_by_slug[best_slug] = [u]
       target["stream_url"] = u
-      if grp:
-        target["group"] = grp
+      target["group"] = guess_group(target["name"], best_slug) or grp or target["group"]
     else:
       new_slug = slug or re.sub(r"[^a-z0-9]+", "-", normalize_name(name or infer_name_from_url(u))).strip("-")
       if not new_slug or is_noise_source(name, new_slug):
         continue
       new_name = name or new_slug.replace("-", " ").title()
-      new_grp = grp or guess_group(new_name, new_slug)
+      new_grp = guess_group(new_name, new_slug) or grp
       by_slug[new_slug] = {"slug": new_slug, "name": new_name, "group": new_grp, "stream_url": u}
       urls_by_slug[new_slug] = [u]
       created += 1
@@ -749,22 +757,22 @@ def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
     cands = dedup_preserve_order((urls_by_slug.get(s) or []) + ([fallback_url] if fallback_url else []))
     live_u = [u for u in cands if is_alive_stream(u)]
 
-    # সাময়িক ব্লক/টাইমআউটে পুরোনো সচল লিংক হারিয়ে না যাওয়ার সেফ-গার্ড
     chosen_url = live_u[-1] if live_u else fallback_url
     if not chosen_url:
       continue
 
+    grp = guess_group(e["name"], s) or e["group"]
     entry = {
         "slug": s,
         "name": e["name"],
-        "group": e["group"],
+        "group": grp,
         "stream_url": chosen_url,
     }
     clean_catalog.append(entry)
     m3u_items.append({
         "slug": s,
         "name": e["name"],
-        "group": e["group"],
+        "group": grp,
         "url": chosen_url,
         "urls": [chosen_url],
     })
@@ -796,6 +804,7 @@ def merge_into_playlist(items: list, playlist_path: str):
     lines = f.read().splitlines()
 
   updated_count = 0
+  group_fixed_count = 0
   i = 0
   while i < len(lines):
     line = lines[i].strip()
@@ -807,6 +816,7 @@ def merge_into_playlist(items: list, playlist_path: str):
 
       if j < len(lines):
         best_url = ""
+        best_group = ""
         best_score = 0
         for it in items:
           cand_url = canonical_stream_url(it.get("url") or (it.get("urls") or [""])[-1])
@@ -816,6 +826,15 @@ def merge_into_playlist(items: list, playlist_path: str):
           if score >= 60 and score >= best_score:
             best_score = score
             best_url = cand_url
+            best_group = (it.get("group") or "").strip()
+
+        override_grp = GROUP_OVERRIDES.get(normalize_name(ch_name))
+        target_group = override_grp or best_group
+        if target_group and 'group-title="' in lines[i]:
+          new_extinf = re.sub(r'group-title="[^"]*"', f'group-title="{target_group}"', lines[i], count=1)
+          if new_extinf != lines[i]:
+            lines[i] = new_extinf
+            group_fixed_count += 1
 
         if best_url and lines[j].strip() != best_url:
           lines[j] = best_url
@@ -827,7 +846,10 @@ def merge_into_playlist(items: list, playlist_path: str):
 
   with open(playlist_path, "w", encoding="utf-8") as f:
     f.write("\n".join(lines).rstrip() + "\n")
-  print(f"[DONE] Total channels replaced in {playlist_path}: {updated_count}", flush=True)
+  print(
+      f"[DONE] Replaced: {updated_count} | Group fixed: {group_fixed_count} | Total lines kept intact in {playlist_path}",
+      flush=True,
+  )
 
 
 if __name__ == "__main__":
