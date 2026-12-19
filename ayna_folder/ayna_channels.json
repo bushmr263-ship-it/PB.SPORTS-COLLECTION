@@ -943,5 +943,14 @@
     "urls": [
       "https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8"
     ]
+  },
+  {
+    "slug": "khushboo",
+    "name": "Khushboo",
+    "group": "INDIAN BANGLA",
+    "url": "https://tvsen6.aynaott.com/mzwbzfZ4/index.m3u8",
+    "urls": [
+      "https://tvsen6.aynaott.com/mzwbzfZ4/index.m3u8"
+    ]
   }
 ]
