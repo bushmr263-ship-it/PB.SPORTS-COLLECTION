@@ -27,13 +27,13 @@
     "slug": "willow-tv",
     "name": "Willow TV",
     "group": "SPORTS",
-    "stream_url": "https://tvsen7.aynaott.com/sdnrbyyyysdf/index.m3u8"
+    "stream_url": ""
   },
   {
     "slug": "willow-sports-2",
     "name": "Willow Sports 2",
     "group": "SPORTS",
-    "stream_url": "https://tvsen7.aynaott.com/sdruntsAFfgg/index.m3u8"
+    "stream_url": ""
   },
   {
     "slug": "tnt-sport-1",
@@ -120,51 +120,93 @@
     "stream_url": ""
   },
   {
-    "slug": "ifa",
-    "name": "IFA",
-    "group": "SPORTS",
+    "slug": "channel-i",
+    "name": "Channel I",
+    "group": "BANGLA",
+    "stream_url": "https://tvsen6.aynaott.com/FNHpYdAfsdrhgAdfsw/index.m3u8"
+  },
+  {
+    "slug": "sony-aath",
+    "name": "Sony AATH",
+    "group": "INDIAN BANGLA",
     "stream_url": ""
   },
   {
-    "slug": "nfl-network",
-    "name": "NFL Network",
-    "group": "SPORTS",
-    "stream_url": "https://tvsen6.aynaott.com/nflftrjxjkfykjk/index.m3u8"
-  },
-  {
-    "slug": "talksport",
-    "name": "talkSPORT",
-    "group": "SPORTS",
+    "slug": "sangeet-bangla",
+    "name": "Sangeet Bangla",
+    "group": "INDIAN BANGLA",
     "stream_url": ""
   },
   {
-    "slug": "bahrain-sports",
-    "name": "Bahrain Sports",
-    "group": "SPORTS",
+    "slug": "colors-bangla",
+    "name": "Colors Bangla",
+    "group": "INDIAN BANGLA",
     "stream_url": ""
   },
   {
-    "slug": "more-than-sports",
-    "name": "More Than Sports",
-    "group": "SPORTS",
+    "slug": "zee-24-ghanta",
+    "name": "Zee 24 Ghanta",
+    "group": "INDIAN BANGLA",
     "stream_url": ""
   },
   {
-    "slug": "arq-sports-network",
-    "name": "ARQ Sports Network",
-    "group": "SPORTS",
+    "slug": "kolkata-tv",
+    "name": "kolkata TV",
+    "group": "INDIAN BANGLA",
+    "stream_url": "https://tvsen6.aynaott.com/kolkatatv/index.m3u8"
+  },
+  {
+    "slug": "zee-bangla-sonar",
+    "name": "Zee Bangla Sonar",
+    "group": "INDIAN BANGLA",
     "stream_url": ""
   },
   {
-    "slug": "sharjah-sports",
-    "name": "Sharjah Sports",
-    "group": "SPORTS",
+    "slug": "rupshi-bangla",
+    "name": "Rupshi Bangla",
+    "group": "INDIAN BANGLA",
     "stream_url": ""
   },
   {
-    "slug": "nbc-golf",
-    "name": "NBC Golf",
-    "group": "SPORTS",
+    "slug": "rongon",
+    "name": "Rongon",
+    "group": "INDIAN BANGLA",
+    "stream_url": ""
+  },
+  {
+    "slug": "republic-bangla",
+    "name": "Republic Bangla",
+    "group": "BANGLA",
+    "stream_url": ""
+  },
+  {
+    "slug": "tv9-bangla",
+    "name": "TV9 Bangla",
+    "group": "BANGLA",
+    "stream_url": "https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9banaen8yq/liveabr/playlist.m3u8"
+  },
+  {
+    "slug": "assam-talks",
+    "name": "ASSAM TALKS",
+    "group": "INDIAN BANGLA",
+    "stream_url": ""
+  },
+  {
+    "slug": "rplus",
+    "name": "RPLUS",
+    "group": "INDIAN BANGLA",
+    "stream_url": ""
+  },
+  {
+    "slug": "news-time-bangla",
+    "name": "NEWS TIME BANGLA",
+    "group": "BANGLA",
+    "stream_url": ""
+  },
+  {
+    "slug": "enterr10-bangla",
+    "name": "Enterr10 Bangla",
+    "group": "INDIAN BANGLA",
     "stream_url": ""
   },
   {
@@ -210,12 +252,6 @@
     "stream_url": "https://tvsen5.aynaott.com/iqrabangla/index.m3u8"
   },
   {
-    "slug": "channel-i",
-    "name": "Channel I",
-    "group": "BANGLA",
-    "stream_url": "https://tvsen6.aynaott.com/FNHpYdAfsdrhgAdfsw/index.m3u8"
-  },
-  {
     "slug": "ntv",
     "name": "NTV",
     "group": "BANGLA",
@@ -231,7 +267,7 @@
     "slug": "rtv",
     "name": "RTV",
     "group": "BANGLA",
-    "stream_url": "https://tvsen6.aynaott.com/rtv/playlist.m3u8"
+    "stream_url": "https://tvsen5.aynaott.com/ba47dHpDk3Sesdy/index.m3u8"
   },
   {
     "slug": "etv",
@@ -384,108 +420,6 @@
     "stream_url": ""
   },
   {
-    "slug": "sony-aath",
-    "name": "Sony AATH",
-    "group": "INDIAN BANGLA",
-    "stream_url": ""
-  },
-  {
-    "slug": "sangeet-bangla",
-    "name": "Sangeet Bangla",
-    "group": "INDIAN BANGLA",
-    "stream_url": "https://tvsen6.aynaott.com/hT5jHczt/index.m3u8"
-  },
-  {
-    "slug": "colors-bangla",
-    "name": "Colors Bangla",
-    "group": "INDIAN BANGLA",
-    "stream_url": "https://tvsen5.aynaott.com/u3LkNQ7UHhFX/index.m3u8"
-  },
-  {
-    "slug": "zee-24-ghanta",
-    "name": "Zee 24 Ghanta",
-    "group": "INDIAN BANGLA",
-    "stream_url": ""
-  },
-  {
-    "slug": "kolkata-tv",
-    "name": "kolkata TV",
-    "group": "INDIAN BANGLA",
-    "stream_url": "https://tvsen6.aynaott.com/kolkatatv/index.m3u8"
-  },
-  {
-    "slug": "zee-bangla-sonar",
-    "name": "Zee Bangla Sonar",
-    "group": "INDIAN BANGLA",
-    "stream_url": ""
-  },
-  {
-    "slug": "rupshi-bangla",
-    "name": "Rupshi Bangla",
-    "group": "INDIAN BANGLA",
-    "stream_url": ""
-  },
-  {
-    "slug": "rongon",
-    "name": "Rongon",
-    "group": "INDIAN BANGLA",
-    "stream_url": ""
-  },
-  {
-    "slug": "star-news",
-    "name": "Star News",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": ""
-  },
-  {
-    "slug": "thikana",
-    "name": "Thikana",
-    "group": "INDIAN BANGLA",
-    "stream_url": "https://5dd3981940faa.streamlock.net:443/thikanatv/thikanatv/playlist.m3u8"
-  },
-  {
-    "slug": "khushboo",
-    "name": "Khushboo",
-    "group": "INDIAN BANGLA",
-    "stream_url": "https://tvsen6.aynaott.com/mzwbzfZ4/index.m3u8"
-  },
-  {
-    "slug": "republic-bangla",
-    "name": "Republic Bangla",
-    "group": "BANGLA",
-    "stream_url": ""
-  },
-  {
-    "slug": "tv9-bangla",
-    "name": "TV9 Bangla",
-    "group": "BANGLA",
-    "stream_url": "https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9banaen8yq/liveabr/playlist.m3u8"
-  },
-  {
-    "slug": "assam-talks",
-    "name": "ASSAM TALKS",
-    "group": "INDIAN BANGLA",
-    "stream_url": ""
-  },
-  {
-    "slug": "rplus",
-    "name": "RPLUS",
-    "group": "INDIAN BANGLA",
-    "stream_url": ""
-  },
-  {
-    "slug": "news-time-bangla",
-    "name": "NEWS TIME BANGLA",
-    "group": "BANGLA",
-    "stream_url": ""
-  },
-  {
-    "slug": "enterr10-bangla",
-    "name": "Enterr10 Bangla",
-    "group": "INDIAN BANGLA",
-    "stream_url": ""
-  },
-  {
     "slug": "and-pictures-hd",
     "name": "And Pictures HD",
     "group": "HINDI",
@@ -531,7 +465,7 @@
     "slug": "bharat-samachar",
     "name": "Bharat Samachar",
     "group": "HINDI",
-    "stream_url": "https://tvsen3.aynaott.com/m94BZDYb/index.m3u8"
+    "stream_url": ""
   },
   {
     "slug": "network-10",
@@ -544,6 +478,180 @@
     "name": "Republic TV Bharat",
     "group": "HINDI",
     "stream_url": "https://tvsen6.aynaott.com/faGd3tuq/index.m3u8"
+  },
+  {
+    "slug": "dangal",
+    "name": "Dangal",
+    "group": "HINDI",
+    "stream_url": ""
+  },
+  {
+    "slug": "shemaroo-tv",
+    "name": "Shemaroo TV",
+    "group": "HINDI",
+    "stream_url": "https://tvsen3.aynaott.com/27jCLCUX/index.m3u8"
+  },
+  {
+    "slug": "dhamaal",
+    "name": "Dhamaal",
+    "group": "HINDI",
+    "stream_url": ""
+  },
+  {
+    "slug": "b4u-kadak",
+    "name": "B4U Kadak",
+    "group": "HINDI",
+    "stream_url": "https://tvsen3.aynaott.com/X9E6bxg3/index.m3u8"
+  },
+  {
+    "slug": "dhinchak",
+    "name": "Dhinchak",
+    "group": "HINDI",
+    "stream_url": ""
+  },
+  {
+    "slug": "9x-tashan",
+    "name": "9X Tashan",
+    "group": "HINDI",
+    "stream_url": "https://tvsen6.aynaott.com/sMqhLN6n/index.m3u8"
+  },
+  {
+    "slug": "disney-xd",
+    "name": "Disney XD",
+    "group": "CARTOON",
+    "stream_url": ""
+  },
+  {
+    "slug": "teennick",
+    "name": "TeenNick",
+    "group": "CARTOON",
+    "stream_url": ""
+  },
+  {
+    "slug": "discovery-hd",
+    "name": "Discovery HD",
+    "group": "DOCUMENTARY",
+    "stream_url": ""
+  },
+  {
+    "slug": "national-geographic-channel",
+    "name": "National Geographic Channel",
+    "group": "DOCUMENTARY",
+    "stream_url": ""
+  },
+  {
+    "slug": "travelxp",
+    "name": "Travelxp",
+    "group": "DOCUMENTARY",
+    "stream_url": "https://tvsen6.aynaott.com/travelxp/playlist.m3u8"
+  },
+  {
+    "slug": "hbo",
+    "name": "HBO",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": ""
+  },
+  {
+    "slug": "sky-cinema-animation",
+    "name": "Sky Cinema Animation",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": ""
+  },
+  {
+    "slug": "bbc-news",
+    "name": "BBC News",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": "https://tvsen7.aynaott.com/BBCNews/index.m3u8"
+  },
+  {
+    "slug": "dw-news",
+    "name": "DW News",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": "https://tvsen6.aynaott.com/Qq3s5WR2/index.m3u8"
+  },
+  {
+    "slug": "cnn",
+    "name": "CNN",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": "https://tvsen6.aynaott.com/cnndrhzdrhdhhbg/index.m3u8"
+  },
+  {
+    "slug": "aljazeera-news",
+    "name": "Aljazeera News",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": "https://tvsen5.aynaott.com/euNaV2R5/index.m3u8"
+  },
+  {
+    "slug": "fox-news",
+    "name": "Fox News",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": "https://tvsen6.aynaott.com/foxnewszsderh/index.m3u8"
+  },
+  {
+    "slug": "sky-news",
+    "name": "Sky News",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": "https://tvsen5.aynaott.com/skynews/index.m3u8"
+  },
+  {
+    "slug": "msnbc-news",
+    "name": "MSNBC News",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": "https://tvsen6.aynaott.com/msnbcxfdsthsdth/index.m3u8"
+  },
+  {
+    "slug": "life-time",
+    "name": "LIFE TIME",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": ""
+  },
+  {
+    "slug": "gazi-tv",
+    "name": "Gazi TV",
+    "group": "BANGLA",
+    "stream_url": ""
+  },
+  {
+    "slug": "star-news",
+    "name": "Star News",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": ""
+  },
+  {
+    "slug": "thikana",
+    "name": "Thikana",
+    "group": "INDIAN BANGLA",
+    "stream_url": "https://5dd3981940faa.streamlock.net:443/thikanatv/thikanatv/playlist.m3u8"
+  },
+  {
+    "slug": "khushboo",
+    "name": "Khushboo",
+    "group": "INDIAN BANGLA",
+    "stream_url": ""
+  },
+  {
+    "slug": "r-plus",
+    "name": "R Plus",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": ""
+  },
+  {
+    "slug": "rongeen-tv",
+    "name": "Rongeen TV",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8"
+  },
+  {
+    "slug": "dd-bangla",
+    "name": "DD Bangla",
+    "group": "BANGLA",
+    "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3.m3u8"
+  },
+  {
+    "slug": "enter-10-bangla",
+    "name": "Enter 10 Bangla",
+    "group": "BANGLA",
+    "stream_url": "https://live-bangla.akamaized.net/liveabr/playlist.m3u8"
   },
   {
     "slug": "hindi-khabar",
@@ -564,22 +672,16 @@
     "stream_url": ""
   },
   {
-    "slug": "9x-tashan",
-    "name": "9X Tashan",
-    "group": "HINDI",
-    "stream_url": "https://tvsen6.aynaott.com/sMqhLN6n/index.m3u8"
-  },
-  {
     "slug": "9x-jalwa",
     "name": "9x Jalwa",
     "group": "HINDI",
-    "stream_url": "https://tvsen6.aynaott.com/CiPT1VTG8bVekeAZiibd/index.m3u8"
+    "stream_url": ""
   },
   {
     "slug": "goldmines",
     "name": "Goldmines",
     "group": "HINDI",
-    "stream_url": "https://tvsen3.aynaott.com/VamXuQH8/index.m3u8"
+    "stream_url": ""
   },
   {
     "slug": "goldmines-movies",
@@ -603,24 +705,6 @@
     "slug": "dangal-2",
     "name": "Dangal 2",
     "group": "HINDI",
-    "stream_url": "https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8"
-  },
-  {
-    "slug": "dangal",
-    "name": "Dangal",
-    "group": "HINDI",
-    "stream_url": "https://tvsen3.aynaott.com/qPNg4LJK/index.m3u8"
-  },
-  {
-    "slug": "shemaroo-tv",
-    "name": "Shemaroo TV",
-    "group": "HINDI",
-    "stream_url": "https://tvsen3.aynaott.com/27jCLCUX/index.m3u8"
-  },
-  {
-    "slug": "dhamaal",
-    "name": "Dhamaal",
-    "group": "HINDI",
     "stream_url": ""
   },
   {
@@ -639,13 +723,13 @@
     "slug": "sadhna-prime-news",
     "name": "Sadhna Prime News",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen3.aynaott.com/P2hjvFHV/index.m3u8"
+    "stream_url": ""
   },
   {
-    "slug": "b4u-kadak",
-    "name": "B4U Kadak",
+    "slug": "pictures",
+    "name": "& Pictures",
     "group": "HINDI",
-    "stream_url": "https://tvsen3.aynaott.com/X9E6bxg3/index.m3u8"
+    "stream_url": ""
   },
   {
     "slug": "dabangg",
@@ -660,8 +744,14 @@
     "stream_url": "https://tvsen3.aynaott.com/yRMLky2j/index.m3u8"
   },
   {
-    "slug": "dhinchak",
-    "name": "Dhinchak",
+    "slug": "dhinchaak",
+    "name": "Dhinchaak",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": ""
+  },
+  {
+    "slug": "hindi-movie-classic-24",
+    "name": "Hindi Movie Classic 24",
     "group": "HINDI",
     "stream_url": ""
   },
@@ -693,85 +783,13 @@
     "slug": "manoranjan-tv",
     "name": "Manoranjan TV",
     "group": "HINDI",
-    "stream_url": "https://tvsen6.aynaott.com/vhu6qz5Nsd/index.m3u8"
-  },
-  {
-    "slug": "disney-xd",
-    "name": "Disney XD",
-    "group": "CARTOON",
     "stream_url": ""
   },
   {
-    "slug": "teennick",
-    "name": "TeenNick",
-    "group": "CARTOON",
-    "stream_url": ""
-  },
-  {
-    "slug": "discovery-hd",
-    "name": "Discovery HD",
-    "group": "DOCUMENTARY",
-    "stream_url": "https://tvsen3.aynaott.com/Zht5VqBb/index.m3u8"
-  },
-  {
-    "slug": "national-geographic-channel",
-    "name": "National Geographic Channel",
-    "group": "DOCUMENTARY",
-    "stream_url": ""
-  },
-  {
-    "slug": "travelxp",
-    "name": "Travelxp",
-    "group": "DOCUMENTARY",
-    "stream_url": "https://tvsen6.aynaott.com/travelxp/playlist.m3u8"
-  },
-  {
-    "slug": "hbo",
-    "name": "HBO",
+    "slug": "cp-24",
+    "name": "CP 24",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen7.aynaott.com/hbo/index.m3u8"
-  },
-  {
-    "slug": "sky-cinema-animation",
-    "name": "Sky Cinema Animation",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": ""
-  },
-  {
-    "slug": "ytv",
-    "name": "YTV",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen6.aynaott.com/ytv/playlist.m3u8"
-  },
-  {
-    "slug": "world-war-tv",
-    "name": "World War TV",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://aenetworks-worldwartv-rakuten.amagi.tv/playlist.m3u8"
-  },
-  {
-    "slug": "bbc-news",
-    "name": "BBC News",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen7.aynaott.com/BBCNews/index.m3u8"
-  },
-  {
-    "slug": "dw-news",
-    "name": "DW News",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen6.aynaott.com/Qq3s5WR2/index.m3u8"
-  },
-  {
-    "slug": "cnn",
-    "name": "CNN",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen6.aynaott.com/cnndrhzdrhdhhbg/index.m3u8"
-  },
-  {
-    "slug": "aljazeera-news",
-    "name": "Aljazeera News",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen5.aynaott.com/euNaV2R5/index.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/cp24zsdertdjuzsderjzj/index.m3u8"
   },
   {
     "slug": "bloomberg-tv",
@@ -792,34 +810,10 @@
     "stream_url": "https://tvsen6.aynaott.com/xdhsjujhxdjujzsrtu/index.m3u8"
   },
   {
-    "slug": "cp-24",
-    "name": "CP 24",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen6.aynaott.com/cp24zsdertdjuzsderjzj/index.m3u8"
-  },
-  {
-    "slug": "fox-news",
-    "name": "Fox News",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen6.aynaott.com/foxnewszsderh/index.m3u8"
-  },
-  {
-    "slug": "sky-news",
-    "name": "Sky News",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen5.aynaott.com/skynews/index.m3u8"
-  },
-  {
     "slug": "abc-7-bay",
     "name": "ABC 7 Bay",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
     "stream_url": ""
-  },
-  {
-    "slug": "msnbc-news",
-    "name": "MSNBC News",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen6.aynaott.com/msnbcxfdsthsdth/index.m3u8"
   },
   {
     "slug": "trt-world",
@@ -831,7 +825,7 @@
     "slug": "mtv",
     "name": "MTV",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen6.aynaott.com/mtv/playlist.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/mtv/index.m3u8"
   },
   {
     "slug": "amc",
@@ -846,12 +840,6 @@
     "stream_url": "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8"
   },
   {
-    "slug": "life-time",
-    "name": "LIFE TIME",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": ""
-  },
-  {
     "slug": "afroturk-tv",
     "name": "Afroturk TV",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
@@ -864,52 +852,10 @@
     "stream_url": "https://tvsen6.aynaott.com/foxbusinesszdhhdhd/index.m3u8"
   },
   {
-    "slug": "gazi-tv",
-    "name": "Gazi TV",
-    "group": "BANGLA",
-    "stream_url": ""
-  },
-  {
-    "slug": "r-plus",
-    "name": "R Plus",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": ""
-  },
-  {
-    "slug": "rongeen-tv",
-    "name": "Rongeen TV",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8"
-  },
-  {
-    "slug": "dd-bangla",
-    "name": "DD Bangla",
-    "group": "BANGLA",
-    "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3.m3u8"
-  },
-  {
-    "slug": "enter-10-bangla",
-    "name": "Enter 10 Bangla",
-    "group": "BANGLA",
-    "stream_url": "https://live-bangla.akamaized.net/liveabr/playlist.m3u8"
-  },
-  {
-    "slug": "pictures",
-    "name": "& Pictures",
-    "group": "HINDI",
-    "stream_url": ""
-  },
-  {
-    "slug": "dhinchaak",
-    "name": "Dhinchaak",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8"
-  },
-  {
-    "slug": "hindi-movie-classic-24",
-    "name": "Hindi Movie Classic 24",
-    "group": "HINDI",
-    "stream_url": "https://vods2.aynaott.com/hindimovies/index.m3u8"
+    "slug": "nfl-network",
+    "name": "NFL Network",
+    "group": "SPORTS",
+    "stream_url": "https://tvsen6.aynaott.com/nflftrjxjkfykjk/index.m3u8"
   },
   {
     "slug": "golf-channel",
@@ -981,7 +927,7 @@
     "slug": "cbs-tv",
     "name": "CBS TV",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen3.aynaott.com/34fJSjZP/index.m3u8"
+    "stream_url": ""
   },
   {
     "slug": "usa-tv",
@@ -1047,7 +993,7 @@
     "slug": "hbo-2",
     "name": "HBO 2",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen7.aynaott.com/hbo2/index.m3u8"
+    "stream_url": ""
   },
   {
     "slug": "test-live-tv",
@@ -1065,7 +1011,7 @@
     "slug": "drama-24",
     "name": "Drama 24",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://vods2.aynaott.com/gseriesDrama/index.m3u8"
+    "stream_url": ""
   },
   {
     "slug": "sports-fishing-tv",
@@ -1080,27 +1026,21 @@
     "stream_url": "https://tvsen3.aynaott.com/wpa56Uk3/index.m3u8"
   },
   {
-    "slug": "court-tv",
-    "name": "Court TV",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": ""
-  },
-  {
     "slug": "bahrain-sports-1",
     "name": "Bahrain Sports 1",
     "group": "SPORTS",
     "stream_url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8"
   },
   {
+    "slug": "court-tv",
+    "name": "Court TV",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": ""
+  },
+  {
     "slug": "bein-sports",
     "name": "beIN SPORTS",
     "group": "SPORTS",
     "stream_url": "https://tvsen6.aynaott.com/beinsportssftjsfhh/index.m3u8"
-  },
-  {
-    "slug": "madani-tv",
-    "name": "MADANI TV",
-    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen3.aynaott.com/z24qLsqV/index.m3u8"
   }
 ]
