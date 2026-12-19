@@ -8,12 +8,13 @@ from bs4 import BeautifulSoup
 import requests
 
 AYNA_BASE = "https://web.aynaott.com"
-TVSEN_SERVERS = [
-    "https://tvsen7.aynaott.com",
-    "https://tvsen6.aynaott.com",
-    "https://tvsen3.aynaott.com",
-    "https://tvsen5.aynaott.com",
+ALL_TVSEN_HOSTS = [
+    "tvsen7.aynaott.com",
+    "tvsen6.aynaott.com",
+    "tvsen3.aynaott.com",
+    "tvsen5.aynaott.com",
 ]
+TVSEN_SERVERS = [f"https://{h}" for h in ALL_TVSEN_HOSTS]
 SERVER_PRIORITY = {
     "tvsen7.aynaott.com": 0,
     "tvsen6.aynaott.com": 1,
@@ -35,24 +36,29 @@ AYNA_PAGES = [
     "https://web.aynaott.com/",
     "https://web.aynaott.com/live-tvs/willow-tv",
     "https://web.aynaott.com/live-tvs/willow-sports-2",
+    "https://web.aynaott.com/live-tvs/somoy-tv",
     "https://web.aynaott.com/live-tvs/channel-i",
     "https://web.aynaott.com/live-tvs",
     "https://web.aynaott.com/home/blocks/019f0e23-752f-71ba-a0c7-ec33901e27aa",
 ]
 
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(SCRIPT_DIR)
+REPO_ROOT = os.environ.get("GITHUB_WORKSPACE") or ROOT_DIR
+
 _CANDIDATE_PLAYLISTS = [
+    os.path.join(REPO_ROOT, "playlist.m3u"),
     os.path.join(ROOT_DIR, "playlist.m3u"),
     "playlist.m3u",
     "../playlist.m3u",
 ]
 PLAYLIST_PATH = next(
     (p for p in _CANDIDATE_PLAYLISTS if os.path.exists(p)),
-    os.path.join(ROOT_DIR, "playlist.m3u"),
+    os.path.join(REPO_ROOT, "playlist.m3u"),
 )
-AYNA_M3U_OUT = os.path.join(ROOT_DIR, "ayna_folder/aynaott.m3u")
-CATALOG_CACHE_PATH = os.path.join(ROOT_DIR, "ayna_folder/ayna_catalog.json")
-M3U_EXPORT_JSON_PATH = os.path.join(ROOT_DIR, "ayna_folder/ayna_channels.json")
+AYNA_M3U_OUT = os.path.join(REPO_ROOT, "ayna_folder/aynaott.m3u")
+CATALOG_CACHE_PATH = os.path.join(REPO_ROOT, "ayna_folder/ayna_catalog.json")
+M3U_EXPORT_JSON_PATH = os.path.join(REPO_ROOT, "ayna_folder/ayna_channels.json")
 
 HEADERS = {
     "User-Agent": (
@@ -95,10 +101,11 @@ SPORTS_PATH_HINTS = {
         "willow/playlist.m3u8",
     ],
     "willow-sports-2": [
+        "sdruntsAFfgg/index.m3u8",
         "willowsports2/index.m3u8",
         "willow2/index.m3u8",
         "willow2/playlist.m3u8",
-        "sdruntsAFfgg/index.m3u8",
+        "Sports1/mono.m3u8",
     ],
     "tnt-sport-1": ["asdfadsf/index.m3u8", "tnt1/index.m3u8"],
     "t-sports-hd": [
@@ -130,6 +137,7 @@ SPORTS_PATH_HINTS = {
     "dd-sports": ["ddsports/index.m3u8", "ddsports/playlist.m3u8"],
     "channel-i": ["FNHpYdAfsdrhgAdfsw/index.m3u8"],
     "kolkata-tv": ["kolkatatv/mono.m3u8", "kolkatatv/index.m3u8"],
+    "somoy-tv": ["4XcqdofghuAsdsdfS/index.m3u8"],
 }
 
 INITIAL_SPORTS_CATALOG = [
@@ -157,6 +165,7 @@ INITIAL_SPORTS_CATALOG = [
 ]
 
 KNOWN_CHANNELS = [
+    ("somoy-tv", "Somoy TV", "BANGLA"),
     ("channel-i", "Channel I", "BANGLA"),
     ("sony-aath", "Sony AATH", "INDIAN BANGLA"),
     ("sangeet-bangla", "Sangeet Bangla", "INDIAN BANGLA"),
@@ -246,7 +255,7 @@ CHANNEL_ALIASES = {
     "tsn 2": ["tsn 2", "tsn2"],
     "tsn 3": ["tsn 3", "tsn3"],
     "espn": ["espn"],
-    "willow tv": ["willow tv", "willow", "willow hd", "willowtv"],
+    "willow tv": ["willow tv", "willow", "willow hd", "willowtv", "sdnrbyyyysdf"],
     "willow sports 2": ["willow sports 2", "willow 2", "willowsports2", "sdruntsafgg"],
     "tnt sport 1": ["tnt sport 1", "tnt sports 1", "asdfadsf"],
     "t sports hd": ["t sports hd", "t sports", "tsports", "tndtrtnuafsdg", "tndtrtnudrnurtmu"],
@@ -262,6 +271,7 @@ CHANNEL_ALIASES = {
     "goal tv": ["goal tv", "wisem3u8_1"],
     "dubai sports 1": ["dubai sports 1", "dubai sports"],
     "dd sports": ["dd sports", "doordarshan sports"],
+    "somoy tv": ["somoy tv", "somoy", "somoy-tv", "4xcqdofghuasdsdfs"],
     "channel i": ["channel i", "channel-i", "channel 1", "fnhpydafsdrhgadfsw"],
     "sony aath": ["sony aath", "sonyaath", "sony 8"],
     "zee bangla sonar": ["zee bangla sonar"],
@@ -317,6 +327,12 @@ def dedup_preserve_order(urls: list) -> list:
     seen.add(u)
     out.append(u)
   return out
+
+
+def extract_path_and_query(url: str) -> str:
+  parts = urlsplit((url or "").strip())
+  path = re.sub(r"/+", "/", parts.path or "")
+  return f"{path}?{parts.query}" if parts.query else path
 
 
 def server_rank(url: str) -> int:
@@ -478,6 +494,41 @@ def is_alive_stream(url: str) -> bool:
   return alive
 
 
+def generate_all_mirror_candidates(urls: list, extra_paths: list = None) -> list:
+  """যেকোনো লিংক বা পাথকে সব tvsen সার্ভারে ছড়িয়ে দেয়"""
+  tails = []
+  seen_tails = set()
+
+  for u in urls or []:
+    t = extract_path_and_query(u)
+    if t and t not in seen_tails:
+      seen_tails.add(t)
+      tails.append(t)
+
+  for p in extra_paths or []:
+    p_clean = "/" + re.sub(r"/+", "/", (p or "").strip().lstrip("/"))
+    if p_clean != "/" and p_clean not in seen_tails:
+      seen_tails.add(p_clean)
+      tails.append(p_clean)
+
+  candidates = []
+  seen_urls = set()
+  for host in ALL_TVSEN_HOSTS:
+    for tail in tails:
+      full = normalize_stream_keep_token(f"https://{host}{tail}")
+      if full and full not in seen_urls:
+        seen_urls.add(full)
+        candidates.append(full)
+
+  for u in urls or []:
+    clean_u = normalize_stream_keep_token(u)
+    if clean_u and clean_u not in seen_urls:
+      seen_urls.add(clean_u)
+      candidates.append(clean_u)
+
+  return candidates
+
+
 def expand_tvsen_mirrors(url: str) -> list:
   u = normalize_stream_keep_token(url)
   if not u:
@@ -485,15 +536,7 @@ def expand_tvsen_mirrors(url: str) -> list:
   parsed = urlparse(u)
   if not parsed.netloc.endswith(".aynaott.com"):
     return [u]
-  tail = f"{parsed.path}?{parsed.query}" if parsed.query else parsed.path
-  out = []
-  for srv in TVSEN_SERVERS:
-    cand = normalize_stream_keep_token(f"{srv}{tail}")
-    if cand not in out:
-      out.append(cand)
-  if u not in out:
-    out.append(u)
-  return out
+  return generate_all_mirror_candidates([u])
 
 
 def extract_streams_and_tokens_from_blob(text: str, base_url: str = "") -> list:
@@ -555,16 +598,12 @@ def discover_streams_from_page_and_chunks(page_url: str, html: str, slug: str) -
   compact = re.sub(r"[^a-z0-9]+", "", s)
   dashed = s.replace("_", "-")
   bases = [b for b in {s, dashed, compact, f"{compact}-bkp", f"{dashed}-bkp", f"{compact}hd", f"{compact}tv"} if b]
-  files = ["mono.m3u8", "index.m3u8", "playlist.m3u8", "master.m3u8"]
+  extra_paths = []
   for b in bases[:5]:
-    for fn in files:
-      for srv in TVSEN_SERVERS:
-        found.append(f"{srv}/{b}/{fn}")
+    for fn in ["mono.m3u8", "index.m3u8", "playlist.m3u8", "master.m3u8"]:
+      extra_paths.append(f"{b}/{fn}")
 
-  expanded = []
-  for u in dedup_preserve_order(found):
-    expanded.extend(expand_tvsen_mirrors(u))
-  return dedup_preserve_order(expanded)
+  return generate_all_mirror_candidates(found, extra_paths)
 
 
 def load_cached_catalog() -> list:
@@ -580,6 +619,33 @@ def load_cached_catalog() -> list:
   except Exception:
     pass
   return []
+
+
+def load_seed_urls_from_existing_m3u() -> dict:
+  """আগের aynaott.m3u ও playlist.m3u থেকে জানা পাথগুলো seed pool হিসেবে তোলে"""
+  seeds = {}
+  for path in [AYNA_M3U_OUT, PLAYLIST_PATH]:
+    if not path or not os.path.exists(path):
+      continue
+    try:
+      with open(path, "r", encoding="utf-8", errors="ignore") as f:
+        lines = f.read().splitlines()
+      cur_name = ""
+      for ln in lines:
+        s = ln.strip()
+        if not s:
+          continue
+        if s.startswith("#EXTINF:"):
+          cur_name = s.split(",", 1)[1].strip() if "," in s else ""
+        elif not s.startswith("#") and cur_name:
+          norm = normalize_name(cur_name)
+          for u in s.split():
+            if u.startswith(("http://", "https://")):
+              seeds.setdefault(norm, []).append(normalize_stream_keep_token(u))
+          cur_name = ""
+    except Exception:
+      pass
+  return seeds
 
 
 def save_catalog_json(entries: list):
@@ -603,6 +669,7 @@ def save_catalog_json(entries: list):
 def build_base_catalog_and_streams() -> tuple:
   by_slug = {}
   urls_by_slug = {}
+  m3u_seeds = load_seed_urls_from_existing_m3u()
 
   def register(slug: str, name: str, group: str, stream_url: str = ""):
     s = (slug or "").strip().lower()
@@ -639,6 +706,24 @@ def build_base_catalog_and_streams() -> tuple:
 
   for slug, name, grp in KNOWN_CHANNELS:
     register(slug, name, grp, "")
+
+  # আগের M3U seed pool থেকে জানা পাথগুলো সব tvsen সার্ভারে ছড়িয়ে রাখা
+  for s_key, entry in by_slug.items():
+    norm = normalize_name(entry["name"])
+    seed_urls = list(m3u_seeds.get(norm, []))
+    if not seed_urls:
+      for alias_key, aliases in CHANNEL_ALIASES.items():
+        if normalize_name(alias_key) == norm:
+          for a in aliases:
+            seed_urls.extend(m3u_seeds.get(normalize_name(a), []))
+    if seed_urls:
+      expanded = generate_all_mirror_candidates(seed_urls)
+      bucket = urls_by_slug.setdefault(s_key, [])
+      for eu in expanded:
+        if eu not in bucket:
+          bucket.append(eu)
+      if not entry.get("stream_url"):
+        entry["stream_url"] = seed_urls[0]
 
   discovered_streams = []
   seen_urls = set()
@@ -688,26 +773,17 @@ def fetch_streams_for_channel(ch: dict) -> list:
   page_url = f"{AYNA_BASE}/live-tvs/{slug}"
   html = fetch_text(page_url, timeout=6)
 
-  candidates = []
-  seen = set()
-
-  def add_cand(u: str):
-    u = normalize_stream_keep_token(u)
-    if u and u not in seen:
-      seen.add(u)
-      candidates.append(u)
-
-  for u in discover_streams_from_page_and_chunks(page_url, html, slug):
-    add_cand(u)
-
-  for p in SPORTS_PATH_HINTS.get(slug, []):
-    p_clean = p.lstrip("/")
-    for srv in TVSEN_SERVERS:
-      add_cand(f"{srv}/{p_clean}")
-
+  seed_urls = []
   if ch.get("stream_url"):
-    for m in expand_tvsen_mirrors(ch["stream_url"]):
-      add_cand(m)
+    seed_urls.append(ch["stream_url"])
+  for u in ch.get("seed_urls") or []:
+    seed_urls.append(u)
+
+  candidates = discover_streams_from_page_and_chunks(page_url, html, slug)
+  mirrored = generate_all_mirror_candidates(seed_urls, SPORTS_PATH_HINTS.get(slug, []))
+  for u in mirrored:
+    if u not in candidates:
+      candidates.append(u)
 
   candidates.sort(key=server_rank)
 
@@ -777,9 +853,12 @@ def attach_new_links_to_catalog(incoming_links: list, by_slug: dict, urls_by_slu
   return list(by_slug.values())
 
 
-def pick_url_with_server_priority(candidates: list, fallback_url: str = "") -> str:
-  unique = dedup_preserve_order(candidates)
-  ordered = sorted(unique, key=server_rank)
+def pick_best_stream_for_slug(slug: str, candidates: list, fallback_url: str = "") -> str:
+  """SERVER_PRIORITY অনুযায়ী প্রথম লাইভ লিংক নেয়; না পেলে fallback রাখে"""
+  ordered = sorted(
+      dedup_preserve_order(candidates),
+      key=server_rank,
+  )
 
   for u in ordered:
     if is_alive_stream(u):
@@ -798,7 +877,7 @@ def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
     s = e["slug"]
     fallback_url = normalize_stream_keep_token(e.get("stream_url") or "")
     cands = dedup_preserve_order((urls_by_slug.get(s) or []) + ([fallback_url] if fallback_url else []))
-    chosen_url = pick_url_with_server_priority(cands, fallback_url)
+    chosen_url = pick_best_stream_for_slug(s, cands, fallback_url)
     if not chosen_url:
       continue
 
@@ -837,7 +916,7 @@ def write_outputs(catalog_entries: list, urls_by_slug: dict) -> list:
 
 
 def merge_into_playlist(items: list, playlist_path: str):
-  if not os.path.exists(playlist_path):
+  if not playlist_path or not os.path.exists(playlist_path):
     print(f"[WARN] {playlist_path} not found; skipping merge.", flush=True)
     return
 
@@ -897,7 +976,12 @@ if __name__ == "__main__":
   by_slug, urls_by_slug, page_streams = build_base_catalog_and_streams()
   incoming = list(page_streams)
 
-  catalog_list = list(by_slug.values())
+  catalog_list = []
+  for ch in by_slug.values():
+    ch_copy = dict(ch)
+    ch_copy["seed_urls"] = urls_by_slug.get(ch["slug"], [])
+    catalog_list.append(ch_copy)
+
   with ThreadPoolExecutor(max_workers=20) as ex:
     fmap = {ex.submit(fetch_streams_for_channel, ch): ch for ch in catalog_list}
     for fut in as_completed(fmap):
