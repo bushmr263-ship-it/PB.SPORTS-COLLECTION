@@ -3,20 +3,20 @@
     "slug": "tsn-1",
     "name": "TSN 1",
     "group": "SPORTS",
-    "url": "https://tvsen5.aynaott.com/tsn1/index.m3u8",
+    "url": "https://tvsen5.aynaott.com/tsn1/playlist.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/tsn1/index.m3u8",
-      "https://tvsen5.aynaott.com/tsn1/playlist.m3u8"
+      "https://tvsen5.aynaott.com/tsn1/playlist.m3u8",
+      "https://tvsen5.aynaott.com/tsn1/index.m3u8"
     ]
   },
   {
     "slug": "tsn-2",
     "name": "TSN 2",
     "group": "SPORTS",
-    "url": "https://tvsen5.aynaott.com/tsn2/index.m3u8",
+    "url": "https://tvsen5.aynaott.com/tsn2/playlist.m3u8",
     "urls": [
-      "https://tvsen5.aynaott.com/tsn2/index.m3u8",
-      "https://tvsen5.aynaott.com/tsn2/playlist.m3u8"
+      "https://tvsen5.aynaott.com/tsn2/playlist.m3u8",
+      "https://tvsen5.aynaott.com/tsn2/index.m3u8"
     ]
   },
   {

@@ -1,8 +1,8 @@
 #EXTM3U
 #EXTINF:-1 group-title="SPORTS",TSN 1
-https://tvsen5.aynaott.com/tsn1/index.m3u8  https://tvsen5.aynaott.com/tsn1/playlist.m3u8
+https://tvsen5.aynaott.com/tsn1/playlist.m3u8  https://tvsen5.aynaott.com/tsn1/index.m3u8
 #EXTINF:-1 group-title="SPORTS",TSN 2
-https://tvsen5.aynaott.com/tsn2/index.m3u8  https://tvsen5.aynaott.com/tsn2/playlist.m3u8
+https://tvsen5.aynaott.com/tsn2/playlist.m3u8  https://tvsen5.aynaott.com/tsn2/index.m3u8
 #EXTINF:-1 group-title="SPORTS",TNT Sport 1
 https://tvsen5.aynaott.com/asdfadsf/index.m3u8
 #EXTINF:-1 group-title="SPORTS",T Sports HD

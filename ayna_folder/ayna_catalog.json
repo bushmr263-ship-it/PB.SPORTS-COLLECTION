@@ -3,13 +3,13 @@
     "slug": "tsn-1",
     "name": "TSN 1",
     "group": "SPORTS",
-    "stream_url": "https://tvsen5.aynaott.com/tsn1/playlist.m3u8"
+    "stream_url": "https://tvsen5.aynaott.com/tsn1/index.m3u8"
   },
   {
     "slug": "tsn-2",
     "name": "TSN 2",
     "group": "SPORTS",
-    "stream_url": "https://tvsen5.aynaott.com/tsn2/playlist.m3u8"
+    "stream_url": "https://tvsen5.aynaott.com/tsn2/index.m3u8"
   },
   {
     "slug": "tsn-3",
@@ -99,7 +99,7 @@
     "slug": "sports-first-tv",
     "name": "Sports First TV",
     "group": "SPORTS",
-    "stream_url": "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8"
   },
   {
     "slug": "goal-tv",
