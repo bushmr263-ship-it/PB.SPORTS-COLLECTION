@@ -34,7 +34,7 @@ https://tvsen5.aynaott.com/xV4jEfdbtundrdfty/index.m3u8
 #EXTINF:-1 group-title="BANGLA",Bangla Vision
 https://tvsen5.aynaott.com/tgUzrtunAFgd/index.m3u8
 #EXTINF:-1 group-title="BANGLA",RTV
-https://tvsen5.aynaott.com/ba47dHpDk3Sesdy/index.m3u8  https://tvsen6.aynaott.com/rtv/playlist.m3u8  https://tvsen6.aynaott.com/rtv/index.m3u8
+https://tvsen5.aynaott.com/ba47dHpDk3Sesdy/index.m3u8  https://tvsen6.aynaott.com/rtv/index.m3u8  https://tvsen6.aynaott.com/rtv/playlist.m3u8
 #EXTINF:-1 group-title="BANGLA",ETV
 https://tvsen6.aynaott.com/y4mEVZNAAGbbZX/index.m3u8
 #EXTINF:-1 group-title="BANGLA",Maasranga TV
@@ -85,14 +85,14 @@ https://tvsen6.aynaott.com/TjGR1cgnhxfhxfgnfgnj/index.m3u8
 https://tvsen6.aynaott.com/3Cb2WLFz/index.m3u8
 #EXTINF:-1 group-title="HINDI",Republic TV Bharat
 https://tvsen6.aynaott.com/faGd3tuq/index.m3u8
+#EXTINF:-1 group-title="HINDI",Dangal
+https://tvsen3.aynaott.com/qPNg4LJK/index.m3u8
 #EXTINF:-1 group-title="HINDI",Shemaroo TV
 https://tvsen3.aynaott.com/27jCLCUX/index.m3u8
-#EXTINF:-1 group-title="HINDI",B4U Kadak
-https://tvsen3.aynaott.com/X9E6bxg3/index.m3u8
 #EXTINF:-1 group-title="HINDI",9X Tashan
 https://tvsen6.aynaott.com/sMqhLN6n/index.m3u8
 #EXTINF:-1 group-title="DOCUMENTARY",Travelxp
-https://tvsen6.aynaott.com/travelxp/playlist.m3u8  https://tvsen6.aynaott.com/travelxp/index.m3u8
+https://tvsen6.aynaott.com/travelxp/index.m3u8  https://tvsen6.aynaott.com/travelxp/playlist.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",BBC News
 https://tvsen7.aynaott.com/BBCNews/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",DW News
@@ -109,6 +109,8 @@ https://tvsen5.aynaott.com/skynews/index.m3u8
 https://tvsen6.aynaott.com/msnbcxfdsthsdth/index.m3u8
 #EXTINF:-1 group-title="INDIAN BANGLA",Thikana
 https://5dd3981940faa.streamlock.net:443/thikanatv/thikanatv/playlist.m3u8
+#EXTINF:-1 group-title="INDIAN BANGLA",Khushboo
+https://tvsen6.aynaott.com/mzwbzfZ4/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Rongeen TV
 https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="BANGLA",DD Bangla
@@ -121,10 +123,14 @@ https://feeds.intoday.in/hltapps/api/master.m3u8
 https://tvsen3.aynaott.com/5CGfPvGp/index.m3u8
 #EXTINF:-1 group-title="HINDI",Goldmines Bollywood
 https://tvsen6.aynaott.com/55xNrLdf/index.m3u8
+#EXTINF:-1 group-title="HINDI",Dangal 2
+https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8
 #EXTINF:-1 group-title="HINDI",News 1 India
 https://tvsen6.aynaott.com/TaVfw58T/index.m3u8
 #EXTINF:-1 group-title="HINDI",Taaza TV
 https://tvsen3.aynaott.com/yRMLky2j/index.m3u8
+#EXTINF:-1 group-title="HINDI",Hindi Movie Classic 24
+https://vods2.aynaott.com/hindimovies/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",CP 24
 https://tvsen6.aynaott.com/cp24zsdertdjuzsderjzj/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Bloomberg TV
@@ -175,6 +181,8 @@ https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxI
 https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8
 #EXTINF:-1 group-title="CARTOON",Disney Channel
 https://tvsen5.aynaott.com/disney/index.m3u8
+#EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Drama 24
+https://vods2.aynaott.com/gseriesDrama/index.m3u8
 #EXTINF:-1 group-title="SPORTS",Sports Fishing TV
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/eea68b79-bfe2-451e-a227-d637a5b9548a/manifest.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Animal Planet HD

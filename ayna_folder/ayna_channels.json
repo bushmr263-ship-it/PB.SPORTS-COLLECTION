@@ -160,8 +160,8 @@
     "url": "https://tvsen5.aynaott.com/ba47dHpDk3Sesdy/index.m3u8",
     "urls": [
       "https://tvsen5.aynaott.com/ba47dHpDk3Sesdy/index.m3u8",
-      "https://tvsen6.aynaott.com/rtv/playlist.m3u8",
-      "https://tvsen6.aynaott.com/rtv/index.m3u8"
+      "https://tvsen6.aynaott.com/rtv/index.m3u8",
+      "https://tvsen6.aynaott.com/rtv/playlist.m3u8"
     ]
   },
   {
@@ -390,21 +390,21 @@
     ]
   },
   {
+    "slug": "dangal",
+    "name": "Dangal",
+    "group": "HINDI",
+    "url": "https://tvsen3.aynaott.com/qPNg4LJK/index.m3u8",
+    "urls": [
+      "https://tvsen3.aynaott.com/qPNg4LJK/index.m3u8"
+    ]
+  },
+  {
     "slug": "shemaroo-tv",
     "name": "Shemaroo TV",
     "group": "HINDI",
     "url": "https://tvsen3.aynaott.com/27jCLCUX/index.m3u8",
     "urls": [
       "https://tvsen3.aynaott.com/27jCLCUX/index.m3u8"
-    ]
-  },
-  {
-    "slug": "b4u-kadak",
-    "name": "B4U Kadak",
-    "group": "HINDI",
-    "url": "https://tvsen3.aynaott.com/X9E6bxg3/index.m3u8",
-    "urls": [
-      "https://tvsen3.aynaott.com/X9E6bxg3/index.m3u8"
     ]
   },
   {
@@ -420,10 +420,10 @@
     "slug": "travelxp",
     "name": "Travelxp",
     "group": "DOCUMENTARY",
-    "url": "https://tvsen6.aynaott.com/travelxp/playlist.m3u8",
+    "url": "https://tvsen6.aynaott.com/travelxp/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/travelxp/playlist.m3u8",
-      "https://tvsen6.aynaott.com/travelxp/index.m3u8"
+      "https://tvsen6.aynaott.com/travelxp/index.m3u8",
+      "https://tvsen6.aynaott.com/travelxp/playlist.m3u8"
     ]
   },
   {
@@ -499,6 +499,15 @@
     ]
   },
   {
+    "slug": "khushboo",
+    "name": "Khushboo",
+    "group": "INDIAN BANGLA",
+    "url": "https://tvsen6.aynaott.com/mzwbzfZ4/index.m3u8",
+    "urls": [
+      "https://tvsen6.aynaott.com/mzwbzfZ4/index.m3u8"
+    ]
+  },
+  {
     "slug": "rongeen-tv",
     "name": "Rongeen TV",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
@@ -553,6 +562,15 @@
     ]
   },
   {
+    "slug": "dangal-2",
+    "name": "Dangal 2",
+    "group": "HINDI",
+    "url": "https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8",
+    "urls": [
+      "https://tvsen3.aynaott.com/8KfZvBYS/index.m3u8"
+    ]
+  },
+  {
     "slug": "news-1-india",
     "name": "News 1 India",
     "group": "HINDI",
@@ -568,6 +586,15 @@
     "url": "https://tvsen3.aynaott.com/yRMLky2j/index.m3u8",
     "urls": [
       "https://tvsen3.aynaott.com/yRMLky2j/index.m3u8"
+    ]
+  },
+  {
+    "slug": "hindi-movie-classic-24",
+    "name": "Hindi Movie Classic 24",
+    "group": "HINDI",
+    "url": "https://vods2.aynaott.com/hindimovies/index.m3u8",
+    "urls": [
+      "https://vods2.aynaott.com/hindimovies/index.m3u8"
     ]
   },
   {
@@ -794,6 +821,15 @@
     "url": "https://tvsen5.aynaott.com/disney/index.m3u8",
     "urls": [
       "https://tvsen5.aynaott.com/disney/index.m3u8"
+    ]
+  },
+  {
+    "slug": "drama-24",
+    "name": "Drama 24",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "url": "https://vods2.aynaott.com/gseriesDrama/index.m3u8",
+    "urls": [
+      "https://vods2.aynaott.com/gseriesDrama/index.m3u8"
     ]
   },
   {
