@@ -16,7 +16,7 @@ https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8
 #EXTINF:-1 group-title="SPORTS",Xtrem Sports
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8
 #EXTINF:-1 group-title="SPORTS",Sports First TV
-https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8  https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8  https://tvsen6.aynaott.com/sportsfirsttv/index.m3u8
+https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8  https://tvsen6.aynaott.com/sportsfirsttv/index.m3u8  https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8
 #EXTINF:-1 group-title="SPORTS",Goal TV
 https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8
 #EXTINF:-1 group-title="BANGLA",Channel I
@@ -96,7 +96,7 @@ https://tvsen6.aynaott.com/sMqhLN6n/index.m3u8
 #EXTINF:-1 group-title="CARTOON",Disney XD
 https://tvsen5.aynaott.com/disney/index.m3u8
 #EXTINF:-1 group-title="DOCUMENTARY",Travelxp
-https://tvsen6.aynaott.com/travelxp/playlist.m3u8  https://tvsen6.aynaott.com/travelxp/index.m3u8
+https://tvsen6.aynaott.com/travelxp/index.m3u8  https://tvsen6.aynaott.com/travelxp/playlist.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",BBC News
 https://tvsen7.aynaott.com/BBCNews/index.m3u8
 #EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",DW News

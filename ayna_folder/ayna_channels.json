@@ -32,7 +32,7 @@
     "slug": "t-sports-hd",
     "name": "T Sports HD",
     "group": "SPORTS",
-    "url": "https://tvsen5.aynaott.com/TndtrtnuAfsdg/index.m3u8",
+    "url": "https://tvsen5.aynaott.com/Tndtrtnudrnurtmu/index.m3u8",
     "urls": [
       "https://tvsen5.aynaott.com/Tndtrtnudrnurtmu/index.m3u8",
       "https://tvsen5.aynaott.com/TndtrtnuAfsdg/index.m3u8"
@@ -42,7 +42,7 @@
     "slug": "ptv-sports",
     "name": "PTV Sports",
     "group": "SPORTS",
-    "url": "https://tvsen5.aynaott.com/kP9vX2mZ7qL5/index.m3u8",
+    "url": "https://tvsen5.aynaott.com/kP9vX2mZ7qL5wN3t/index.m3u8",
     "urls": [
       "https://tvsen5.aynaott.com/kP9vX2mZ7qL5wN3t/index.m3u8",
       "https://tvsen5.aynaott.com/kP9vX2mZ7qL5/index.m3u8"
@@ -79,11 +79,11 @@
     "slug": "sports-first-tv",
     "name": "Sports First TV",
     "group": "SPORTS",
-    "url": "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8",
+    "url": "https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8",
     "urls": [
-      "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8",
       "https://tvsen6.aynaott.com/sportsfirsttv/playlist.m3u8",
-      "https://tvsen6.aynaott.com/sportsfirsttv/index.m3u8"
+      "https://tvsen6.aynaott.com/sportsfirsttv/index.m3u8",
+      "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8"
     ]
   },
   {
@@ -447,8 +447,8 @@
     "group": "DOCUMENTARY",
     "url": "https://tvsen6.aynaott.com/travelxp/index.m3u8",
     "urls": [
-      "https://tvsen6.aynaott.com/travelxp/playlist.m3u8",
-      "https://tvsen6.aynaott.com/travelxp/index.m3u8"
+      "https://tvsen6.aynaott.com/travelxp/index.m3u8",
+      "https://tvsen6.aynaott.com/travelxp/playlist.m3u8"
     ]
   },
   {
