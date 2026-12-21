@@ -215,3 +215,5 @@ https://tvsen6.aynaott.com/mzwbzfZ4/index.m3u8
 https://tvsen6.aynaott.com/vhu6qz5Nsd/index.m3u8
 #EXTINF:-1 group-title="HINDI",Shemaroo TV
 https://tvsen3.aynaott.com/27jCLCUX/index.m3u8
+#EXTINF:-1 group-title="ENGLISH (MOVIES & ENTERTAINMENT)",Sky News Weather
+https://distro001-gb-hls1-prd.delivery.skycdp.com/easel_cdn/ngrp:weather_loop.stream_all/playlist.m3u8

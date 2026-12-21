@@ -970,5 +970,14 @@
     "urls": [
       "https://tvsen3.aynaott.com/27jCLCUX/index.m3u8"
     ]
+  },
+  {
+    "slug": "sky-news-weather",
+    "name": "Sky News Weather",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "url": "https://distro001-gb-hls1-prd.delivery.skycdp.com/easel_cdn/ngrp:weather_loop.stream_all/playlist.m3u8",
+    "urls": [
+      "https://distro001-gb-hls1-prd.delivery.skycdp.com/easel_cdn/ngrp:weather_loop.stream_all/playlist.m3u8"
+    ]
   }
 ]

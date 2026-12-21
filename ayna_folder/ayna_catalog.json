@@ -646,5 +646,11 @@
     "name": "Shemaroo TV",
     "group": "HINDI",
     "stream_url": "https://tvsen3.aynaott.com/27jCLCUX/index.m3u8"
+  },
+  {
+    "slug": "sky-news-weather",
+    "name": "Sky News Weather",
+    "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
+    "stream_url": "https://distro001-gb-hls1-prd.delivery.skycdp.com/easel_cdn/ngrp:weather_loop.stream_all/playlist.m3u8"
   }
 ]
