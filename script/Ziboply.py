@@ -1,19 +1,47 @@
+import json
 import os
 import re
-from urllib.parse import urljoin, unquote
+from urllib.parse import unquote, urljoin
 import requests
 
-PLAYLIST_URLS = [
+DEFAULT_PLAYLIST_URLS = [
     "https://persailh.top/bypass/ziboplaylist.m3u",
 ]
 
-FALLBACK_BASE_URL = "https://sadid.ziboplay.info/server/"
-FALLBACK_SEED_URL = "https://sadid.ziboplay.info/server/A.SPORTS.HD.m3u8"
+SOURCES_FILE = "script/ziboplay_sources.json"
 OUTPUT_FILE = "ziboplay_folder/ziboplay_all.m3u"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
 }
+
+
+def load_playlist_urls() -> list[str]:
+    urls: list[str] = []
+
+    env_urls = os.getenv("ZIBOPLAY_PLAYLIST_URLS", "")
+    for part in re.split(r"[\n,]+", env_urls):
+        u = part.strip()
+        if u and u not in urls:
+            urls.append(u)
+
+    if os.path.exists(SOURCES_FILE):
+        try:
+            with open(SOURCES_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            file_urls = data.get("playlist_urls", []) if isinstance(data, dict) else data
+            for u in file_urls:
+                u = str(u).strip()
+                if u and u not in urls:
+                    urls.append(u)
+        except Exception as e:
+            print(f"[WARN] Could not read {SOURCES_FILE}: {e}")
+
+    for u in DEFAULT_PLAYLIST_URLS:
+        if u not in urls:
+            urls.append(u)
+
+    return urls
 
 
 def name_from_url(url: str) -> str:
@@ -66,22 +94,19 @@ def fetch_playlist(url: str):
 
 
 def main():
+    playlist_urls = load_playlist_urls()
     all_items = []
     seen_urls = set()
 
-    for url in PLAYLIST_URLS:
+    for url in playlist_urls:
         for ch in fetch_playlist(url):
             if ch["url"] not in seen_urls:
                 seen_urls.add(ch["url"])
                 all_items.append(ch)
 
     if not all_items:
-        all_items.append({
-            "name": "A Sports HD",
-            "group": "Sports",
-            "logo": "",
-            "url": FALLBACK_SEED_URL,
-        })
+        print("[FAIL] No channels fetched from any source. Keeping existing file untouched.")
+        raise SystemExit(1)
 
     os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
     lines = ["#EXTM3U"]
