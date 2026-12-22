@@ -10,15 +10,15 @@ https://ziboplay.co/rofi2/live.php?id=xftyxmxymnmAF&e=.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/X0JJlOX.png" group-title="Bangladeshi",Channel i
 https://fff.zibobdixserver.top/rofi1/live.php?id=channel_i&e=.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/lRpkGHj.png" group-title="Bangladeshi",Ekushey TV
-https://ziboplay.co/s5/live.php?id=ekushey_tv_hd&e=.m3u8
+https://ziboplay.co/ROFI2/live.php?id=y4mEVZNAAGbbZX&e=.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/l75bDTx.png" group-title="Bangladeshi",NTV
 https://fff.zibobdixserver.top/rofi1/live.php?id=n_tv&e=.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/yu8ugqt.png" group-title="Bangladeshi",RTV
-https://ziboplay.co/s5/live.php?id=rtv_hd&e=.m3u8
+https://ziboplay.co/rofi2/live.php?id=ba47dHpDk3Sesdy&e=.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/gxL05Y4.png" group-title="Bangladeshi",Boishakhi TV
-https://ziboplay.co/s5/live.php?id=boishakhai_tv_hd&e=.m3u8
+https://ziboplay.co/rofi2/live.php?id=AfafgAdoetRtWZM57&e=.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/nCWgp38.png" group-title="Bangladeshi",Bangla Vison
-http://ziboplay.co/s5/live.php?id=bangla_vision_hd&e=.m3u8
+https://ziboplay.co/rofi2/live.php?id=tgUzrtunAFgd&e=.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/ItrZok1.png" group-title="Bangladeshi",Desh TV
 https://fff.zibobdixserver.top/rofi1/live.php?id=desh_tv&e=.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/4qZQKjo.png" group-title="Bangladeshi",Atn News
@@ -139,10 +139,6 @@ https://sadid.ziboplay.info/server/STAR.GOLD2.HD.m3u8
 https://sadid.ziboplay.info/server/STAR.GOLD.SEL.HD.m3u8
 #EXTINF:-1 tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_COLORS_CINEPLEX/images/LOGO_HD/image.png" group-title="Movies",Colors Cineplex HD
 https://sadid.ziboplay.info/server/COLORS.CINEPLEX.HD.m3u8
-#EXTINF:-1 tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_COLORS_CINEPLEX_BOLLYWOOD/images/LOGO_HD/image.png" group-title="Movies",Colors Cineplex Bollywood
-https://paidjioa1.zibobdixserver.top/live/1763.m3u8
-#EXTINF:-1 tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_COLORS_CINEPLEX_SUPERHITS/images/LOGO_HD/image.png" group-title="Movies",Colors Cineplex Superhits
-https://paidjioa1.zibobdixserver.top/live/1450.m3u8
 #EXTINF:-1 tvg-logo="https://dtil.tmsimg.com/assets/s159098_ld_h15_aa.png?lock=720x540" group-title="Movies",Sony Max HD
 https://sadid.ziboplay.info/server/SONY.MAX.HD.m3u8
 #EXTINF:-1 tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/SonyMAX2.png" group-title="Movies",Sony Max 2
@@ -171,8 +167,6 @@ https://sadid.ziboplay.info/server/STAR.MOVIES.SEL.HD.m3u8
 https://sadid.ziboplay.info/server/COLORS.BANGLA.CINEMA.m3u8
 #EXTINF:-1 tvg-logo="" group-title="Movies",G-Series
 https://vods2.aynaott.com/gseriesDrama/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 tvg-logo="https://dtil.tmsimg.com/assets/s179440_ld_h15_aa.png?lock=720x540" group-title="Movies",Sony Max 1
-https://paidjioa1.zibobdixserver.top/live/3418.m3u8
 #EXTINF:-1 tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/TIMESPLAY/LIVECHANNEL/6904ba4839f3b175376a61e2/images/LOGO_HD/LOGO_HD_hAgaZac_j_MoviesNow1_1.png" group-title="Movies",Movies Now
 https://sadid.ziboplay.info/server/MOVIES.NOW.HD.m3u8
 #EXTINF:-1 tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SONY_SPORTS_TEN_1_HD/images/LOGO_HD/image.png" group-title="Sports",Sony Ten 1
