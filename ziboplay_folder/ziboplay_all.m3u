@@ -58,7 +58,7 @@ https://server3.ziboplay.co/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF9
 #EXTINF:-1 tvg-logo="https://i.imgur.com/DLGjTfI.png" group-title="Bangladeshi",Bangla TV
 https://fff.zibobdixserver.top/rofi1/live.php?id=bangla_tv&e=.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/aRDvQpl.png" group-title="Bangladeshi",Nagorik TV
-https://server420.ziboplay.info/nagorik_r/index.m3u8
+https://sadid.ziboplay.info/Server111/index.php/live.php?id=nagorik_tv
 #EXTINF:-1 tvg-logo="https://i.imgur.com/jkbo7Qe.png" group-title="Bangladeshi",Ananda TV
 https://fff.zibobdixserver.top/rofi1/live.php?id=anandatv&e=.m3u8https://fff.zibobdixserver.top/rofi1/live.php?id=anandatv&e=.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/XcJZKg4.png" group-title="Bangladeshi",Nexus TV
@@ -105,8 +105,6 @@ https://ranacable.duckdns.org/Bprimebangla/index.m3u8
 https://fff.zibobdixserver.top/rofi1/live.php?id=zee_cafe_hd&e=.m3u8
 #EXTINF:-1 tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ZEE_BOLLYWOOD/images/LOGO_HD/LOGO_HD_image.png" group-title="Hindi",Zee BOllywood
 https://fff.zibobdixserver.top/rofi1/live.php?id=zee_bollywood&e=.m3u8
-#EXTINF:-1 tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/DISTROTV/LIVECHANNEL/66698972bac4421ebc5336cc/images/logo_20240206_185308_68.png" group-title="Hindi",Shemaroo Bollywood
-https://amg00864-shemarooenterta-shemabollywood-ono-nlwbw.amagi.tv/playlist/amg00864-shemarooenterta-shemabollywood-ono/playlist.m3u8
 #EXTINF:-1 tvg-logo="" group-title="Hindi",Sony Set HD
 https://sadid.ziboplay.info/server/SONY.ENT.HD.m3u8
 #EXTINF:-1 tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_COLORS/images/LOGO_HD/image.png" group-title="Hindi",Colors HD
@@ -258,7 +256,7 @@ https://sadid.ziboplay.info/server/TLC.HD.m3u8
 #EXTINF:-1 tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TRAVELXP/images/LOGO_HD/image.png" group-title="Documentary & Lifestyle",Travel Xp Bangla
 https://sadid.ziboplay.info/server/TRAVELXP.HD.m3u8
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/CNN.svg/960px-CNN.svg.png" group-title="International News",CNN
-https://ziboplay.co/s5/live.php?id=cnn_internationla&e=.m3u8
+https://cnnziboplay.cloudbd.one/play/a073/index.m3u8
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/ms/thumb/f/f2/Aljazeera_eng.svg/500px-Aljazeera_eng.svg.png" group-title="International News",Al Jazeera
 https://live-hls-web-aje-gcp.thehlive.com/AJE/05.m3u8
 #EXTINF:-1 tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_BBC_NEWS/images/LOGO_HD/image.png" group-title="International News",BBC News
