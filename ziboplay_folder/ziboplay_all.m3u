@@ -1,8 +1,10 @@
 #EXTM3U
 #EXTINF:-1 tvg-logo="https://i.imgur.com/9iBs2AB.jpeg" group-title="Bangladeshi",BTV HD
 https://ziboplay.co/S3/live.php?id=tile_2&e=.m3u8
-#EXTINF:-1 tvg-logo="https://www.btvlive.gov.bd/_next/image?url=https%3A%2F%2Fd38ll44lbmt52p.cloudfront.net%2Fcms%2Fchannel_poster%2F1735648543857_Poster.jpg&w=3840&q=75" group-title="Bangladeshi",BTV NEWS
-https://ziboplay.co/S3/live.php?id=btv_news&e=.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/bn/9/94/%E0%A6%B9%E0%A6%BE%E0%A6%AE_%E0%A6%9F%E0%A6%BF%E0%A6%AD%E0%A6%BF_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%A9.png?utm_source=bn.wikipedia.org&utm_campaign=index&utm_content=original" group-title="PAK-TV",HUM TV
+https://fff.zibobdixserver.top/rofi1/live.php?id=hum_tv&e=.m3u8
+#EXTINF:-1 tvg-logo="https://mir-s3-cdn-cf.behance.net/project_modules/max_632/a2b8c3190491277.65bb9e0eea3f5.png" group-title="PAK-TV",HUM MASLA
+https://fff.zibobdixserver.top/rofi1/live.php?id=hum_masala&e=.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/Ce2cG8r.png" group-title="Bangladeshi",BTV CTG
 https://ziboplay.co/rofi2/live.php?id=TjGR1cgnhxfhxfgnfgnj&e=.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/K1HmMRz.png" group-title="Bangladeshi",Atn Bangla
@@ -69,8 +71,6 @@ https://fff.zibobdixserver.top/rofi1/live.php?id=ekhon_tv&e=.m3u8
 https://fff.zibobdixserver.top/rofi1/live.php?id=globaltv&e=.m3u8
 #EXTINF:-1 tvg-logo="https://www.channels.com.bd/storage/project_files/logo/2024-05-14a_n17156821814310.png" group-title="Bangladeshi",Channel S
 https://fff.zibobdixserver.top/rofi1/live.php?id=channel_s_tv&e=.m3u8
-#EXTINF:-1 tvg-logo="https://www.jagobd.com/wp-content/uploads/2022/12/green-tv.jpg" group-title="Bangladeshi",Green TV
-https://ziboplay.co/s3/live.php?id=green_tv&e=.m3u8
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/en/thumb/d/d5/Star_News_Bangladesh_Logo.svg/1280px-Star_News_Bangladesh_Logo.svg.png" group-title="Bangladeshi",Star News
 https://drk6xq0vhn.gpcdn.net/hls/star_news_hd.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/igskUo0.png" group-title="Bangladeshi",Channel One 4K
