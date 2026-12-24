@@ -1,17 +1,19 @@
 import json
 import os
 import re
-from urllib.parse import unquote, urljoin
+from urllib.parse import quote, unquote, urljoin
 import requests
 
-DEFAULT_PLAYLIST_URLS = [
-    "https://s1z.live:443/playlist/qMk74z3m2n/VU7c5ESmZS/m3u",
-]
-
+PLAYLIST_URL = "https://s1z.live:443/playlist/qMk74z3m2n/VU7c5ESmZS/m3u"
 OUTPUT_FILE = "ziboplay_folder/ziboplay_all.m3u"
+
+# ঐচ্ছিক: proxy লাগলে GitHub Actions env-এ দিন
+PROXY_URL = os.getenv("ZIBOPLAY_PROXY_URL", "").strip()
+ALLOW_EMPTY_EXIT_ZERO = os.getenv("ALLOW_EMPTY_EXIT_ZERO", "1").strip() == "1"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "*/*",
 }
 
 
@@ -123,9 +125,32 @@ def parse_json_channels(data, base_url: str):
     return items
 
 
+def extract_raw_stream_links(text: str, base_url: str):
+    found = re.findall(r'https?://[^\s"\'<>]+', text)
+    items = []
+    for raw_url in found:
+        full = urljoin(base_url, raw_url.strip())
+        if is_stream_url(full):
+            items.append({
+                "name": name_from_url(full),
+                "group": "Extracted",
+                "logo": "",
+                "url": full,
+            })
+    return items
+
+
 def fetch_playlist(url: str):
     try:
-        r = requests.get(url, headers=HEADERS, timeout=25, allow_redirects=True)
+        if PROXY_URL:
+            if PROXY_URL.endswith(("?url=", "&url=")):
+                r = requests.get(PROXY_URL + quote(url, safe=""), headers=HEADERS, timeout=25, allow_redirects=True)
+            else:
+                proxies = {"http": PROXY_URL, "https": PROXY_URL}
+                r = requests.get(url, headers=HEADERS, proxies=proxies, timeout=25, allow_redirects=True)
+        else:
+            r = requests.get(url, headers=HEADERS, timeout=25, allow_redirects=True)
+
         r.raise_for_status()
         text = r.text.strip()
         content_type = (r.headers.get("Content-Type") or "").lower()
@@ -151,7 +176,12 @@ def fetch_playlist(url: str):
                 "url": url,
             }]
 
-        print(f"[WARN] {url} did not return M3U/JSON/TS content")
+        raw_items = extract_raw_stream_links(text, url)
+        if raw_items:
+            print(f"[OK][LINKS] {url} -> {len(raw_items)} stream links")
+            return raw_items
+
+        print(f"[WARN] {url} did not return M3U/JSON/TS or stream links")
     except Exception as e:
         print(f"[ERR] {url}: {e}")
     return []
@@ -161,14 +191,15 @@ def main():
     all_items = []
     seen_urls = set()
 
-    for url in DEFAULT_PLAYLIST_URLS:
-        for ch in fetch_playlist(url):
-            if ch["url"] not in seen_urls:
-                seen_urls.add(ch["url"])
-                all_items.append(ch)
+    for ch in fetch_playlist(PLAYLIST_URL):
+        if ch["url"] not in seen_urls:
+            seen_urls.add(ch["url"])
+            all_items.append(ch)
 
     if not all_items:
-        print("[FAIL] No channels fetched from s1z.live. Keeping existing file untouched.")
+        print("[WARN] No channels fetched. Keeping existing output file untouched.")
+        if ALLOW_EMPTY_EXIT_ZERO:
+            raise SystemExit(0)
         raise SystemExit(1)
 
     os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
