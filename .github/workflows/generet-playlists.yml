@@ -1,10 +1,8 @@
 name: Update M3U Playlists
 
 on:
-  # প্রতি ৩০ মিনিটে নিজে নিজে চলবে
   schedule:
     - cron: "*/30 * * * *"
-  # হাতে চালানোর বাটন (Actions ট্যাব -> Run workflow)
   workflow_dispatch:
 
 permissions:
@@ -39,6 +37,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p playlists
+          if [ ! -f "$SOURCES_FILE" ]; then
+            echo "[] > $SOURCES_FILE missing; creating empty sources.json"
+            echo "[]" > "$SOURCES_FILE"
+          fi
           python scripts/generate_playlists.py
 
       - name: Commit and push
