@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Sports",
+    "slug": "sports",
+    "url": "https://raw.githubusercontent.com/bushmr263-ship-it/PB.SPORTS-COLLECTION/main/sports.json",
+    "auto_group": true,
+    "header_style": "extvlcopt",
+    "enabled": true
+  }
+]
