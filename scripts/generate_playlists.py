@@ -4,16 +4,17 @@ sources.json এ থাকা প্রতিটি JSON লিংক থেক�
 শুধু Python-এর বিল্ট-ইন লাইব্রেরি ব্যবহার করা হয়েছে, তাই কিছু install করতে হয় না।
 
 বিশেষ ক্ষমতা:
-  * ভাঙা JSON (যেমন  "id": ,  বা শেষে বাড়তি কমা) নিজে ঠিক করে পড়ে
-  * ক্যাটেগরির ভেতরে ক্যাটেগরি (nested) থাকলেও সব চ্যানেল তোলে
-  * 𝗜𝘀𝗹𝗮𝗺𝗶𝗰 এর মতো বিশেষ ফন্টের অক্ষর সাধারণ অক্ষরে বদলায়
-  * ক্যাটেগরি না থাকলে নাম দেখে নিজে গ্রুপ ঠিক করে (auto_group)
-  * referer / user_agent থাকলে প্লেলিস্টে যোগ করে
-  * "encrypted": true হলে Television-style AES-CBC ডিক্রিপ্ট করে (pycryptodome)
-  * GitHub Gist লিংক হলে CDN ক্যাশ এড়িয়ে সরাসরি Gist API থেকে সবসময় সর্বশেষ কনটেন্ট আনে
-  * "type": "smiptv" হলে SM IPTV 3-step API flow হ্যান্ডেল করে
+- ভাঙা JSON (যেমন  "id": ,  বা শেষে বাড়তি কমা) নিজে ঠিক করে পড়ে
+- ক্যাটেগরির ভেতরে ক্যাটেগরি (nested) থাকলেও সব চ্যানেল তোলে
+- 𝗜𝘀𝗹𝗮𝗺𝗶𝗰 এর মতো বিশেষ ফন্টের অক্ষর সাধারণ অক্ষরে বদলায়
+- ক্যাটেগরি না থাকলে নাম দেখে নিজে গ্রুপ ঠিক করে (auto_group)
+- referer / user_agent থাকলে প্লেলিস্টে যোগ করে
+- "encrypted": true হলে Television-style AES-CBC ডিক্রিপ্ট করে (pycryptodome)
+- GitHub Gist লিংক হলে CDN ক্যাশ এড়িয়ে সরাসরি Gist API থেকে সবসময় সর্বশেষ কনটেন্ট আনে
+- "type": "smiptv" হলে SM IPTV 3-step API flow হ্যান্ডেল করে
     (GET exp/ → POST token → GET channels with Bearer token)
     এবং DRM (Widevine/ClearKey) kid+key সহ KODIPROP লেখে
+- "type": "bdiptv" হলে BDIPTV পোর্টাল (ডিফল্ট: http://tv.bdiptv.net/) থেকে চ্যানেল/লিংক সংগ্রহ করে
 """
 import base64
 import hashlib
@@ -30,6 +31,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES_FILE = Path(os.environ.get("SOURCES_FILE", ROOT / "sources.json"))
 OUT_DIR = Path(os.environ.get("OUT_DIR", ROOT / "playlists"))
+
+BDIPTV_BASE_URL = "http://tv.bdiptv.net/"
 
 # JSON-এ ফিল্ডের নাম যা-ই হোক, এই তালিকা থেকে খুঁজে নেবে (ছোট/বড় হাতের অক্ষর কোনো ব্যাপার না)
 CANDIDATES = {
@@ -198,6 +201,52 @@ def fetch_json_api(url, method="GET", headers=None, timeout=30):
     req.add_header("User-Agent", "Mozilla/5.0 (compatible; M3U-Updater/1.0)")
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+# ================================================================
+# BDIPTV — http://tv.bdiptv.net/ সোর্স হ্যান্ডলার
+# ================================================================
+def process_bdiptv(src):
+    """
+    BDIPTV পোর্টাল (ডিফল্ট: http://tv.bdiptv.net/) থেকে M3U বা JSON/HTML লিংক সংগ্রহ করে।
+    """
+    name = src.get("name", "BDIPTV")
+    slug = src.get("slug", "bdiptv")
+    base_url = (src.get("url") or BDIPTV_BASE_URL).strip()
+    out_file = OUT_DIR / f"{slug}.m3u"
+    log(f"▶ {name} (BDIPTV) -> {out_file.name}")
+
+    raw = fetch_text(base_url, user_agent=src.get("user_agent"))
+    text = raw.decode("utf-8-sig", errors="replace")
+
+    if text.lstrip().startswith("#EXTM3U"):
+        content = text if text.endswith("\n") else text + "\n"
+    else:
+        entries = []
+        mapping = src.get("mapping", {}) or {}
+        try:
+            data = lenient_json_loads(text, mapping)
+            stats = {"no_url": 0}
+            collect(data, None, mapping, entries, stats)
+        except Exception:
+            # HTML/টেক্সট হলে সরাসরি .m3u8/.mpd লিংক তুলে নেওয়া
+            found = sorted(set(re.findall(r"https?://[^\s\"'<>]+\.(?:m3u8|mpd)(?:\?[^\s\"'<>]*)?", text)))
+            for idx, u in enumerate(found, start=1):
+                entries.append(({"name": f"BDIPTV {idx}", "url": u, "referer": base_url}, "BDIPTV"))
+        if not entries:
+            raise RuntimeError(f"BDIPTV ({base_url}) থেকে কোনো চ্যানেল/লিংক পাওয়া যায়নি")
+        content = build_m3u(entries, mapping, src)
+
+    count = content.count("#EXTINF")
+    if count == 0:
+        raise RuntimeError("০টা চ্যানেল পাওয়া গেছে, পুরনো ফাইল অক্ষত রাখা হলো")
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    if out_file.exists() and out_file.read_text(encoding="utf-8") == content:
+        log(f"  কোনো পরিবর্তন নেই ({count} চ্যানেল)")
+    else:
+        out_file.write_text(content, encoding="utf-8")
+        log(f"  ✅ আপডেট হয়েছে ({count} চ্যানেল)")
 
 
 # ================================================================
@@ -650,6 +699,8 @@ def main():
             # SM IPTV এর জন্য আলাদা handler
             if src.get("type") == "smiptv":
                 process_smiptv(src)
+            elif src.get("type") == "bdiptv":
+                process_bdiptv(src)
             else:
                 process_source(src)
         except Exception as e:  # noqa: BLE001
