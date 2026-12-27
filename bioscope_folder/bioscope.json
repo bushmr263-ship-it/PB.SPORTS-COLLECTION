@@ -3,24 +3,40 @@
     "name": "SRK TV",
     "group": "Entertainment",
     "page_url": "https://bioscopeplus.com/live-tvs/srk-tv",
-    "stream_url": "https://w03eiag4q5yh.rockstreamer.com/rockstv/srk_tv/playlist.m3u8"
+    "stream_url": "https://w03eiag4q5yh.rockstreamer.com/rockstv/srk_tv/playlist.m3u8",
+    "proxy_url": "https://w03eiag4q5yh.rockstreamer.com/rockstv/srk_tv/playlist.m3u8",
+    "referer": "https://bioscopeplus.com/",
+    "origin": "https://bioscopeplus.com",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
   },
   {
     "name": "Deepto TV Live",
     "group": "Bangla",
     "page_url": "https://bioscopeplus.com/live-tvs/deepto-tv-live",
-    "stream_url": "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8"
+    "stream_url": "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8",
+    "proxy_url": "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8",
+    "referer": "https://bioscopeplus.com/",
+    "origin": "https://bioscopeplus.com",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
   },
   {
     "name": "Channel I Live TV",
     "group": "Bangla",
     "page_url": "https://bioscopeplus.com/live-tvs/channel-i-live-tv",
-    "stream_url": "https://w03eiag4q5yh.rockstreamer.com/main2/channel-i-tv/playlist.m3u8"
+    "stream_url": "https://w03eiag4q5yh.rockstreamer.com/main2/channel-i-tv/playlist.m3u8",
+    "proxy_url": "https://w03eiag4q5yh.rockstreamer.com/main2/channel-i-tv/playlist.m3u8",
+    "referer": "https://bioscopeplus.com/",
+    "origin": "https://bioscopeplus.com",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
   },
   {
     "name": "Movie Bangla TV",
     "group": "Movies",
     "page_url": "https://bioscopeplus.com/live-tvs/movie-bangla-tv",
-    "stream_url": "https://w03eiag4q5yh.rockstreamer.com/rockstv/mbtv/playlist.m3u8"
+    "stream_url": "https://w03eiag4q5yh.rockstreamer.com/rockstv/mbtv/playlist.m3u8",
+    "proxy_url": "https://w03eiag4q5yh.rockstreamer.com/rockstv/mbtv/playlist.m3u8",
+    "referer": "https://bioscopeplus.com/",
+    "origin": "https://bioscopeplus.com",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
   }
 ]

@@ -1,9 +1,21 @@
 #EXTM3U
-#EXTINF:-1 group-title="Entertainment",SRK TV
+#EXTINF:-1 group-title="Entertainment" http-referrer="https://bioscopeplus.com/" http-origin="https://bioscopeplus.com" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",SRK TV
+#EXTVLCOPT:http-referrer=https://bioscopeplus.com/
+#EXTVLCOPT:http-origin=https://bioscopeplus.com
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://w03eiag4q5yh.rockstreamer.com/rockstv/srk_tv/playlist.m3u8
-#EXTINF:-1 group-title="Bangla",Deepto TV Live
+#EXTINF:-1 group-title="Bangla" http-referrer="https://bioscopeplus.com/" http-origin="https://bioscopeplus.com" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",Deepto TV Live
+#EXTVLCOPT:http-referrer=https://bioscopeplus.com/
+#EXTVLCOPT:http-origin=https://bioscopeplus.com
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8
-#EXTINF:-1 group-title="Bangla",Channel I Live TV
+#EXTINF:-1 group-title="Bangla" http-referrer="https://bioscopeplus.com/" http-origin="https://bioscopeplus.com" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",Channel I Live TV
+#EXTVLCOPT:http-referrer=https://bioscopeplus.com/
+#EXTVLCOPT:http-origin=https://bioscopeplus.com
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://w03eiag4q5yh.rockstreamer.com/main2/channel-i-tv/playlist.m3u8
-#EXTINF:-1 group-title="Movies",Movie Bangla TV
+#EXTINF:-1 group-title="Movies" http-referrer="https://bioscopeplus.com/" http-origin="https://bioscopeplus.com" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",Movie Bangla TV
+#EXTVLCOPT:http-referrer=https://bioscopeplus.com/
+#EXTVLCOPT:http-origin=https://bioscopeplus.com
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://w03eiag4q5yh.rockstreamer.com/rockstv/mbtv/playlist.m3u8
