@@ -1,4 +1,4 @@
-name: Scrape LiveVista M3U
+name: Scrape Bioscope+ M3U
 
 on:
   schedule:
@@ -27,17 +27,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests beautifulsoup4
 
-      - name: Run LiveVista scraper
-        run: python script/livevista.py
+      - name: Run Bioscope+ scraper
+        run: python script/bioscope.py
 
       - name: Commit and push updated playlist
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add livevista_folder/
+          git add bioscope_folder/
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Update LiveVista M3U & JSON playlist"
+            git commit -m "Update Bioscope+ M3U & JSON playlist"
             git push
           fi
