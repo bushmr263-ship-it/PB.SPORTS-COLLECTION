@@ -1,0 +1,9 @@
+#EXTM3U
+#EXTINF:-1 group-title="Entertainment",SRK TV
+https://w03eiag4q5yh.rockstreamer.com/rockstv/srk_tv/playlist.m3u8
+#EXTINF:-1 group-title="Bangla",Deepto TV Live
+https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8
+#EXTINF:-1 group-title="Bangla",Channel I Live TV
+https://w03eiag4q5yh.rockstreamer.com/main2/channel-i-tv/playlist.m3u8
+#EXTINF:-1 group-title="Movies",Movie Bangla TV
+https://w03eiag4q5yh.rockstreamer.com/rockstv/mbtv/playlist.m3u8
