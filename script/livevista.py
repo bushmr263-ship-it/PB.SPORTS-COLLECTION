@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 
 OUTPUT_DIR = "livevista_folder"
 M3U_FILE = os.path.join(OUTPUT_DIR, "livevista.m3u")
+JSON_FILE = os.path.join(OUTPUT_DIR, "livevista.json")
 
 BASE_URL = "https://sourovstore.tech/"
 SEED_URLS = [
@@ -14,6 +15,7 @@ SEED_URLS = [
     "https://sourovstore.tech/watch/cc-star-gold",
     "https://sourovstore.tech/watch/cc-star-movies-select",
     "https://sourovstore.tech/watch/tsports-hd",
+    "https://sourovstore.tech/watch/cc-gtv",
 ]
 
 HEADERS = {
@@ -38,7 +40,7 @@ def slug_to_name(slug: str) -> str:
 
 def guess_group(name: str) -> str:
     n = name.lower()
-    if any(k in n for k in ("sport", "cricket", "ten", "euro", "tsports")):
+    if any(k in n for k in ("sport", "cricket", "ten", "euro", "tsports", "gtv")):
         return "Sports"
     if any(k in n for k in ("somoy", "jamuna", "24", "ekattor", "news", "bbc", "cnn", "aljazeera")):
         return "News"
@@ -82,12 +84,8 @@ def extract_streams_from_html(html: str, page_url: str):
 
     next_data = soup.find("script", id="__NEXT_DATA__")
     if next_data and next_data.string:
-        try:
-            raw = next_data.string
-            for m in M3U8_RE.findall(raw):
-                streams.add(clean_url(m))
-        except Exception:
-            pass
+        for m in M3U8_RE.findall(next_data.string):
+            streams.add(clean_url(m))
 
     return sorted(streams)
 
@@ -121,6 +119,12 @@ def run_scraper():
         except Exception as e:
             print(f"Page skipped ({page_url}): {e}")
 
+    print(f"LiveVista Check | Pages: {len(watch_pages)} | Streams: {len(entries)}")
+
+    if not entries:
+        print("No streams found; keeping existing M3U/JSON files untouched.")
+        return
+
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     lines = ["#EXTM3U"]
     for item in entries:
@@ -130,8 +134,7 @@ def run_scraper():
     with open(M3U_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
-    print(f"LiveVista M3U Ready | Pages: {len(watch_pages)} | Streams: {len(entries)}")
-    with open(os.path.join(OUTPUT_DIR, "livevista.json"), "w", encoding="utf-8") as jf:
+    with open(JSON_FILE, "w", encoding="utf-8") as jf:
         json.dump(entries, jf, indent=2, ensure_ascii=False)
 
 
