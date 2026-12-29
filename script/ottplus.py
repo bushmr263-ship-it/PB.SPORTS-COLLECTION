@@ -1,7 +1,7 @@
+
 import json
 import os
 import re
-from html import unescape
 from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
@@ -34,7 +34,7 @@ OTTPLUS_CHANNELS = [
     {"name": "Channel S HD", "group": "Bangla", "logo": "", "url": ""},
     {"name": "Rajdhani TV", "group": "Bangla", "logo": "", "url": ""},
     {"name": "Nexus TV", "group": "Bangla", "logo": "", "url": ""},
-    {"name": "Nagorik TV", "group": "Bangla", "logo": "", "url": ""},
+    { "name": "Nagorik TV", "group": "Bangla", "logo": "", "url": "" },
     {"name": "Mohona TV", "group": "Bangla", "logo": "", "url": ""},
     {"name": "Global TV HD", "group": "Bangla", "logo": "", "url": ""},
     {"name": "Channel 9", "group": "Bangla", "logo": "", "url": ""},
@@ -113,7 +113,6 @@ OTTPLUS_CHANNELS = [
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Accept": "application/json,text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Referer": "https://ottplus.bd/",
 }
 
 M3U8_REGEX = re.compile(
@@ -137,9 +136,6 @@ JUNK_URL_KEYWORDS = [
 ]
 
 ALIAS_MAP = {
-    "nagorik": "Nagorik TV",
-    "nagorik tv": "Nagorik TV",
-    "nagorik tv hd": "Nagorik TV",
     "hum": "Hum Sitarey",
     "hum sitaray": "Hum Sitarey",
     "hum sitarey": "Hum Sitarey",
@@ -224,13 +220,9 @@ ALIAS_MAP = {
     "sony max hd": "Sony Max HD",
 }
 
+# যে লিংকগুলো ভুল চ্যানেলে যেত সেগুলো নির্দিষ্ট চ্যানেলে আটকে রাখা হয়েছে
 EXACT_URL_OWNER = {
     "sony_c1kn7tv9qm3lx5w.m3u8": "Sony Aath",
-}
-
-BASE_GROUP_MAP = {
-    re.sub(r"\s+", " ", re.sub(r"[^a-z0-9\u0980-\u09ff]+", " ", item["name"].lower())).strip(): item["group"]
-    for item in OTTPLUS_CHANNELS
 }
 
 
@@ -283,11 +275,10 @@ def guess_name_from_m3u8(url: str) -> str:
 
 def get_preferred_group(ch_name: str, current_group: str = "General") -> str:
     nk = normalize_key(ch_name)
-    if nk in BASE_GROUP_MAP:
-        return BASE_GROUP_MAP[nk]
-    if current_group and current_group.lower() != "general":
-        return current_group
-    return "New Channels"
+    for item in OTTPLUS_CHANNELS:
+        if normalize_key(item["name"]) == nk:
+            return item["group"]
+    return current_group or "General"
 
 
 def is_link_allowed_for_channel(ch_name: str, url: str) -> bool:
@@ -383,21 +374,18 @@ def extract_from_json(obj, found):
 
 def scrape_live_sites():
     discovered = []
-    session = requests.Session()
-    session.headers.update(HEADERS)
 
     for site_url in LIVE_SITE_URLS:
         try:
-            res = session.get(site_url, timeout=20)
-            print(f"[SITE] {site_url} -> {res.status_code}")
+            res = requests.get(site_url, headers=HEADERS, timeout=20)
             if not res.ok:
                 continue
-            html = unescape(res.text)
+            html = res.text
 
             for m_url in list(dict.fromkeys(M3U_PLAYLIST_REGEX.findall(html))):
                 clean_m = m_url.replace("\\/", "/")
                 try:
-                    m_res = session.get(clean_m, timeout=15)
+                    m_res = requests.get(clean_m, headers=HEADERS, timeout=15)
                     if m_res.ok and "#EXTINF:" in m_res.text:
                         discovered.extend(parse_m3u_text(m_res.text))
                 except Exception:
@@ -447,7 +435,7 @@ def scrape_live_sites():
                 if any(k in clean_api.lower() for k in JUNK_URL_KEYWORDS):
                     continue
                 try:
-                    a_res = session.get(clean_api, timeout=12)
+                    a_res = requests.get(clean_api, headers=HEADERS, timeout=12)
                     if not a_res.ok:
                         continue
                     txt = a_res.text.strip()
@@ -466,15 +454,12 @@ def scrape_live_sites():
 
 def fetch_external_feeds():
     collected = []
-    session = requests.Session()
-    session.headers.update(HEADERS)
-
     for feed_url in SOURCE_FEEDS:
         feed_url = (feed_url or "").strip()
         if not feed_url:
             continue
         try:
-            res = session.get(feed_url, timeout=20)
+            res = requests.get(feed_url, headers=HEADERS, timeout=20)
             res.raise_for_status()
             txt = res.text.strip()
             if txt.startswith("#EXTM3U") or "#EXTINF:" in txt:
@@ -514,8 +499,6 @@ def build_channel_list(incoming_list):
         logo = (item.get("logo") or "").strip()
 
         if key not in channel_map:
-            if not stream_url or not is_valid_stream_url(stream_url):
-                continue
             channel_map[key] = {
                 "name": c_name,
                 "group": get_preferred_group(c_name, item.get("group")),
@@ -568,6 +551,7 @@ def save_m3u_only(channels):
 
 if __name__ == "__main__":
     incoming = scrape_live_sites() + fetch_external_feeds()
-    print(f"Raw hits: {len(incoming)} | With URL: {sum(1 for x in incoming if x.get('url'))}")
     channels = build_channel_list(incoming)
-    save_m3u_only(channels)
+    save_m3u_only(channels)   
+
+
