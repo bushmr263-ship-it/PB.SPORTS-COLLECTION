@@ -15,7 +15,7 @@
     "slug": "somoy-tv",
     "name": "Somoy TV",
     "group": "BANGLA",
-    "stream_url": "https://tvsen6.aynaott.com/4XcqdofghBNGSfbf/index.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/4XcqdofghBNG/index.m3u8"
   },
   {
     "slug": "a-sports",
@@ -93,7 +93,7 @@
     "slug": "kolkata-tv",
     "name": "kolkata TV",
     "group": "INDIAN BANGLA",
-    "stream_url": "https://tvsen6.aynaott.com/kolkatatv/mono.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/kolkatatvDRYN/index.m3u8"
   },
   {
     "slug": "tv9-bangla",
@@ -105,13 +105,13 @@
     "slug": "atn-bangla",
     "name": "ATN Bangla",
     "group": "BANGLA",
-    "stream_url": "https://tvsen5.aynaott.com/xftyxmxymnmAF/index.m3u8"
+    "stream_url": "https://tvsen5.aynaott.com/xftyxmxymGTSB/index.m3u8"
   },
   {
     "slug": "ekhon-tv",
     "name": "Ekhon TV",
     "group": "BANGLA",
-    "stream_url": "https://tvsen6.aynaott.com/fbgZdfyjudjdj/index.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/fbgZdfyjudjdjDDFHn56/index.m3u8"
   },
   {
     "slug": "iqra-bangla",
@@ -135,7 +135,7 @@
     "slug": "rtv",
     "name": "RTV",
     "group": "BANGLA",
-    "stream_url": "https://tvsen6.aynaott.com/rtv/index.m3u8"
+    "stream_url": "https://tvsen5.aynaott.com/ba47dHpDk3Ses/index.m3u8"
   },
   {
     "slug": "etv",
@@ -183,7 +183,7 @@
     "slug": "dbc-news",
     "name": "DBC News",
     "group": "BANGLA",
-    "stream_url": "https://tvsen6.aynaott.com/pF66TkzxfnunGSbfh/index.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/pF66TkzxfnunGS/index.m3u8"
   },
   {
     "slug": "atn-news",
@@ -237,7 +237,7 @@
     "slug": "mohona-tv",
     "name": "Mohona TV",
     "group": "BANGLA",
-    "stream_url": "https://tvsen6.aynaott.com/tnuxfnunffynyunudn/index.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/tnuxfnunffynyuGSTB/index.m3u8"
   },
   {
     "slug": "nexus-tv",
@@ -249,7 +249,7 @@
     "slug": "bijoy-tv",
     "name": "Bijoy TV",
     "group": "BANGLA",
-    "stream_url": "https://tvsen6.aynaott.com/N8XfbsdhsdhAD/index.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/N8Xfbsdh7654HFGAD/index.m3u8"
   },
   {
     "slug": "global-tv",
@@ -423,7 +423,7 @@
     "slug": "amc",
     "name": "Amc",
     "group": "ENGLISH (MOVIES & ENTERTAINMENT)",
-    "stream_url": "https://tvsen6.aynaott.com/sdgavberybaebyA/index.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/sdgavberybaSHng/index.m3u8"
   },
   {
     "slug": "wion",
@@ -447,7 +447,7 @@
     "slug": "golf-channel",
     "name": "Golf Channel",
     "group": "SPORTS",
-    "stream_url": "https://tvsen6.aynaott.com/golfchanAFvgsgADf/index.m3u8"
+    "stream_url": "https://tvsen6.aynaott.com/golfchavgsgADf/index.m3u8"
   },
   {
     "slug": "abn",
