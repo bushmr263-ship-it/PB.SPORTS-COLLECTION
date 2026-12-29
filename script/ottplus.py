@@ -33,6 +33,7 @@ OTTPLUS_CHANNELS = [
     {"name": "Channel S HD", "group": "Bangla", "logo": "", "url": ""},
     {"name": "Rajdhani TV", "group": "Bangla", "logo": "", "url": ""},
     {"name": "Nexus TV", "group": "Bangla", "logo": "", "url": ""},
+    { "name": "Nagorik TV", "group": "Bangla", "logo": "", "url": "" },
     {"name": "Mohona TV", "group": "Bangla", "logo": "", "url": ""},
     {"name": "Global TV HD", "group": "Bangla", "logo": "", "url": ""},
     {"name": "Channel 9", "group": "Bangla", "logo": "", "url": ""},
