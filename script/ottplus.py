@@ -8,7 +8,6 @@ from bs4 import BeautifulSoup
 
 OUTPUT_DIR = "ottplus_folder"
 M3U_FILE = os.path.join(OUTPUT_DIR, "ottplus.m3u")
-DEBUG_JSON_FILE = os.path.join(OUTPUT_DIR, "ottplus_debug.json")
 
 LIVE_SITE_URLS = [
     "https://ottplus.bd/",
@@ -18,9 +17,7 @@ LIVE_SITE_URLS = [
     "https://ottplus.bd/live-tvs/tv-categories/music-movies",
 ]
 
-# চাইলে বাইরে থেকে M3U/JSON ফিড দিন; env var OTTPLUS_FEEDS দিয়েও (comma-separated) দিতে পারেন
-ENV_FEEDS = [u.strip() for u in os.getenv("OTTPLUS_FEEDS", "").split(",") if u.strip()]
-SOURCE_FEEDS = [] + ENV_FEEDS
+SOURCE_FEEDS = []
 
 OTTPLUS_CHANNELS = [
     # Sports
@@ -227,13 +224,13 @@ ALIAS_MAP = {
     "sony max hd": "Sony Max HD",
 }
 
-# যে লিংকগুলো ভুল চ্যানেলে যেত সেগুলো নির্দিষ্ট চ্যানেলে আটকে রাখা হয়েছে
 EXACT_URL_OWNER = {
     "sony_c1kn7tv9qm3lx5w.m3u8": "Sony Aath",
 }
 
 BASE_GROUP_MAP = {
-    normalize_key(item["name"]): item["group"] for item in OTTPLUS_CHANNELS
+    re.sub(r"\s+", " ", re.sub(r"[^a-z0-9\u0980-\u09ff]+", " ", item["name"].lower())).strip(): item["group"]
+    for item in OTTPLUS_CHANNELS
 }
 
 
@@ -284,26 +281,12 @@ def guess_name_from_m3u8(url: str) -> str:
     return canonical_channel_name(base)
 
 
-def infer_group_for_new_channel(ch_name: str, current_group: str = "General") -> str:
+def get_preferred_group(ch_name: str, current_group: str = "General") -> str:
     nk = normalize_key(ch_name)
     if nk in BASE_GROUP_MAP:
         return BASE_GROUP_MAP[nk]
     if current_group and current_group.lower() != "general":
         return current_group
-
-    low = ch_name.lower()
-    if any(k in low for k in ("sport", "ten ", "cricket", "euro sport", "willow", "bein")):
-        return "Sports"
-    if any(k in low for k in ("news", "jamuna", "24", "independent", "cnn", "bbc", "al jazeera", "dw", "trt")):
-        return "News"
-    if any(k in low for k in ("kids", "cartoon", "pogo", "nick", "yay")):
-        return "Kids"
-    if any(k in low for k in ("music", "zing", "9xm", "mtv")):
-        return "Music"
-    if any(k in low for k in ("movie", "cinema", "pix", "action", "pictures")):
-        return "Movies"
-    if any(k in low for k in ("bangla", "jalsha", "nagorik", "somoy", "ekattor", "rtv", "ntv", "deepto")):
-        return "Bangla"
     return "New Channels"
 
 
@@ -329,10 +312,9 @@ def parse_m3u_text(m3u_text: str):
             group_m = re.search(r'group-title="([^"]*)"', line, re.IGNORECASE)
             name_m = re.search(r",(.+)$", line)
             raw_name = name_m.group(1).strip() if name_m else ""
-            c_name = canonical_channel_name(raw_name)
             meta = {
-                "name": c_name,
-                "group": infer_group_for_new_channel(c_name, group_m.group(1).strip() if group_m else "General"),
+                "name": canonical_channel_name(raw_name),
+                "group": group_m.group(1).strip() if group_m else "General",
                 "logo": logo_m.group(1).strip() if logo_m else "",
                 "url": "",
             }
@@ -343,7 +325,7 @@ def parse_m3u_text(m3u_text: str):
                 ch_name = meta["name"] or guess_name_from_m3u8(line)
                 if ch_name and not is_junk_channel(ch_name, line):
                     meta["name"] = ch_name
-                    meta["group"] = infer_group_for_new_channel(ch_name, meta["group"])
+                    meta["group"] = get_preferred_group(ch_name, meta["group"])
                     meta["url"] = line
                     items.append(meta)
             meta = None
@@ -389,7 +371,7 @@ def extract_from_json(obj, found):
             if ch_name and not is_junk_channel(ch_name, stream_url):
                 found.append({
                     "name": ch_name,
-                    "group": infer_group_for_new_channel(ch_name, group),
+                    "group": get_preferred_group(ch_name, group),
                     "logo": logo,
                     "url": stream_url,
                 })
@@ -407,7 +389,7 @@ def scrape_live_sites():
     for site_url in LIVE_SITE_URLS:
         try:
             res = session.get(site_url, timeout=20)
-            print(f"[SITE] {site_url} -> HTTP {res.status_code} ({len(res.text)} bytes)")
+            print(f"[SITE] {site_url} -> {res.status_code}")
             if not res.ok:
                 continue
             html = unescape(res.text)
@@ -417,23 +399,18 @@ def scrape_live_sites():
                 try:
                     m_res = session.get(clean_m, timeout=15)
                     if m_res.ok and "#EXTINF:" in m_res.text:
-                        parsed = parse_m3u_text(m_res.text)
-                        print(f"  [M3U] {clean_m} -> {len(parsed)} items")
-                        discovered.extend(parsed)
-                except Exception as e:
-                    print(f"  [M3U ERR] {clean_m}: {e}")
+                        discovered.extend(parse_m3u_text(m_res.text))
+                except Exception:
+                    pass
 
-            m3u8_hits = list(dict.fromkeys(M3U8_REGEX.findall(html)))
-            if m3u8_hits:
-                print(f"  [M3U8 HTML] {len(m3u8_hits)} hits")
-            for s_url in m3u8_hits:
+            for s_url in list(dict.fromkeys(M3U8_REGEX.findall(html))):
                 clean_s = s_url.replace("\\/", "/")
                 if is_valid_stream_url(clean_s):
                     ch_name = guess_name_from_m3u8(clean_s)
                     if ch_name and not is_junk_channel(ch_name, clean_s):
                         discovered.append({
                             "name": ch_name,
-                            "group": infer_group_for_new_channel(ch_name),
+                            "group": get_preferred_group(ch_name),
                             "logo": "",
                             "url": clean_s,
                         })
@@ -443,11 +420,9 @@ def scrape_live_sites():
             next_data = soup.find("script", id="__NEXT_DATA__")
             if next_data and next_data.string:
                 try:
-                    before = len(discovered)
                     extract_from_json(json.loads(next_data.string), discovered)
-                    print(f"  [NEXT_DATA] +{len(discovered) - before} items")
-                except Exception as e:
-                    print(f"  [NEXT_DATA ERR] {e}")
+                except Exception:
+                    pass
 
             for img in soup.find_all("img"):
                 alt_t = (img.get("alt") or img.get("title") or "").strip()
@@ -457,7 +432,7 @@ def scrape_live_sites():
                 if c_name and not is_junk_channel(c_name, ""):
                     discovered.append({
                         "name": c_name,
-                        "group": infer_group_for_new_channel(c_name),
+                        "group": get_preferred_group(c_name),
                         "logo": full_logo,
                         "url": "",
                     })
@@ -476,18 +451,15 @@ def scrape_live_sites():
                     if not a_res.ok:
                         continue
                     txt = a_res.text.strip()
-                    before = len(discovered)
                     if "#EXTINF:" in txt:
                         discovered.extend(parse_m3u_text(txt))
                     elif txt.startswith("{") or txt.startswith("["):
                         extract_from_json(a_res.json(), discovered)
-                    if len(discovered) > before:
-                        print(f"  [API] {clean_api} -> +{len(discovered) - before} items")
                 except Exception:
                     pass
 
         except Exception as e:
-            print(f"[SCRAPE SKIP] {site_url}: {e}")
+            print(f"Scrape skipped ({site_url}): {e}")
 
     return discovered
 
@@ -509,9 +481,8 @@ def fetch_external_feeds():
                 collected.extend(parse_m3u_text(txt))
             else:
                 extract_from_json(res.json(), collected)
-            print(f"[FEED] {feed_url} -> total collected {len(collected)}")
         except Exception as e:
-            print(f"[FEED SKIP] {feed_url}: {e}")
+            print(f"Feed skipped ({feed_url}): {e}")
     return collected
 
 
@@ -519,7 +490,6 @@ def build_channel_list(incoming_list):
     channel_map = {}
     order_keys = []
 
-    # 1. Base channels (order preserved)
     for base_ch in OTTPLUS_CHANNELS:
         c_name = canonical_channel_name(base_ch["name"])
         if not c_name or is_junk_channel(c_name, ""):
@@ -528,15 +498,12 @@ def build_channel_list(incoming_list):
         if key not in channel_map:
             channel_map[key] = {
                 "name": c_name,
-                "group": infer_group_for_new_channel(c_name, base_ch.get("group")),
+                "group": get_preferred_group(c_name, base_ch.get("group")),
                 "logo": base_ch.get("logo") or "",
                 "links": [],
-                "is_new": False,
             }
             order_keys.append(key)
 
-    # 2. Incoming channels (existing + any newly discovered channel with link)
-    new_channels_added = 0
     for item in incoming_list:
         raw_name = (item.get("name") or "").strip()
         c_name = canonical_channel_name(raw_name)
@@ -547,29 +514,25 @@ def build_channel_list(incoming_list):
         logo = (item.get("logo") or "").strip()
 
         if key not in channel_map:
-            # শুধু তখনই নতুন চ্যানেল হিসেবে যোগ হবে যখন valid stream URL আছে
             if not stream_url or not is_valid_stream_url(stream_url):
                 continue
             channel_map[key] = {
                 "name": c_name,
-                "group": infer_group_for_new_channel(c_name, item.get("group")),
+                "group": get_preferred_group(c_name, item.get("group")),
                 "logo": logo,
                 "links": [],
-                "is_new": True,
             }
             order_keys.append(key)
-            new_channels_added += 1
 
         entry = channel_map[key]
         if logo and not entry.get("logo"):
             entry["logo"] = logo
-        entry["group"] = infer_group_for_new_channel(c_name, entry.get("group"))
+        entry["group"] = get_preferred_group(c_name, entry.get("group"))
 
         if stream_url and is_link_allowed_for_channel(c_name, stream_url):
             if stream_url not in entry["links"]:
                 entry["links"].append(stream_url)
 
-    print(f"[BUILD] Total channels: {len(order_keys)} | New channels with links: {new_channels_added}")
     return [channel_map[k] for k in order_keys]
 
 
@@ -578,18 +541,15 @@ def save_m3u_only(channels):
     m3u_lines = ["#EXTM3U"]
     seen_urls = set()
     included_channels = 0
-    new_included = 0
-    debug_items = []
 
     for ch in channels:
         name = ch.get("name", "TV Channel")
         logo = ch.get("logo", "")
         group = ch.get("group") or "General"
-        is_new = bool(ch.get("is_new"))
         links = [u for u in (ch.get("links") or []) if is_link_allowed_for_channel(name, u)]
 
         added_for_this_ch = 0
-        for link in links:
+        for link in reversed(links):
             if link in seen_urls:
                 continue
             seen_urls.add(link)
@@ -599,31 +559,15 @@ def save_m3u_only(channels):
 
         if added_for_this_ch > 0:
             included_channels += 1
-            if is_new:
-                new_included += 1
-
-        debug_items.append({
-            "name": name,
-            "group": group,
-            "is_new": is_new,
-            "links_count": len(links),
-            "links": links,
-        })
 
     with open(M3U_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(m3u_lines) + "\n")
 
-    with open(DEBUG_JSON_FILE, "w", encoding="utf-8") as f:
-        json.dump(debug_items, f, indent=2, ensure_ascii=False)
-
-    print(
-        f"OTTPlus M3U Ready | Active Streams: {len(seen_urls)} | "
-        f"Channels with Streams: {included_channels} | New Channels Added: {new_included}"
-    )
+    print(f"OTTPlus M3U Ready | Active Streams: {len(seen_urls)} | Channels with Streams: {included_channels}")
 
 
 if __name__ == "__main__":
     incoming = scrape_live_sites() + fetch_external_feeds()
-    print(f"[RAW] Incoming items: {len(incoming)} | With URL: {sum(1 for x in incoming if x.get('url'))}")
+    print(f"Raw hits: {len(incoming)} | With URL: {sum(1 for x in incoming if x.get('url'))}")
     channels = build_channel_list(incoming)
     save_m3u_only(channels)
